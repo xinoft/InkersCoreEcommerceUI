@@ -111,12 +111,12 @@
             </div>
             <div class="rbt-minicart-bottom mt--24">
                 <div class="checkout-btn mt--20">
-                    <a class="rbt-btn w-100 text-center" href="#">
+                    <a class="rbt-btn w-100 text-center" routerLink="/checkout" (click)="closeCart($event)">
                         <span class="btn-text">Checkout</span>
                     </a>
                 </div>
                 <div class="share-btn-grp rbt-link-hover">
-                    <a href="cart.html" class="share-btn"><i class="fa-regular fa-pen mr--4"></i> View Cart</a>
+                    <a routerLink="/cart" (click)="closeCart($event)" class="share-btn"><i class="fa-regular fa-pen mr--4"></i> View Cart</a>
                     <button data-bs-toggle="modal" data-bs-target="#socialShareModal" type="button" class="share-btn"><i class="fa-sharp fa-solid fa-link mr--4"></i> Share Cart</button>
                 </div>
             </div>

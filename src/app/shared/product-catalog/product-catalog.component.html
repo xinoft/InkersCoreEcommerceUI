@@ -435,12 +435,10 @@
                 <div class="rbt-tools-select-single d-none d-lg-flex">
                     <p class="rbt-shop-tools-title h6">Show :</p>
                     <div class="rbt-modern-select rbt-shop-view-sort-select-two">
-                        <select class="rbt-select-activation">
-                            <option>16 Items</option>
-                            <option>12 Items</option>
-                            <option>8 Items</option>
-                            <option>4 Items</option>
-                            <option>2 Items</option>
+                        <select class="rbt-select-activation" data-catalog-page-size aria-label="Products per page" [value]="pageSize()" (change)="changePageSize($any($event.target).value)">
+                            <option value="1">1 Item</option>
+                            <option value="2">2 Items</option>
+                            <option value="3">3 Items</option>
                         </select>
                     </div>
                 </div>
@@ -910,20 +908,22 @@
 @else if (state().status === "error") { <div class="mt--24" role="alert"><p>{{ state().message }}</p><button class="rbt-btn rbt-btn-sm" type="button" (click)="retry()">Retry products</button></div> }
 @else if (state().result; as result) {
 @if (!result.items.length) { <p class="mt--24" role="status">No products found{{ result.categoryId ? " in this category or its subcategories" : "" }}.</p> }
-@for (product of result.items; track product.id) { <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-6 mt--24"><app-product-card [item]="product"></app-product-card></div> }
+@for (product of visibleProducts(); track product.id) { <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-6 mt--24"><app-product-card [item]="product"></app-product-card></div> }
 }</div>
 <!-- End Card Area -->
                     <div class="row mt--40 mt_sm--16">
                         <div class="col-12">
-                            <nav>
+                            @if (pageCount() > 1) {
+<nav aria-label="Product pages">
     <ul class="rbt-pagination">
-        <li><a href="#!" aria-label="Previous"><i class="fa-regular fa-chevron-left"></i></a></li>
-        <li><a href="#!">1</a></li>
-        <li class="active"><a href="#!">2</a></li>
-        <li><a href="#!">3</a></li>
-        <li><a href="#!" aria-label="Next"><i class="fa-regular fa-chevron-right"></i></a></li>
+        <li [class.disabled]="page()===1"><a href="#" aria-label="Previous page" [attr.aria-disabled]="page()===1" [attr.tabindex]="page()===1?-1:0" (click)="goToPage(page()-1, $event)"><i class="fa-regular fa-chevron-left"></i></a></li>
+        @for (number of pageNumbers(); track number) {
+          <li [class.active]="page()===number"><a href="#" [attr.aria-label]="'Page '+number" [attr.aria-current]="page()===number?'page':null" (click)="goToPage(number, $event)">{{number}}</a></li>
+        }
+        <li [class.disabled]="page()===pageCount()"><a href="#" aria-label="Next page" [attr.aria-disabled]="page()===pageCount()" [attr.tabindex]="page()===pageCount()?-1:0" (click)="goToPage(page()+1, $event)"><i class="fa-regular fa-chevron-right"></i></a></li>
     </ul>
 </nav>
+}
                         </div>
                     </div>
                 </div>

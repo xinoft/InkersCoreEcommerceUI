@@ -882,7 +882,7 @@
                                 <span class="access-box-count rbt-shiny">{{ cart.count() }}</span>
                             </span>
                             <div class="content ml--4">
-                                <span class="title-text">$2390</span>
+                                <span class="title-text">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span>
                             </div>
                         </a>
                     </li>
@@ -1512,7 +1512,7 @@
                                 </div>
                                 <div class="content p-0">
                                     <p>Total Cart</p>
-                                    <span>Total $2390</span>
+                                    <span>Total {{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span>
                                 </div>
                             </a>
                         </li>
@@ -1700,7 +1700,7 @@
                                 <span class="access-box-count rbt-shiny">{{ cart.count() }}</span>
                             </span>
                             <div class="content ml--4">
-                                <span class="title-text">$2390</span>
+                                <span class="title-text">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span>
                             </div>
                         </a>
                     </li>

@@ -1,0 +1,17 @@
+<form [formGroup]="form" (ngSubmit)="save()">
+  <fieldset [disabled]="busy()">
+    <div class="row g-3">
+      <div class="col-md-6"><label for="delivery-name">Name *</label><input id="delivery-name" formControlName="name" autocomplete="shipping name" maxlength="40" required></div>
+      <div class="col-md-6"><label for="delivery-phone">Phone *</label><input id="delivery-phone" formControlName="phone" type="tel" autocomplete="shipping tel" maxlength="14" required></div>
+      <div class="col-md-4"><label for="delivery-line1">Address line 1 *</label><input id="delivery-line1" formControlName="line1" autocomplete="shipping address-line1" maxlength="50" required></div>
+      <div class="col-md-4"><label for="delivery-line2">Address line 2</label><input id="delivery-line2" formControlName="line2" autocomplete="shipping address-line2" maxlength="50"></div>
+      <div class="col-md-4"><label for="delivery-line3">Address line 3</label><input id="delivery-line3" formControlName="line3" autocomplete="shipping address-line3" maxlength="50"></div>
+      <div class="col-md-3"><label for="delivery-country">Country</label><select id="delivery-country" formControlName="countryId" (change)="countryChanged()"><option [ngValue]="null">Select country</option>@for(c of countries(); track c.id){<option [ngValue]="c.id">{{c.name}}</option>}</select></div>
+      <div class="col-md-3"><label for="delivery-state">State</label><select id="delivery-state" formControlName="stateId" (change)="stateChanged()"><option [ngValue]="null">Select state</option>@for(c of states(); track c.id){<option [ngValue]="c.id">{{c.name}}</option>}</select></div>
+      <div class="col-md-3"><label for="delivery-city">City</label><select id="delivery-city" formControlName="cityId"><option [ngValue]="null">Select city</option>@for(c of cities(); track c.id){<option [ngValue]="c.id">{{c.name}}</option>}</select></div>
+      <div class="col-md-3"><label for="delivery-postcode">Postal code *</label><input id="delivery-postcode" formControlName="pincode" autocomplete="shipping postal-code" maxlength="8" required></div>
+    </div>
+    @if(error()){<p class="text-danger mt--16" role="alert">{{error()}}</p>}
+    <div class="d-flex flex-wrap gap-3 mt--20"><button type="submit" class="rbt-btn rbt-btn-md" [disabled]="busy()">{{busy() ? 'Saving…' : 'Save address'}}</button><button type="button" class="rbt-btn rbt-btn-md rbt-btn-gray-light" (click)="cancelled.emit()" [disabled]="busy()">Cancel</button></div>
+  </fieldset>
+</form>

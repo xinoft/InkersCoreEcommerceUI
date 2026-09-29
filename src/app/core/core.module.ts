@@ -1,3 +1,4 @@
+import { CheckoutAddressComponent } from './checkout/checkout-address/checkout-address.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { LoginComponent } from './login/login.component';
 import { NgModule } from '@angular/core';
@@ -26,6 +27,6 @@ const routes: Routes = [
 ];
 @NgModule({
  declarations: [LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],
- imports: [ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
+ imports: [CheckoutAddressComponent, ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
 })
 export class CoreModule {}

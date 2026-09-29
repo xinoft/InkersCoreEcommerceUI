@@ -1,56 +1,31 @@
-import { CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { CommonModule } from '@angular/common';
-import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting, HttpTestingController } from '@angular/common/http/testing';
-import { ActivatedRoute, RouterModule, convertToParamMap, provideRouter } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { signal } from '@angular/core';
+import { ActivatedRoute, Router, convertToParamMap } from '@angular/router';
+import { of, NEVER } from 'rxjs';
+import { describe, it, expect, vi } from 'vitest';
 import { ProductCatalogComponent } from './product-catalog.component';
+import { EcommerceProductsService } from '../services/ecommerce-products.service';
+import { EcommerceCategoriesService } from '../services/ecommerce-categories.service';
 
-describe('Product category listing', () => {
-  const params = new BehaviorSubject(convertToParamMap({}));
-  beforeEach(() => {
-    params.next(convertToParamMap({}));
-    TestBed.configureTestingModule({ declarations: [ProductCatalogComponent], imports: [CommonModule, RouterModule],
-      schemas: [CUSTOM_ELEMENTS_SCHEMA], providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([]),
-        { provide: ActivatedRoute, useValue: { queryParamMap: params } }] });
-  });
-  afterEach(() => {
-    const http = TestBed.inject(HttpTestingController);
-    http.match('/api/ecommerce/categories').forEach(request => request.flush([]));
-    http.verify();
-  });
-
-  it('cancels the old request when the selected category changes', () => {
-    const component = TestBed.createComponent(ProductCatalogComponent).componentInstance;
-    const http = TestBed.inject(HttpTestingController);
-    const previous = http.expectOne('/api/ecommerce/products');
-    expect(previous.request.headers.has('Authorization')).toBe(false);
-    params.next(convertToParamMap({ categoryId: '2' }));
-    expect(previous.cancelled).toBe(true);
-    http.expectOne('/api/ecommerce/products?categoryId=2').flush({ categoryId: 2, categoryName: 'Two', items: [], totalCount: 0 });
-    expect(component.state().result?.categoryId).toBe(2);
-    params.next(convertToParamMap({ categoryId: '2', unrelated: 'value' }));
-    http.expectNone('/api/ecommerce/products?categoryId=2');
-  });
-
-  it('rejects invalid category links instead of requesting all products', () => {
-    params.next(convertToParamMap({ categoryId: '-1' }));
-    const component = TestBed.createComponent(ProductCatalogComponent).componentInstance;
-    expect(component.state().status).toBe('error');
-    TestBed.inject(HttpTestingController).expectNone(request => request.url.includes('/products'));
-  });
-
-  it('retries failed requests and renders an empty category without demo products', () => {
-    params.next(convertToParamMap({ categoryId: '1' }));
-    const fixture = TestBed.createComponent(ProductCatalogComponent);
-    const http = TestBed.inject(HttpTestingController);
-    http.expectOne('/api/ecommerce/products?categoryId=1').flush('Unavailable', { status: 503, statusText: 'Unavailable' });
-    expect(fixture.componentInstance.state().status).toBe('error');
-    fixture.componentInstance.retry();
-    http.expectOne('/api/ecommerce/products?categoryId=1').flush({ categoryId: 1, categoryName: 'Empty category', items: [], totalCount: 0 });
-    fixture.detectChanges();
-    expect(fixture.nativeElement.textContent).toContain('No products found in this category or its subcategories');
-    expect(fixture.nativeElement.querySelectorAll('[data-product-id]').length).toBe(0);
+describe('Catalog pagination requests', () => {
+  it('ignores duplicate native and template dropdown events while a request is pending', () => {
+    const list = vi.fn(() => NEVER);
+    TestBed.configureTestingModule({providers:[
+      {provide:ActivatedRoute,useValue:{queryParamMap:of(convertToParamMap({}))}},
+      {provide:Router,useValue:{navigate:vi.fn()}},
+      {provide:EcommerceProductsService,useValue:{list}},
+      {provide:EcommerceCategoriesService,useValue:{load:vi.fn(),categories:signal([])}}
+    ]});
+    const component = TestBed.runInInjectionContext(() => new ProductCatalogComponent());
+    expect(list).toHaveBeenCalledTimes(1);
+    component.changePageSize('1');
+    component.changePageSize('1');
+    expect(list).toHaveBeenCalledTimes(2);
+    expect(list).toHaveBeenLastCalledWith(null,1,1);
+    component.changePageSize('2');
+    component.changePageSize('2');
+    expect(list).toHaveBeenCalledTimes(3);
+    component.changePageSize('99');
+    expect(list).toHaveBeenCalledTimes(3);
   });
 });

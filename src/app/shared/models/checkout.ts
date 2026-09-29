@@ -1,0 +1,11 @@
+export interface DeliveryAddress {
+  id: number; name: string; phone: string; line1: string; line2: string | null; line3: string | null;
+  countryId: number | null; stateId: number | null; cityId: number | null; pincode: string;
+  countryName?: string | null; stateName?: string | null; cityName?: string | null;
+}
+export type NewDeliveryAddress = Omit<DeliveryAddress, 'id' | 'countryName' | 'stateName' | 'cityName'>;
+export interface AddressLocation { id: number; name: string; }
+export interface CheckoutLine { status?: number; statusName?: string; fulfillment?: {id:number;quantity:number;status:number;statusName:string}[]; productId: number; name: string; quantity: number; unitPrice: number; totalAmount: number; }
+export interface CheckoutQuote { cartVersion: number; quoteHash: string; items: CheckoutLine[]; quantity: number; totalAmount: number; }
+export interface CheckoutRequest { operationId: string; addressId: number; cartVersion: number; quoteHash: string; }
+export interface CheckoutOrder { status: number; statusName: string; id: number; orderNumber: string; totalAmount: number; quantity: number; createdAt: string; address: DeliveryAddress; items: CheckoutLine[]; }

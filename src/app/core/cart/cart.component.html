@@ -335,13 +335,13 @@
                                     <p class="price">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</p>
                                 </div>
                                 <div class="rbt-cart-subttotal">
-                                    <p>Shipping</p>
-                                    <p class="price">Unavailable</p>
+                                    <p>Delivery charge</p>
+                                    <p class="price">{{ 0 | currency:'USD' }}</p>
                                 </div>
                                 <hr class="mb--8 mt--8 rbt-bg-color-gray-200">
                                 <div class="rbt-cart-subttotal mb--12">
                                     <p class="subtotal"><strong>Total</strong></p>
-                                    <p class="price">Unavailable</p>
+                                    <p class="price">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</p>
                                 </div>
                                 <div class="offer-progress-area">
                                     <p class="offer-text">Add <strong>$248.00</strong> More To Get <strong>Free

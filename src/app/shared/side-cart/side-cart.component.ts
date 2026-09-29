@@ -15,4 +15,8 @@ export class SideCartComponent {
  readonly cart = inject(CartService);
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
+ closeCart(event: MouseEvent): void {
+  if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  (event.currentTarget as HTMLElement).closest('.rbt-cart-side-menu')?.classList.remove('side-menu-active');
+ }
 }

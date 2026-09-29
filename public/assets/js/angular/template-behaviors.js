@@ -3533,6 +3533,12 @@ if (document.querySelector('.rbt-progress-parent path')) {
 
         selectPickerActivation: function () {
             $('.rbt-select-activation').selectpicker();
+            $('[data-catalog-page-size]').off('changed.bs.select.catalog').on('changed.bs.select.catalog', function () {
+                if (this.catalogDispatching) return;
+                this.catalogDispatching = true;
+                try { this.dispatchEvent(new Event('change', { bubbles: true })); }
+                finally { this.catalogDispatching = false; }
+            });
             $('.rbt-select-icon-only').each(function () {
                 var $select = $(this);
                 var $button = $select.siblings('.dropdown-toggle');

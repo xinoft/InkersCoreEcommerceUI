@@ -9,8 +9,9 @@ export class EcommerceProductsService {
   private readonly http = inject(HttpClient);
   private readonly api = inject(ECOMMERCE_API_URL);
   get(productId: number) { return this.http.get<StorefrontProduct>(this.api + '/products/' + productId).pipe(timeout(15000)); }
-  list(categoryId: number | null) {
-    const params = categoryId === null ? new HttpParams() : new HttpParams().set('categoryId', categoryId);
+  list(categoryId: number | null, page = 1, pageSize = 3) {
+    let params = new HttpParams().set('page', page).set('pageSize', pageSize);
+    if (categoryId !== null) params = params.set('categoryId', categoryId);
     return this.http.get<StorefrontProductList>(this.api + '/products', { params }).pipe(timeout(15000));
   }
 }

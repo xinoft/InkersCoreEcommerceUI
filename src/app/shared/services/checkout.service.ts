@@ -1,0 +1,44 @@
+import { Injectable, inject } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { firstValueFrom, timeout } from 'rxjs';
+import { AddressLocation, CheckoutOrder, CheckoutQuote, CheckoutRequest, DeliveryAddress, NewDeliveryAddress } from '../models/checkout';
+
+@Injectable({ providedIn: 'root' })
+export class CheckoutService {
+  private readonly http = inject(HttpClient);
+  private readonly base = '/api/ecommerce/checkout';
+  private csrf = '';
+  async addresses(): Promise<DeliveryAddress[]> {
+    const result = await firstValueFrom(this.http.get<{ addresses: DeliveryAddress[]; csrfToken: string }>(this.base + '/addresses').pipe(timeout(15000)));
+    this.csrf = result.csrfToken; return result.addresses;
+  }
+  async quote(): Promise<CheckoutQuote> {
+    const result = await firstValueFrom(this.http.get<{ quote: CheckoutQuote; csrfToken: string }>(this.base).pipe(timeout(15000)));
+    this.csrf = result.csrfToken; return result.quote;
+  }
+  async addAddress(address: NewDeliveryAddress): Promise<DeliveryAddress> {
+    if (!this.csrf) await this.addresses();
+    return firstValueFrom(this.http.post<DeliveryAddress>(this.base + '/addresses', address, { headers: { 'X-Storefront-CSRF': this.csrf } }).pipe(timeout(15000)));
+  }
+  locations(kind: 'countries' | 'states' | 'cities', parentId?: number): Promise<AddressLocation[]> {
+    const params: Record<string, string> = parentId == null ? {} : { [kind === 'states' ? 'countryId' : 'stateId']: String(parentId) };
+    return firstValueFrom(this.http.get<AddressLocation[]>(this.base + '/' + kind, { params }).pipe(timeout(15000)));
+  }
+  async place(request: CheckoutRequest): Promise<CheckoutOrder> {
+    // Refresh the token for the current customer after any sign-in/session transition.
+    await this.addresses();
+    return firstValueFrom(this.http.post<CheckoutOrder>(this.base + '/orders', request, { headers: { 'X-Storefront-CSRF': this.csrf } }).pipe(timeout(30000)));
+  }
+  find(operationId: string): Promise<CheckoutOrder> {
+    return firstValueFrom(this.http.get<CheckoutOrder>(this.base + '/orders/' + operationId).pipe(timeout(15000)));
+  }
+  message(error: unknown): string {
+    if (error instanceof HttpErrorResponse) {
+      if (error.status === 401) return 'Your session expired. Please sign in again to checkout.';
+      if (error.error?.message) return error.error.message;
+      if (error.status === 403) return 'Please refresh checkout and try again.';
+      if (error.status === 400) return 'Please check the address details and try again.';
+    }
+    return 'We could not confirm your request. Please retry; the same order will not be placed twice.';
+  }
+}

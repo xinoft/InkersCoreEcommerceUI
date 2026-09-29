@@ -16,13 +16,18 @@ export class CustomerAuthService {
   private readonly base = '/api/ecommerce/auth';
   private csrf = '';
   private checkedSession = false;
+  private restoringSession?: Promise<void>;
   readonly customer = signal<StorefrontCustomer | null>(null);
 
-  async restoreSession(): Promise<void> {
-    if (this.checkedSession) return;
-    this.checkedSession = true;
-    try { this.customer.set(await firstValueFrom(this.http.get<StorefrontCustomer>(this.base + '/me'))); }
-    catch { this.customer.set(null); }
+  restoreSession(): Promise<void> {
+    if (this.restoringSession) return this.restoringSession;
+    if (this.checkedSession) return Promise.resolve();
+    this.restoringSession = (async () => {
+      try { this.customer.set(await firstValueFrom(this.http.get<StorefrontCustomer>(this.base + '/me'))); }
+      catch { this.customer.set(null); }
+      finally { this.checkedSession = true; this.restoringSession = undefined; }
+    })();
+    return this.restoringSession;
   }
   async challenge(): Promise<GoogleChallenge> {
     const challenge = await firstValueFrom(this.http.get<GoogleChallenge>(this.base + '/challenge'));
@@ -32,7 +37,7 @@ export class CustomerAuthService {
   private async post(path: string, body: unknown): Promise<GoogleLoginResult> {
     const result = await firstValueFrom(this.http.post<GoogleLoginResult>(this.base + path, body,
       { headers: { 'X-Storefront-CSRF': this.csrf } }));
-    if (result.customer) { this.customer.set(result.customer); await this.cart.afterLogin(); }
+    if (result.customer) { await this.cart.afterLogin(); this.customer.set(result.customer); }
     return result;
   }
   google(credential: string) { return this.post('/google', { credential }); }

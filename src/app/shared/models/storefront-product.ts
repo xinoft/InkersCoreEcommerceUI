@@ -10,5 +10,5 @@ export interface StorefrontProduct {
   files: StorefrontProductFile[];
 }
 export interface StorefrontProductList {
-  categoryId: number | null; categoryName: string | null; totalCount: number; items: StorefrontProduct[];
+  page?: number; pageSize?: number; categoryId: number | null; categoryName: string | null; totalCount: number; items: StorefrontProduct[];
 }

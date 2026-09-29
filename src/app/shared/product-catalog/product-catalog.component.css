@@ -1,2 +1,4 @@
 :host { display: contents; }
 .rbt-check-group label { overflow-wrap: anywhere; }
+
+.rbt-pagination .disabled{opacity:.4}.rbt-pagination .disabled a{cursor:default}
