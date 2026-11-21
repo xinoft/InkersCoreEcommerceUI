@@ -73,13 +73,13 @@
                                     <ul class="rbt-dropdown-menu rbt-dropdown-menu-elastic currency-menu">
                                         <li class="has-child-menu">
                                             <a href="#">
-                                                <span class="menu-item">$ USD</span>
+                                                <span class="menu-item">₹ INR</span>
                                                 <i class="right-icon fa-regular fa-chevron-down"></i>
                                             </a>
                                             <ul class="sub-menu hover-reverse">
                                                 <li>
                                                     <a href="#" class="active">
-                                                        <span class="menu-item">$ USD</span>
+                                                        <span class="menu-item">₹ INR</span>
                                                     </a>
                                                 </li>
                                                 <li>
@@ -176,9 +176,9 @@
                             </a>
                         </li>
                         <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-5 rbt-wishlist d-none d-lg-flex tooltips tooltip-distance-lg" data-tooltip="wishlist" data-tooltip-position="bottom">
-                            <a class="rbt-round-btn rbt-bg-static-gray" href="wishlist.html">
+                            <a class="rbt-round-btn rbt-bg-static-gray" routerLink="/wishlist">
                                 <i class="fa-regular fa-heart"></i>
-                                <div class="access-box-count">5</div>
+                                <div class="access-box-count">{{ wishlist.items().length }}</div>
                             </a>
                         </li>
 
@@ -868,9 +868,9 @@
 
 
                     <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-5 rbt-wishlist d-none d-lg-flex tooltips tooltip-distance-lg" data-tooltip="Wishlist" data-tooltip-position="bottom">
-                        <a class="rbt-round-btn has-rbt-md-fsize" href="#!" data-bs-toggle="modal" data-bs-target="#wishlistModal">
+                        <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/wishlist">
                             <i class="fa-regular fa-heart"></i>
-                            <div class="access-box-count">7</div>
+                            <div class="access-box-count">{{ wishlist.items().length }}</div>
                         </a>
                     </li>
 
@@ -882,7 +882,7 @@
                                 <span class="access-box-count rbt-shiny">{{ cart.count() }}</span>
                             </span>
                             <div class="content ml--4">
-                                <span class="title-text">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span>
+                                <span class="title-text">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'INR':'symbol':'1.2-2') : 'Unavailable' }}</span>
                             </div>
                         </a>
                     </li>
@@ -1338,13 +1338,13 @@
                                         <ul class="rbt-dropdown-menu rbt-dropdown-menu-elastic currency-menu">
                                             <li class="has-child-menu">
                                                 <a href="#">
-                                                    <span class="menu-item">$ USD</span>
+                                                    <span class="menu-item">₹ INR</span>
                                                     <i class="right-icon fa-regular fa-chevron-down"></i>
                                                 </a>
                                                 <ul class="sub-menu hover-reverse">
                                                     <li>
                                                         <a href="#" class="active">
-                                                            <span class="menu-item">$ USD</span>
+                                                            <span class="menu-item">₹ INR</span>
                                                         </a>
                                                     </li>
                                                     <li>
@@ -1512,7 +1512,7 @@
                                 </div>
                                 <div class="content p-0">
                                     <p>Total Cart</p>
-                                    <span>Total {{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span>
+                                    <span>Total {{ cart.subtotal() != null ? (cart.subtotal() | currency:'INR':'symbol':'1.2-2') : 'Unavailable' }}</span>
                                 </div>
                             </a>
                         </li>
@@ -1686,9 +1686,9 @@
 
 
                     <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-5 rbt-wishlist d-none d-lg-flex tooltips tooltip-distance-lg" data-tooltip="Wishlist" data-tooltip-position="bottom">
-                        <a class="rbt-round-btn has-rbt-md-fsize" href="#!" data-bs-toggle="modal" data-bs-target="#wishlistModal">
+                        <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/wishlist">
                             <i class="fa-regular fa-heart"></i>
-                            <div class="access-box-count">7</div>
+                            <div class="access-box-count">{{ wishlist.items().length }}</div>
                         </a>
                     </li>
 
@@ -1700,7 +1700,7 @@
                                 <span class="access-box-count rbt-shiny">{{ cart.count() }}</span>
                             </span>
                             <div class="content ml--4">
-                                <span class="title-text">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span>
+                                <span class="title-text">{{ cart.subtotal() != null ? (cart.subtotal() | currency:'INR':'symbol':'1.2-2') : 'Unavailable' }}</span>
                             </div>
                         </a>
                     </li>
@@ -2105,3 +2105,4 @@
 </div>
 </header>
 }
+

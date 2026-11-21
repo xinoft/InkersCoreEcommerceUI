@@ -1,1 +1,66 @@
-:host { display: contents; }
+:host { display:block; }
+/* Retain the supplied theme layout; only adapt the data-driven media controls. */
+.detail-thumbnails { display:flex; flex-direction:column; gap:12px; max-height:600px; overflow:auto; }
+.detail-thumbnails button { border:0; padding:0; background:transparent; width:100%; }
+.detail-thumbnails .rbt-thumb-img-sm { aspect-ratio:1; display:flex; align-items:center; justify-content:center; background-color:var(--color-gray-100); }
+.detail-thumbnails img { height:100%; object-fit:contain; }
+.detail-thumbnails button.selected .rbt-thumb-img-sm { background-color:var(--color-brand-300); }
+.detail-thumbnails button:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+.detail-main-media { background:var(--color-gray-100); border-radius:var(--radius-big); overflow:hidden; }
+.detail-main-media .rbt-product-single-img { aspect-ratio:1; }
+.detail-main-media img,.detail-main-media video { width:100%; height:100%; object-fit:contain; }
+.detail-no-image { display:grid; gap:12px; text-align:center; }
+.detail-no-image i { font-size:48px; }
+.detail-colour { display:inline-block; width:24px; height:24px; border:1px solid var(--color-gray-200); border-radius:50%; vertical-align:middle; margin:0 8px; }
+.detail-live-attributes strong { margin-right:8px; }
+.detail-description { overflow-wrap:anywhere; margin-bottom:24px; }
+.product-btn-grp app-add-to-cart { width:100%; }
+@media(max-width:991px) { .detail-thumbnails { flex-direction:row; margin-top:16px; } .detail-thumbnails button { width:80px; flex-shrink:0; } }
+/* Use the same folder silhouettes as the supplied theme, without a second slider owning Angular media state. */
+.detail-main-media { border-radius:0; background-image:url('/assets/images/system/product-single/lg-prd-bg-front.svg'); mask-image:url('/assets/images/system/product-single/lg-prd-bg-front.svg'); -webkit-mask-image:url('/assets/images/system/product-single/lg-prd-bg-front.svg'); mask-size:100% 100%; -webkit-mask-size:100% 100%; mask-repeat:no-repeat; -webkit-mask-repeat:no-repeat; }
+.detail-thumbnails .rbt-thumb-img-sm { mask-image:url('/assets/images/system/product-single/sm-prd-bg-01-front.svg'); -webkit-mask-image:url('/assets/images/system/product-single/sm-prd-bg-01-front.svg'); mask-size:100% 100%; -webkit-mask-size:100% 100%; }
+/* The theme's generic flex row/sticky-media rules assume a Swiper wrapper.
+   Explicit tracks keep Angular's gallery aligned at the top without overflowing. */
+.detail-gallery.rbt-single-product-media-area { display:grid!important; grid-template-columns:minmax(0,1fr) minmax(0,5fr); align-items:start; gap:24px!important; margin:0; }
+.detail-gallery > div { width:auto; max-width:100%; min-width:0; padding:0; margin:0; }
+.detail-gallery > div:first-child { order:0!important; }
+.detail-gallery > div:last-child { order:1!important; }
+.detail-gallery .detail-main-media,.detail-gallery .detail-main-media > .thumbnail { margin:0; padding:0; width:100%; }
+.detail-gallery .rbt-product-single-img { margin:0; padding:0; align-items:start; }
+.detail-gallery .detail-main-media img,.detail-gallery .detail-main-media video { display:block; max-width:100%; }
+.rbt-single-product-content { min-width:0; }
+.rbt-single-product-content .detail-product-title { font-size:var(--h2); line-height:1.25; overflow-wrap:anywhere; }
+@media(max-width:991px) {
+  .detail-gallery.rbt-single-product-media-area { grid-template-columns:minmax(0,1fr); gap:16px!important; }
+  .detail-gallery > div:first-child { order:1!important; }
+  .detail-gallery > div:last-child { order:0!important; }
+  .detail-thumbnails { margin-top:0; }
+}
+@media(max-width:575px) { .rbt-single-product-content .detail-product-title { font-size:28px; } }
+/* Define the media frame itself, rather than relying on percentage heights inside
+   the theme's slider wrappers (which vary with uploaded image proportions). */
+.detail-gallery .detail-main-media { position:relative; aspect-ratio:1; width:100%; align-self:start; }
+.detail-gallery .detail-main-media > .thumbnail { position:absolute; inset:0; height:100%; }
+.detail-gallery .detail-main-media .rbt-product-single-img { position:absolute; inset:0; width:100%; height:100%; aspect-ratio:auto; }
+.detail-gallery .detail-main-media .rbt-product-single-img > img,
+.detail-gallery .detail-main-media .rbt-product-single-img > video { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; object-position:center top; }
+.detail-gallery .detail-thumbnails { align-self:start; padding-top:0; }
+.detail-gallery .detail-thumbnails button { margin-top:0; }
+/* Match the SVG viewBoxes: a square mask box letterboxes these wide shapes,
+   producing a transparent top inset proportional to the gallery width. */
+.detail-gallery .detail-main-media { aspect-ratio:536 / 412; }
+.detail-gallery .detail-thumbnails .rbt-thumb-img-sm { aspect-ratio:88 / 68; }
+/* Live family controls remain independent of the demo variation plugin. */
+.variant-field { margin-top:20px; }
+.variant-swatches,.variant-sizes { display:flex;flex-wrap:wrap;gap:10px;margin-top:10px; }
+.variant-swatches a { display:grid;place-items:center;width:42px;height:42px;border:2px solid #e5e5e5;border-radius:50%;padding:5px; }
+.variant-swatches span { width:100%;height:100%;border-radius:50%;border:1px solid #ddd; }
+.variant-sizes a { min-width:44px;text-align:center;padding:6px 14px;border:2px solid #e5e5e5;border-radius:24px; }
+.variant-swatches a.selected,.variant-sizes a.selected { border-color:var(--color-primary,#435cda);background:#eef1ff; }
+.variant-swatches a:focus-visible,.variant-sizes a:focus-visible { outline:2px solid #435cda;outline-offset:3px; }
+/* Keep custom attribute groups compact while preserving comfortable mobile targets. */
+.variant-custom-field { margin-top:12px; }
+.variant-custom-field strong { font-size:15px;line-height:1.3; }
+.variant-custom-field .variant-sizes { margin-top:5px;gap:7px; }
+.variant-custom-field .variant-sizes a { display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:38px;padding:2px 11px;font-size:14px;line-height:1.4; }
+@media(max-width:600px) { .variant-custom-field .variant-sizes a { min-height:36px; } }

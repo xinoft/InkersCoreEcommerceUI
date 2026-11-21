@@ -7,7 +7,7 @@ const project=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const reference=process.argv.includes('--reference');
 const root=path.resolve(project,reference?'../Template/dest':'dist/inkers-core-ecommerce-ui/browser');
 const port=reference?4301:4302;
-const routes=new Set(['/', '/home', '/home-fashion.html', '/products', '/shop.html', '/product-details', '/product-single-default.html', '/cart', '/cart.html', '/checkout', '/checkout-delivery-step-one.html']);
+const routes=new Set(['/', '/home', '/home-fashion.html', '/products', '/shop.html', '/product-details', '/product-single-default.html', '/cart', '/cart.html', '/checkout', '/checkout-delivery-step-one.html', '/wishlist', '/wishlist.html', '/addresses', '/account', '/account-info.html', '/order-history', '/my-order-history.html']);
 const types={'.html':'text/html','.css':'text/css','.js':'text/javascript','.json':'application/json','.webmanifest':'application/manifest+json','.svg':'image/svg+xml','.webp':'image/webp','.png':'image/png','.jpg':'image/jpeg','.woff2':'font/woff2'};
 http.createServer((req,res)=>{
  let pathname;

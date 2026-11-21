@@ -50,8 +50,9 @@
         <h2 class="h4">Thank you! Your order has been placed.</h2>
         <p>Order <strong>{{receipt.orderNumber}}</strong> · {{receipt.statusName || 'Confirmed'}}</p>
         <p>{{receipt.address.name}} · {{receipt.address.phone}}<br>{{receipt.address.line1}} {{receipt.address.line2}} {{receipt.address.line3}} · {{receipt.address.pincode}}</p>
-        @for(item of receipt.items; track item.productId){<div class="rbt-cart-subttotal"><p>{{item.name}} × {{item.quantity}}@if(item.fulfillment?.length){@for(part of item.fulfillment;track part.id){<small class="d-block">{{part.quantity}} × {{part.statusName}}</small>}}</p><p>{{item.totalAmount | currency:'USD'}}</p></div>}
-        <h3 class="h5">Total: {{receipt.totalAmount | currency:'USD'}}</h3>
+        @for(item of receipt.items; track item.productId){<div class="rbt-cart-subttotal"><p>{{item.name}} × {{item.quantity}}@if(item.fulfillment?.length){@for(part of item.fulfillment;track part.id){<small class="d-block">{{part.quantity}} × {{part.statusName}}</small>}}</p><p>{{item.totalAmount | currency:'INR'}}</p></div>}
+        @if(receipt.couponApplied){<p>Coupon {{receipt.couponApplied}}: −{{receipt.discountAmount | currency:'INR'}}</p>}
+        <h3 class="h5">Total: {{receipt.totalAmount | currency:'INR'}}</h3>
         <p>Your order is recorded. No online payment has been collected.</p>
         <a routerLink="/products" class="rbt-btn">Continue shopping</a>
       </div>
@@ -93,16 +94,18 @@
         <div class="col-12 col-lg-4 mt--24">
           <div class="rbt-sidebar-cart sticky-top"><div class="rbt-sidebar-widget"><div class="rbt-inner">
             <div class="rbt-title-part d-flex mb--12 justify-content-between align-items-center"><h3 class="title h5 mb--0">Order summary</h3><a routerLink="/cart">Edit cart</a></div>
+            <app-cart-coupon (changed)="load()" [disabled]="placing() || !!pending()"></app-cart-coupon>
             @if(quote(); as summary){
-              @for(item of summary.items; track item.productId){<div class="checkout-summary-line"><span>{{item.name}}<small>{{item.quantity}} × {{item.unitPrice | currency:'USD'}}</small></span><strong>{{item.totalAmount | currency:'USD'}}</strong></div>}
+              @for(item of summary.items; track item.productId){<div class="checkout-summary-line"><span>{{item.name}}<small>{{item.quantity}} × {{item.unitPrice | currency:'INR'}}</small></span><strong>{{item.totalAmount | currency:'INR'}}</strong></div>}
               @if(!summary.items.length){<p>Your cart is empty.</p><a routerLink="/products">Continue shopping</a>}
               @else {
-                <div class="rbt-cart-subttotal mt--20"><p>Subtotal ({{summary.quantity}} items)</p><p>{{summary.totalAmount | currency:'USD'}}</p></div>
-                <div class="rbt-cart-subttotal"><p>Delivery charge</p><p>{{0 | currency:'USD'}}</p></div>
-                <hr><div class="rbt-cart-subttotal"><strong>Total</strong><strong>{{summary.totalAmount | currency:'USD'}}</strong></div>
+                <div class="rbt-cart-subttotal mt--20"><p>Subtotal ({{summary.quantity}} items)</p><p>{{(summary.subtotal ?? summary.totalAmount) | currency:'INR'}}</p></div>
+                @if(summary.couponCode){<div class="rbt-cart-subttotal"><p>Coupon ({{summary.couponCode}})</p><p>−{{summary.discountAmount | currency:'INR'}}</p></div>}
+                <div class="rbt-cart-subttotal"><p>Delivery charge</p><p>{{0 | currency:'INR'}}</p></div>
+                <hr><div class="rbt-cart-subttotal"><strong>Total</strong><strong>{{summary.totalAmount | currency:'INR'}}</strong></div>
               }
             }
-            <button type="button" class="rbt-btn w-100 text-center mt--20" [disabled]="loading() || placing() || (!pending() && (!quote()?.items?.length || !selectedAddress() || addingAddress()))" (click)="place()">{{placing() ? 'Placing order…' : pending() ? 'Retry order' : 'Place order'}}</button>
+            <button type="button" class="rbt-btn w-100 text-center mt--20" [disabled]="loading() || placing() || cart.loading() || (!pending() && (!quote()?.items?.length || !selectedAddress() || addingAddress()))" (click)="place()">{{placing() ? 'Placing order…' : pending() ? 'Retry order' : 'Place order'}}</button>
             <button type="button" class="checkout-refresh mt--16" [disabled]="loading() || placing()" (click)="load()">Refresh checkout</button>
           </div></div></div>
         </div>

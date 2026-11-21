@@ -8,8 +8,9 @@ const receipt = { id: 12, orderNumber: 'ORD-000012', totalAmount: 25, quantity: 
 async function setup(page: Page, options: { guest?: boolean; emptyAddresses?: boolean; failure?: 'price' | 'network' } = {}) {
   let addresses = options.emptyAddresses ? [] : [address, { ...address, id: 2, name: 'Office', line1: 'Second street' }];
   let posts: any[] = [], saved: any[] = [], completed = false, failures = 0;
+  await page.route('**/api/ecommerce/wishlist',r=>r.fulfill({json:{items:[],csrfToken:'csrf'}}));
   await page.route('**/api/ecommerce/categories', r => r.fulfill({ json: [] }));
-  await page.route('**/api/ecommerce/auth/me', r => r.fulfill(options.guest ? { status: 401 } : { json: customer }));
+  await page.route('**/api/ecommerce/auth/me', r => r.fulfill(options.guest ? { status: 401 } : { status: 200, json: customer }));
   await page.route('**/api/ecommerce/cart', r => r.fulfill({ json: { items: [], subtotal: 0, totalQuantity: 0, stockAdjusted: false, csrfToken: 'csrf' } }));
   await page.route('**/api/ecommerce/checkout**', async r => {
     const url = new URL(r.request().url());
@@ -141,4 +142,15 @@ test('signing in on checkout waits for guest-cart merge before loading the summa
   await page.locator('#signinModal').getByRole('button', { name: 'Close', exact: true }).click();
   await expect(page.locator('.checkout-summary-line')).toContainText('API Shirt');
   await expect(page.getByRole('button', { name: 'Place order', exact: true })).toBeEnabled();
+});
+
+test('cart coupon savings carry into checkout and can be removed there',async({page})=>{
+ await setup(page);let selected=false;
+ const product={id:10,name:'API Shirt',code:'SHIRT',slug:'shirt',stockCount:10,files:[],categories:[],currentPrice:12.5};
+ const cart=()=>({availableCoupons:[{name:'Your welcome gift',code:'SAVE5',discountKind:1,discountValue:5,minimumOrderAmount:20,maximumDiscount:null,expiresAt:null},{name:'Assigned offer',code:'508A6B807B606A15A2C7E2F682ADC86',discountKind:1,discountValue:100,minimumOrderAmount:1000,maximumDiscount:null,expiresAt:null}],items:[{product,quantity:2,lineTotal:25}],subtotal:25,totalAmount:selected?20:25,discountAmount:selected?5:0,couponCode:selected?'SAVE5':null,totalQuantity:2,stockAdjusted:false,csrfToken:'csrf'});
+ await page.route('**/api/ecommerce/cart**',async r=>{if(r.request().url().endsWith('/coupon')){expect(r.request().headers()['x-storefront-csrf']).toBe('csrf');if(r.request().method()==='POST'){if(r.request().postDataJSON().code!=='SAVE5')return r.fulfill({status:400,json:{message:'Coupon is expired'}});selected=true;}else selected=false;}return r.fulfill({json:cart()});});
+ await page.route('**/api/ecommerce/checkout',r=>r.fulfill({json:{quote:{...quote,subtotal:25,totalAmount:selected?20:25,discountAmount:selected?5:0,couponCode:selected?'SAVE5':null},csrfToken:'csrf'}}));
+ await page.goto('/cart');const control=page.locator('app-cart .rbt-cart-page app-cart-coupon');await control.getByLabel('Coupon code',{exact:true}).fill('BAD');await control.getByRole('button',{name:'Apply',exact:true}).click();await expect(control.getByRole('alert')).toContainText('expired');
+ await expect(control.locator('.coupon-details')).not.toContainText(['Your welcome gift','Assigned offer']);await control.screenshot({path:'test-results/coupon-cards.png'});expect(await control.locator('.rbt-coupon').nth(1).evaluate(element=>element.getBoundingClientRect().height)).toBeLessThan(150);await control.getByRole('button',{name:'Use coupon',exact:true}).first().click();await expect(control).toContainText('You save');await page.goto('/checkout');
+ const summary=page.locator('app-checkout .rbt-sidebar-cart.sticky-top');await expect(summary).toContainText('Coupon (SAVE5)');await expect(summary.locator('strong').last()).toContainText('20.00');await summary.getByRole('button',{name:'Remove',exact:true}).click();await expect(summary).not.toContainText('Coupon (SAVE5)');await expect(summary.locator('strong').last()).toContainText('25.00');
 });

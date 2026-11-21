@@ -38,7 +38,7 @@
           </div></td>
           <td><app-product-price [product]="line.product"></app-product-price></td>
           <td><app-cart-quantity [line]="line"></app-cart-quantity></td>
-          <td><span class="price-text h6 d-block">{{ line.lineTotal != null ? (line.lineTotal | currency:'USD':'symbol':'1.2-2') : 'Unavailable' }}</span></td>
+          <td><span class="price-text h6 d-block">{{ line.lineTotal != null ? (line.lineTotal | currency:'INR':'symbol':'1.2-2') : 'Unavailable' }}</span></td>
         </tr>
       }
     </tbody>

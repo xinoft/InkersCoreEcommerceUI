@@ -1,3 +1,4 @@
+import { AddressBookService } from '../../../shared/services/address-book.service';
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, output, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CheckoutService } from '../../../shared/services/checkout.service';
@@ -10,6 +11,9 @@ import { StorefrontCustomer } from '../../../shared/services/customer-auth.servi
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class CheckoutAddressComponent implements OnInit {
+  readonly initial = input<DeliveryAddress | null>(null);
+  readonly accountMode = input(false);
+  private readonly addressBook = inject(AddressBookService);
   readonly customer = input.required<StorefrontCustomer>();
   readonly saved = output<DeliveryAddress>();
   readonly cancelled = output<void>();
@@ -32,7 +36,18 @@ export class CheckoutAddressComponent implements OnInit {
   ngOnInit(): void {
     const c = this.customer();
     this.form.patchValue({ name: [c.firstName, c.lastName].filter(Boolean).join(' '), phone: c.phone ?? '' });
-    void this.loadCountries();
+    void this.initializeForm();
+  }
+  /** Restores address fields and their dependent geographic options for editing. */
+  private async initializeForm(): Promise<void> {
+    await this.loadCountries();
+    const address = this.initial();
+    if (!address) return;
+    this.form.patchValue({ ...address, line2: address.line2 || '', line3: address.line3 || '' });
+    try {
+      if (address.countryId) this.states.set(await this.api.locations('states', address.countryId));
+      if (address.stateId) this.cities.set(await this.api.locations('cities', address.stateId));
+    } catch (error) { this.error.set(this.api.message(error)); }
   }
   async loadCountries(): Promise<void> {
     try { this.countries.set(await this.api.locations('countries')); }
@@ -57,7 +72,13 @@ export class CheckoutAddressComponent implements OnInit {
     if (this.busy()) return;
     if (this.form.invalid) { this.form.markAllAsTouched(); this.error.set('Please complete the required delivery details.'); return; }
     this.busy.set(true); this.error.set('');
-    try { this.saved.emit(await this.api.addAddress(this.form.getRawValue())); }
+    try {
+      const fields = this.form.getRawValue();
+      if (this.accountMode()) {
+        await this.addressBook.save(fields, this.initial()?.id);
+        this.saved.emit({ ...fields, id: this.initial()?.id || 0 });
+      } else this.saved.emit(await this.api.addAddress(fields));
+    }
     catch (e) { this.error.set(this.api.message(e)); }
     finally { this.busy.set(false); }
   }

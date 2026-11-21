@@ -1,0 +1,169 @@
+:host {
+  display: block;
+  margin: 8px 0;
+  min-width: 0;
+}
+section {
+  min-width: 0;
+}
+.coupon-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  border: 0;
+  background: none;
+  padding: 4px 0 8px;
+  text-align: left;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-heading, #111);
+}
+.coupon-heading > i {
+  color: var(--color-primary, #465ce0);
+}
+.coupon-cards {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  max-width: 100%;
+  padding: 6px 2px 8px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: #8a8a8a #ddd;
+}
+.rbt-coupon {
+  flex: 0 0 min(100%, 300px);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.rbt-coupon .inner {
+  display: flex;
+  align-items: stretch;
+  background: #d9e2f7;
+  border: 2px dashed var(--color-primary, #465ce0);
+  border-radius: 12px;
+  padding: 0;
+  position: relative;
+  height: 100%;
+}
+.rbt-coupon .inner .left-part {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  flex-shrink: 0;
+  border-right: 2px dashed var(--color-primary, #465ce0);
+  padding: 8px 4px;
+}
+.assigned-code {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--color-primary, #465ce0);
+  letter-spacing: 0.4px;
+  overflow-wrap: anywhere;
+}
+.rbt-coupon .inner .coupon-details {
+  min-width: 0;
+  flex: 1;
+  padding: 10px;
+}
+.rbt-coupon .inner .coupon-details .rbt-coupon-info-title {
+  font-size: 16px;
+  margin: 0;
+}
+.rbt-coupon .inner .coupon-details .rbt-coupon-info-list {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-top: 6px !important;
+  padding-left: 18px;
+  margin-bottom: 6px;
+}
+.use-coupon {
+  color: var(--color-primary, #465ce0);
+  border: 0;
+  background: #fff;
+  border-radius: 20px;
+  padding: 5px 14px;
+  font-weight: 600;
+  font-size: 13px;
+}
+.coupon-hint {
+  font-size: 14px;
+  margin: 8px 0;
+}
+.coupon-input {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.coupon-input input {
+  flex: 1;
+  min-width: 120px;
+  height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+}
+.coupon-input .rbt-btn {
+  height: 44px;
+  line-height: 44px;
+  padding: 0 18px;
+}
+.selection {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  margin-top: 12px;
+}
+.selection span {
+  overflow-wrap: anywhere;
+}
+.selection button {
+  border: 0;
+  background: none;
+  color: var(--color-primary, #465ce0);
+  text-decoration: underline;
+  flex-shrink: 0;
+}
+.coupon-error {
+  margin: 8px 0 0;
+  color: #bd3030;
+  font-size: 14px;
+}
+button:disabled {
+  opacity: 0.5;
+}
+.left-part::before,
+.left-part::after {
+  content: '';
+  position: absolute;
+  left: 36px;
+  width: 18px;
+  height: 18px;
+  border: 2px dashed var(--color-primary, #465ce0);
+  border-radius: 50%;
+  background: var(--color-gray-100, #f4f4f4);
+  transform: translate(-50%, -50%);
+}
+.left-part::before {
+  top: 0;
+}
+.left-part::after {
+  top: 100%;
+}
+.assigned-code {
+  height: 92px;
+  max-height: 92px;
+  min-height: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}

@@ -1,4 +1,5 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { WishlistService } from '../services/wishlist.service';
+import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
 import { StorefrontPage } from '../models/storefront-page';
 
 @Component({
@@ -10,6 +11,7 @@ import { StorefrontPage } from '../models/storefront-page';
  preserveWhitespaces: true,
 })
 export class TemplateUtilitiesComponent {
+ readonly wishlist = inject(WishlistService);
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
 }

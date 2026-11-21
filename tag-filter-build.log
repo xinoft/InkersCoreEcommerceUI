@@ -1,0 +1,16 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+chunk-DYV7OULS.js   | -             | 311.99 kB |                85.54 kB
+main-XULMLF3N.js    | main          |   7.93 kB |                 2.65 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 319.92 kB |                88.19 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-VDAM2ERB.js   | core-module   |   1.30 MB |               143.08 kB
+
+Application bundle generation complete. [7.518 seconds] - 2026-11-18T07:15:27.637Z
+
+Output location: D:\Projects\InkersCoreERP\InkersCoreEcommerceUI\dist\inkers-core-ecommerce-ui
+

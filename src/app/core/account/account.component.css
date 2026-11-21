@@ -1,0 +1,5 @@
+.personal-info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0 0}
+.personal-info-grid dt{font-weight:600;margin-bottom:8px}
+.personal-info-grid dd{margin:0;color:var(--color-body,#666);overflow-wrap:anywhere}
+.personal-info-email{grid-column:1/-1}
+@media(max-width:575px){.personal-info-grid{grid-template-columns:1fr;gap:18px}}

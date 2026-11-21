@@ -449,6 +449,8 @@
     <div class="mb--24" role="status">
       <h4>Welcome, {{ customer.firstName }}</h4>
       <p>You are signed in as {{ customer.email }}.</p>
+      <a routerLink="/account" data-bs-dismiss="modal" class="rbt-btn rbt-btn-border w-100 mb--16">My account</a>
+      <a routerLink="/order-history" data-bs-dismiss="modal" class="rbt-btn rbt-btn-border w-100 mb--16">Order history</a>
       <button type="button" class="rbt-btn w-100" [disabled]="busy()" (click)="logout()">Sign out</button>
     </div>
   }
@@ -472,3 +474,4 @@
     </form>
   }
 </ng-template>
+

@@ -1,0 +1,63 @@
+<aside class="rbt-profile-sidebar sticky-top">
+    <div class="rbt-user-profile">
+        <figure class="rbt-user-profile-img">
+            <img src="assets/images/dashboard/user-profile-01.webp" alt="Profile Image">
+        </figure>
+        <div class="pl--12">
+            <h2 class="h6 mb-1">{{ auth.customer()?.firstName }} {{ auth.customer()?.lastName }}</h2>
+            <small>{{ auth.customer()?.email }}</small>
+        </div>
+    </div>
+    <hr class="mb--8 mt--20">
+    <div class="rbt-sidebar-widgets">
+        <div class="rbt-sidebar-single-widget">
+            <nav class="rbt-sidebar-nav-list list-group">
+                <a routerLink="/order-history" routerLinkActive="active">
+                    <span>
+                        <i class="fa-regular fa-cart-shopping-fast mr--4"></i>
+                        Orders
+                    </span>
+                    @if (orderCount() !== null) { <span class="badge bg-primary rounded-pill ms-auto">{{ orderCount() }}</span> }
+                </a>
+            </nav>
+        </div>
+        <div class="rbt-sidebar-single-widget">
+            <h2 class="rbt-title h6">Manage account</h2>
+            <nav class="rbt-sidebar-nav-list list-group">
+                <a routerLink="/addresses" routerLinkActive="active"><span><i class="fa-regular fa-location-dot mr--4"></i> Address</span></a>
+                <a routerLink="/account" routerLinkActive="active">
+                    <span>
+                        <i class="fa-regular fa-user-vneck mr--4"></i>
+                        Personal info
+                    </span>
+                </a>
+            </nav>
+        </div>
+        <div class="rbt-sidebar-single-widget">
+            <h2 class="rbt-title h6">Customer service</h2>
+            <nav class="rbt-sidebar-nav-list list-group">
+                <a href="help-center.html">
+                    <span>
+                        <i class="fa-regular fa-circle-question mr--4"></i>
+                        Help
+                    </span>
+                </a>
+                <a href="terms-policy.html">
+                    <span>
+                        <i class="fa-regular fa-circle-info mr--4"></i>
+                        Terms and conditions
+                    </span>
+                </a>
+            </nav>
+        </div>
+        <hr>
+        <nav class="rbt-sidebar-nav-list list-group">
+            <a href="#" (click)="$event.preventDefault(); logout()">
+                <span>
+                    <i class="fa-regular fa-right-from-bracket mr--4"></i>
+                    Log out
+                </span>
+            </a>
+        </nav>
+    </div>
+@if (error()) { <p role="alert">{{error()}}</p> }</aside>

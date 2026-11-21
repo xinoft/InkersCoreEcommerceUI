@@ -1,0 +1,32 @@
+<app-header-navigation kind="header" variant="home"></app-header-navigation>
+<app-side-navigation kind="mobile" variant="home"></app-side-navigation>
+<app-side-navigation kind="categories" variant="home"></app-side-navigation>
+<app-side-cart kind="cart" variant="home"></app-side-cart>
+<div class="rbt-breadcrumb-two rbt-bg-color-gray-100"><div class="container"><div class="rbt-breadcrumb-inner text-left"><ul class="rbt-breadcrumb-page-list justify-content-start mt--0"><li class="rbt-breadcrumb-item"><a routerLink="/">Home</a></li><li><i class="fa-solid fa-chevron-right"></i></li><li class="rbt-breadcrumb-item"><a routerLink="/account">Profile</a></li><li><i class="fa-solid fa-chevron-right"></i></li><li class="rbt-breadcrumb-item active">Order History</li></ul></div></div></div>
+<main class="rbt-component-area rbt-section-gap rbt-bg-color-gray-light"><div class="container"><div class="row row--12 mt_dec--24">
+  <div class="col-12 col-md-12 col-lg-4 col-xl-3 mt--24"><app-account-sidebar [orderCount]="total()"></app-account-sidebar></div>
+  <section class="col-12 col-md-12 col-lg-8 col-xl-9 mt--24"><div class="rbt-profile-content-area rbt-scrollable-content">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb--24"><h1 class="h3 mb--0">My orders</h1>
+      @if (auth.customer()) { <select aria-label="Filter order status" [value]="status()" (change)="filter($event)" [disabled]="busy()" style="width:auto;min-width:180px"><option value="">All statuses</option>@for (label of statuses; track label; let index = $index) { <option [value]="index + 1">{{label}}</option> }</select> }
+    </div>
+    @if (!auth.customer()) { <button class="rbt-btn" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in to view your orders</button> }
+    @else {
+      @if (busy()) { <p role="status">Loading orders…</p> }
+      @if (error()) { <p role="alert">{{error()}}</p><button class="rbt-btn rbt-btn-sm" (click)="load()">Try again</button> }
+      @if (!busy() && !error() && !orders().length) { <p>No orders found.</p> }
+
+      @for (order of orders(); track order.orderNumber) {
+        <details class="order-card">
+          <summary class="order-summary"><strong>{{order.orderNumber}}</strong><span>{{order.createdAt | date:'mediumDate'}}</span><span class="order-status">{{order.statusName}}</span><strong>{{order.totalAmount | currency:'INR'}}</strong><span class="order-preview"><span>{{order.quantity}} items</span><i class="fa-regular fa-chevron-down"></i></span></summary>
+          <div class="table-responsive order-item-table"><table class="w-100"><thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead><tbody>@for (item of order.items; track $index) { <tr><td><div class="order-product">@if (item.imageUrl) { <img [src]="item.imageUrl" [alt]="item.name" loading="lazy" (error)="imageFailed($event)"> }<div>{{item.name}}<small class="d-block">{{item.code}}</small></div></div></td><td>{{item.quantity}}</td><td>{{item.unitPrice | currency:'INR'}}</td><td>{{item.totalAmount | currency:'INR'}}</td></tr> }</tbody></table></div>
+        </details>
+      }
+      @if (total() > 10) { <nav aria-label="Order history pages" class="d-flex justify-content-between mt--24"><button class="rbt-btn rbt-btn-sm" [disabled]="busy() || page() <= 1" (click)="move(-1)">Previous</button><span>Page {{page()}}</span><button class="rbt-btn rbt-btn-sm" [disabled]="busy() || page() * 10 >= total()" (click)="move(1)">Next</button></nav> }
+    }
+  </div></section>
+</div></div></main>
+<app-login></app-login>
+
+
+
+

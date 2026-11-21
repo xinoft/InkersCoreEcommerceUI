@@ -1,0 +1,95 @@
+> Building...
+√ Building...
+Application bundle generation failed. [4.581 seconds] - 2026-11-20T07:52:24.942Z
+
+X [ERROR] NG5002: Unexpected closing block. The block may have been closed earlier. Did you forget to close the <div> element? If you meant to write the `}` character, you should use the "&#125;" HTML entity instead. [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:267:0:
+      267 │ }
+          ╵ ^
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:664:20:
+      664 │                     </div>
+          ╵                     ~~~~~~
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:665:16:
+      665 │                 </div>
+          ╵                 ~~~~~~
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:666:12:
+      666 │             </div>
+          ╵             ~~~~~~
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:667:8:
+      667 │         </div>
+          ╵         ~~~~~~
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing tag "div". It may happen when the tag has already been closed by another tag. For more info see https://www.w3.org/TR/html5/syntax.html#closing-elements-that-have-implied-end-tags [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:668:4:
+      668 │     </div>
+          ╵     ~~~~~~
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+
+X [ERROR] NG5002: Unexpected closing block. The block may have been closed earlier. If you meant to write the `}` character, you should use the "&#125;" HTML entity instead. [plugin angular-compiler]
+
+    src/app/core/product-details/product-details.component.html:3333:0:
+      3333 │ }
+           ╵ ^
+
+  Error occurs in the template of component ProductDetailsComponent.
+
+    src/app/core/product-details/product-details.component.ts:18:72:
+      18 │ ...',standalone:false,templateUrl:'./product-details.component.html',
+         ╵                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+

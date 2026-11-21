@@ -1,0 +1,13 @@
+> Building...
+√ Building...
+Application bundle generation complete. [4.297 seconds] - 2026-11-17T10:50:47.935Z
+
+
+ RUN  v4.1.11 D:/Projects/InkersCoreERP/InkersCoreEcommerceUI
+
+
+ Test Files  7 passed (7)
+      Tests  29 passed (29)
+   Start at  16:20:48
+   Duration  3.75s (transform 2.47s, setup 3.53s, import 2.77s, tests 483ms, environment 6.68s)
+

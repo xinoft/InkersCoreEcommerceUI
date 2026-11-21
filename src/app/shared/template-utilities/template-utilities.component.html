@@ -41,10 +41,10 @@
                     </li>
 
                     <li class="rbt-access-box rbt-wishlist">
-                        <a class="rbt-round-btn has-rbt-md-fsize" href="#!" data-bs-toggle="modal" data-bs-target="#wishlistModal">
+                        <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/wishlist">
                             <i class="fa-regular fa-heart"></i>
-                            <div class="access-box-count">3</div>
-                            <span class="rbt-toolbar-label"> Wishist</span>
+                            <div class="access-box-count">{{ wishlist.items().length }}</div>
+                            <span class="rbt-toolbar-label"> Wishlist</span>
                         </a>
                     </li>
 

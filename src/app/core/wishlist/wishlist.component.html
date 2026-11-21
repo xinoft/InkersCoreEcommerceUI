@@ -1,0 +1,56 @@
+<app-header-navigation kind="header" variant="home"></app-header-navigation>
+<app-side-navigation kind="mobile" variant="home"></app-side-navigation>
+<app-side-cart kind="cart" variant="home"></app-side-cart>
+<app-side-navigation kind="categories" variant="home"></app-side-navigation>
+<main class="rbt-component-area rbt-wishlist-area rbt-section-gap2Bottom pt--40">
+  <div class="container"><div class="row">
+    <div class="col-12">
+      <div class="rbt-component-section-title rbt-gap--4 mb--40 p-0 border-0 text-center">
+        <h1 class="rbt-title mb--8"><span class="rbt-text-bold">Wishlist</span></h1>
+      </div>
+    </div>
+    <div class="col-12 col-lg-10 mx-auto">
+      @if (!wishlist.auth.customer()) {
+        <div class="text-center"><button class="rbt-btn" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in to view your wishlist</button></div>
+      } @else {
+        @if (wishlist.busy()) { <p role="status">Updating wishlist…</p> }
+        @if (wishlist.message()) { <p role="alert">{{ wishlist.message() }}</p> }
+        @if (!wishlist.busy() && !wishlist.items().length && !wishlist.message()) {
+          <div class="text-center"><p>Your wishlist is empty.</p><a routerLink="/products" class="rbt-btn">Browse products</a></div>
+        }
+        @if (wishlist.items().length) {
+          <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray pt--0 pb--0 mb--20 rbt-scrollable-content">
+            <table class="rbt-transparent-table-one rbt-wishlist-table mb--0" aria-label="Saved products">
+              <tbody>
+                @for (line of wishlist.items(); track line.productId) {
+                  <tr>
+                    <td class="rbt-product-remove-btn-wrapper">
+                      <button type="button" class="rbt-product-remove-btn rbt-round-btn" [attr.aria-label]="'Remove ' + line.name + ' from wishlist'" [disabled]="wishlist.busy()" (click)="wishlist.change(line.productId, true)"><span><i class="fa-solid fa-xmark"></i></span></button>
+                    </td>
+                    <td class="product-thumbnail">
+                      @if (image(line.product); as url) { <a routerLink="/product-details" [queryParams]="{productId:line.productId}"><img [src]="url" [alt]="line.name" loading="lazy" (error)="hideImage($event)"></a> }
+                      @else { <i class="fa-regular fa-image" aria-label="No product image"></i> }
+                    </td>
+                    <td class="rbt-wish-product-info">
+                      <h2 class="rbt-wish-product-name h6"><a [routerLink]="line.product ? '/product-details' : null" [queryParams]="{productId:line.productId}">{{ line.product?.name || line.name }}</a></h2>
+                      @if (line.product; as product) {
+                        <div class="rbt-product-price-text rbt-text-color-primary"><app-product-price [product]="product"></app-product-price></div>
+                        <span class="rbt-product-id"><span class="rbt-text-semi-bold">SKU:</span> {{ product.code }}</span>
+                      }
+                      @if (line.priceChanged) { <p class="wishlist-price-alert" role="status">Price changed · Saved price: {{ line.savedPrice == null ? 'Unavailable' : (line.savedPrice | currency:'INR') }}</p> }
+                    </td>
+                    <td class="rbt-product-stock-status">
+                      <div class="rbt-product-badge border-rounded" [class.rbt-product-badge-bg-light-green]="line.product && line.product.stockCount > 0">{{ !line.product ? 'UNAVAILABLE' : line.product.stockCount > 0 ? 'IN STOCK' : 'OUT OF STOCK' }}</div>
+                    </td>
+                    <td><div class="rbt-button-group">@if (line.product; as product) { <app-add-to-cart [product]="product"></app-add-to-cart> }</div></td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        }
+      }
+    </div>
+  </div></div>
+</main>
+<app-login></app-login>

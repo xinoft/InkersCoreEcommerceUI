@@ -64,7 +64,7 @@ export class CheckoutComponent extends TemplatePage {
       if (sequence !== this.sequence) return;
       this.addresses.set(addresses);
       const selected = this.selectedAddress();
-      this.selectedAddress.set(pending?.addressId ?? (addresses.some(a => a.id === selected) ? selected : addresses[0]?.id ?? null));
+      this.selectedAddress.set(pending?.addressId ?? (addresses.some(a => a.id === selected) ? selected : (addresses.find(a => a.id === this.api.defaultAddressId)?.id ?? addresses[0]?.id ?? null)));
       this.addingAddress.set(addresses.length === 0 && !pending);
       const quote = await this.api.quote();
       if (sequence !== this.sequence) return;
@@ -87,7 +87,7 @@ export class CheckoutComponent extends TemplatePage {
   }
   async place(): Promise<void> {
     const customerId = this.auth.customer()?.id;
-    if (!customerId || this.placing() || this.loading()) return;
+    if (!customerId || this.placing() || this.loading() || this.cart.loading()) return;
     let request = this.pending();
     if (!request) {
       const quote = this.quote(), addressId = this.selectedAddress();

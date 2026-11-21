@@ -1,0 +1,16 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+chunk-RFRPJMHJ.js   | -             | 311.98 kB |                85.55 kB
+main-67VCXF5N.js    | main          |   7.90 kB |                 2.62 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 319.88 kB |                88.17 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-RMXVOWLA.js   | core-module   |   1.29 MB |               140.60 kB
+
+Application bundle generation complete. [7.037 seconds] - 2026-11-16T16:51:19.531Z
+
+Output location: D:\Projects\InkersCoreERP\InkersCoreEcommerceUI\dist\inkers-core-ecommerce-ui
+

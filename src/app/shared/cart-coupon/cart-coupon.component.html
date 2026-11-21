@@ -1,0 +1,115 @@
+<section aria-label="Coupon">
+  <button
+    type="button"
+    class="coupon-heading rbt-collapse-btn"
+    [attr.aria-expanded]="expanded()"
+    (click)="expanded.set(!expanded())"
+  >
+    <span
+      ><i class="fa-regular fa-ticket mr--8" aria-hidden="true"></i> Select or input Coupon</span
+    >
+    <i
+      class="fa-regular"
+      [class.fa-chevron-up]="expanded()"
+      [class.fa-chevron-down]="!expanded()"
+      aria-hidden="true"
+    ></i>
+  </button>
+  @if (expanded()) {
+    @if (cart.availableCoupons().length) {
+      <div class="coupon-cards" tabindex="0" aria-label="Coupons assigned to you">
+        @for (coupon of cart.availableCoupons(); track coupon.code) {
+          <article class="rbt-coupon" [attr.aria-label]="coupon.name">
+            <div class="inner">
+              <div class="left-part" [title]="coupon.code">
+                <span class="assigned-code">{{ coupon.code }}</span>
+              </div>
+              <div class="coupon-details">
+                <h4 class="rbt-coupon-info-title b1">
+                  @if (coupon.discountKind === 2) {
+                    UP TO {{ coupon.discountValue }}% OFF
+                  } @else {
+                    {{ coupon.discountValue | currency: 'INR' }} OFF
+                  }
+                </h4>
+                <ul class="rbt-coupon-info-list mt--12">
+                  <li>
+                    <span>
+                      @if (coupon.expiresAt) {
+                        Valid until {{ coupon.expiresAt | date: 'medium' }}
+                      } @else {
+                        No expiry
+                      }
+                    </span>
+                  </li>
+                  <li>
+                    <span
+                      >Minimum spend
+                      <strong>{{ coupon.minimumOrderAmount | currency: 'INR' }}</strong></span
+                    >
+                  </li>
+                  @if (coupon.discountKind === 2) {
+                    <li>
+                      <span
+                        >Maximum discount
+                        <strong>{{ coupon.maximumDiscount | currency: 'INR' }}</strong></span
+                      >
+                    </li>
+                  }
+                </ul>
+                <button
+                  type="button"
+                  class="use-coupon"
+                  [disabled]="disabled || cart.loading() || cart.couponCode() === coupon.code"
+                  (click)="choose(coupon.code)"
+                >
+                  {{ cart.couponCode() === coupon.code ? 'Applied' : 'Use coupon' }}
+                </button>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+    <p class="coupon-hint">If you have a coupon code, please apply it below.</p>
+    <div class="coupon-input">
+      <input
+        aria-label="Coupon code"
+        type="text"
+        maxlength="32"
+        autocomplete="off"
+        [value]="code()"
+        (input)="code.set($any($event.target).value)"
+        (keydown.enter)="apply($event)"
+        [disabled]="disabled || cart.loading()"
+        placeholder="Coupon code"
+      />
+      <button
+        type="button"
+        class="rbt-btn rbt-btn-sm"
+        [disabled]="disabled || cart.loading() || !code().trim()"
+        (click)="apply()"
+      >
+        Apply
+      </button>
+    </div>
+    @if (cart.couponCode()) {
+      <div class="selection">
+        <span
+          ><strong>{{ cart.couponCode() }}</strong>
+          @if (!cart.couponError()) {
+            — You save {{ cart.discountAmount() | currency: 'INR' }}
+          }</span
+        ><button type="button" [disabled]="disabled || cart.loading()" (click)="remove()">
+          Remove
+        </button>
+      </div>
+    }
+    @if (cart.couponError()) {
+      <p class="coupon-error" role="alert">{{ cart.couponError() }}</p>
+    }
+    @if (error()) {
+      <p class="coupon-error" role="alert">{{ error() }}</p>
+    }
+  }
+</section>

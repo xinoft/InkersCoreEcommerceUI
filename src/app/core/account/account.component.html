@@ -1,0 +1,12 @@
+<app-header-navigation kind="header" variant="home"></app-header-navigation>
+<app-side-navigation kind="mobile" variant="home"></app-side-navigation>
+<app-side-navigation kind="categories" variant="home"></app-side-navigation>
+<app-side-cart kind="cart" variant="home"></app-side-cart>
+<div class="rbt-breadcrumb-two rbt-bg-color-gray-100"><div class="container"><div class="rbt-breadcrumb-inner text-left"><ul class="rbt-breadcrumb-page-list justify-content-start mt--0"><li class="rbt-breadcrumb-item"><a routerLink="/">Home</a></li><li><i class="fa-solid fa-chevron-right"></i></li><li class="rbt-breadcrumb-item active">Personal info</li></ul></div></div></div>
+<main class="rbt-component-area rbt-section-gap rbt-bg-color-gray-light"><div class="container"><div class="row row--12 mt_dec--24">
+<div class="col-12 col-md-12 col-lg-4 col-xl-3 mt--24"><app-account-sidebar></app-account-sidebar></div>
+<div class="col-12 col-md-12 col-lg-8 col-xl-9 mt--24"><div class="rbt-profile-content-area"><h1 class="h3">Personal info</h1>
+@if (auth.customer(); as customer) { <dl class="personal-info-grid"><div><dt>First name</dt><dd>{{customer.firstName}}</dd></div><div><dt>Last name</dt><dd>{{customer.lastName}}</dd></div><div><dt>Phone</dt><dd>{{customer.phone || 'Not provided'}}</dd></div><div class="personal-info-email"><dt>Email</dt><dd>{{customer.email}}</dd></div></dl> }
+@else { <button class="rbt-btn" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in</button> }
+</div></div></div></div></main><app-login></app-login>
+

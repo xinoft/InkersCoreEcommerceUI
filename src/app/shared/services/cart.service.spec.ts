@@ -36,6 +36,21 @@ describe('Server cart state', () => {
     expect(service.count()).toBe(1);
     TestBed.inject(HttpTestingController).expectNone('/api/ecommerce/cart/items/1');
   });
+  it('applies and removes a coupon using server totals and CSRF', async () => {
+    const service=await cart(2), http=TestBed.inject(HttpTestingController);
+    const apply=service.applyCoupon(' welcome10 '); const request=http.expectOne('/api/ecommerce/cart/coupon');
+    expect(request.request.method).toBe('POST');expect(request.request.body).toEqual({code:'welcome10'});expect(request.request.headers.get('X-Storefront-CSRF')).toBe('csrf-test');
+    request.flush({...response(2),subtotal:100,couponCode:'WELCOME10',discountAmount:10,totalAmount:90});expect(await apply).toBe(true);
+    expect(service.totalAmount()).toBe(90);expect(service.discountAmount()).toBe(10);
+    const remove=service.removeCoupon();const deletion=http.expectOne('/api/ecommerce/cart/coupon');expect(deletion.request.method).toBe('DELETE');
+    deletion.flush({...response(2),subtotal:100,totalAmount:100});await remove;expect(service.couponCode()).toBeNull();expect(service.totalAmount()).toBe(100);
+  });
+  it('keeps an applied coupon when a replacement is rejected and resets account savings',async()=>{
+    const service=await cart(2),http=TestBed.inject(HttpTestingController);
+    const apply=service.applyCoupon('VALID');http.expectOne('/api/ecommerce/cart/coupon').flush({...response(2),subtotal:100,couponCode:'VALID',discountAmount:10,totalAmount:90});await apply;
+    const rejected=service.applyCoupon('BAD');http.expectOne('/api/ecommerce/cart/coupon').flush({message:'Expired coupon'},{status:400,statusText:'Bad Request'});expect(await rejected).toBe(false);expect(service.couponCode()).toBe('VALID');expect(service.totalAmount()).toBe(90);
+    const reset=service.refresh(true);expect(service.couponCode()).toBeNull();expect(service.discountAmount()).toBe(0);http.expectOne('/api/ecommerce/cart').flush(response());await reset;
+  });
   it('removes and clears using server responses', async () => {
     const service = await cart(1);
     const remove = service.remove(1);

@@ -1,0 +1,11 @@
+.order-card{border:1px solid #dfe3ed;border-radius:10px;margin-bottom:14px;background:#fff;overflow:hidden;box-shadow:0 2px 8px #24325808}
+.order-summary{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr auto;align-items:center;gap:14px;padding:16px;background:#f6f8fc;cursor:pointer;font-size:14px;list-style:none}
+.order-summary::-webkit-details-marker{display:none}.order-summary strong{color:#20283d}.order-summary>strong:first-child{color:var(--color-primary,#405bd7)}
+.order-status{display:inline-flex;justify-self:start;border-radius:5px;padding:4px 8px;font-size:11px;line-height:18px;font-weight:600;color:#354fc0;background:#e7edff}
+.order-card[open] .order-summary{border-bottom:1px solid #e4e8f0}.order-card[open] summary .fa-chevron-down{transform:rotate(180deg)}
+.order-item-table{padding:8px 16px}.order-item-table th,.order-item-table td{padding:10px 8px;border-bottom:1px solid #eef0f5;font-size:13px;vertical-align:middle}.order-item-table tr:last-child td{border-bottom:0}.order-item-table th{font-size:12px;color:#777;font-weight:500}.order-item-table table{min-width:480px}.order-product{display:flex;align-items:center;gap:12px}.order-product img{width:52px;height:62px;object-fit:contain;border-radius:6px;background:#f5f6fa;flex-shrink:0}.order-product small{font-size:11px;color:#888;margin-top:4px}
+@media(max-width:767px){.order-summary{grid-template-columns:1fr 1fr;padding:12px;gap:10px;font-size:13px}.order-summary>span:last-child{grid-column:1/-1;text-align:right;font-size:12px}.order-item-table{padding:6px 8px}.order-product img{width:42px;height:52px}}
+
+.order-preview,.order-thumbnails{display:flex;align-items:center;gap:6px}.order-preview{justify-content:flex-end}.order-thumbnails img{display:block;width:36px;height:44px;object-fit:contain;border-radius:4px;background:#fff}.order-product img{display:block;max-width:none}
+
+.order-item-table table{border-collapse:collapse;border-bottom:1px solid #dfe3ed}.order-item-table tr:last-child td{border-bottom:1px solid #dfe3ed}.order-card{border-bottom:1px solid #dfe3ed}

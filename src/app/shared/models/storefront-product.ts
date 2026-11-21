@@ -1,7 +1,15 @@
+export interface StorefrontAttribute {attributeId:number;name:string;valueId:number;value:string;}
 export interface StorefrontProductFile {
   id: number; name: string; contentType: string; fileSize: number; isDefault: boolean; url: string;
 }
+export interface ProductVariant { customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
 export interface StorefrontProduct {
+  customAttributes?:StorefrontAttribute[];
+  variants?: ProductVariant[];
+  scheduledOfferEndsAt?:string|null;
+  colour?: string|null; size?: string|null; unit?: string|null;
+  dimensions?: {dimensionType:string;measurementValue:number;dimensionUnit:string}[];
+  tags?: {id:number;name:string;icon:string}[];
   id: number; name: string; code: string; slug: string;
   shortDescription: string | null; fullDescription: string | null;
   price?: number | null; offerPrice?: number | null; currentPrice?: number | null;
@@ -10,5 +18,9 @@ export interface StorefrontProduct {
   files: StorefrontProductFile[];
 }
 export interface StorefrontProductList {
+  priceCounts?: Record<string, number>;
+  colourCounts?: Record<string, number>;
   page?: number; pageSize?: number; categoryId: number | null; categoryName: string | null; totalCount: number; items: StorefrontProduct[];
 }
+
+

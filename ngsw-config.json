@@ -16,5 +16,5 @@
       "resources": { "files": ["/assets/images/**", "/favicon.ico"] }
     }
   ],
-  "navigationUrls": ["/", "/index.html", "/home", "/home-fashion.html", "/products", "/shop.html", "/product-details", "/product-single-default.html", "/cart", "/cart.html", "/checkout", "/checkout-delivery-step-one.html"]
+  "navigationUrls": ["/", "/index.html", "/home", "/home-fashion.html", "/products", "/shop.html", "/product-details", "/product-single-default.html", "/cart", "/cart.html", "/checkout", "/checkout-delivery-step-one.html", "/wishlist", "/wishlist.html", "/addresses", "/account", "/account-info.html", "/order-history", "/my-order-history.html"]
 }

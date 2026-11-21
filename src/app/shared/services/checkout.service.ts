@@ -8,9 +8,10 @@ export class CheckoutService {
   private readonly http = inject(HttpClient);
   private readonly base = '/api/ecommerce/checkout';
   private csrf = '';
+  defaultAddressId: number | null = null;
   async addresses(): Promise<DeliveryAddress[]> {
-    const result = await firstValueFrom(this.http.get<{ addresses: DeliveryAddress[]; csrfToken: string }>(this.base + '/addresses').pipe(timeout(15000)));
-    this.csrf = result.csrfToken; return result.addresses;
+    const result = await firstValueFrom(this.http.get<{ addresses: DeliveryAddress[]; defaultId?: number | null; csrfToken: string }>(this.base + '/addresses').pipe(timeout(15000)));
+    this.csrf = result.csrfToken; this.defaultAddressId = result.defaultId ?? null; return result.addresses;
   }
   async quote(): Promise<CheckoutQuote> {
     const result = await firstValueFrom(this.http.get<{ quote: CheckoutQuote; csrfToken: string }>(this.base).pipe(timeout(15000)));

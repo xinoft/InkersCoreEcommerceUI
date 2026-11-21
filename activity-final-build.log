@@ -1,0 +1,19 @@
+> Building...
+√ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+chunk-WZ3BMHGC.js   | -             | 322.27 kB |                88.30 kB
+main-PX72UGGS.js    | main          |   7.94 kB |                 2.65 kB
+styles-5INURTSO.css | styles        |   0 bytes |                 0 bytes
+
+                    | Initial total | 330.21 kB |                90.95 kB
+
+Lazy chunk files    | Names         |  Raw size | Estimated transfer size
+chunk-PP6IBURE.js   | core-module   |   1.18 MB |               138.96 kB
+
+Application bundle generation complete. [5.288 seconds] - 2026-11-20T07:59:29.566Z
+
+▲ [WARNING] src/app/core/product-details/product-details.component.css exceeded maximum budget. Budget 4.00 kB was not met by 977 bytes with a total of 4.98 kB.
+
+
+Output location: D:\Projects\InkersCoreERP\InkersCoreEcommerceUI\dist\inkers-core-ecommerce-ui
+

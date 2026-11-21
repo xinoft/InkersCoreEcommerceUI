@@ -1,7 +1,10 @@
+import { CartCouponComponent } from './cart-coupon/cart-coupon.component';
+import { AccountSidebarComponent } from './account-sidebar/account-sidebar.component';
 import { ProductPriceComponent } from './product-price/product-price.component';
 import { AddToCartComponent } from './add-to-cart/add-to-cart.component';
 import { CartItemsComponent } from './cart-items/cart-items.component';
 import { CartQuantityComponent } from './cart-quantity/cart-quantity.component';
+import { WishlistButtonComponent } from './wishlist-button/wishlist-button.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -17,6 +20,7 @@ import { CategoryNavigationComponent } from './category-navigation/category-navi
 import { ProductCatalogComponent } from './product-catalog/product-catalog.component';
 import { ProductCardComponent } from './product-card/product-card.component';
 
-const COMPONENTS = [ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
-@NgModule({ declarations: COMPONENTS, imports: [CommonModule, RouterModule], exports: COMPONENTS })
+const COMPONENTS = [AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
+@NgModule({ declarations: COMPONENTS, imports: [CommonModule, RouterModule, CartCouponComponent], exports: [...COMPONENTS, CartCouponComponent] })
 export class SharedModule {}
+

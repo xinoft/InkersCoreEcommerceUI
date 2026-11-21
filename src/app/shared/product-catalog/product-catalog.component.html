@@ -97,181 +97,12 @@
             <!-- End Widget Area  -->
 
             <!-- Start Widget Area  -->
-            <div class="rbt-single-widget rbt-widget-categories">
-                <div class="rbt-single-widget-inner">
-                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
-                        <a data-bs-toggle="collapse" href="#rbt-collapse-7" role="button" aria-expanded="false" aria-controls="rbt-collapse-7">
-                            Filter by price
-                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                        </a>
-                    </h2>
-                    <div class="collapse show" id="rbt-collapse-7">
-                        <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-fil-1" type="checkbox" name="rbt-cat-list-fil-1">
-                                <label for="rbt-cat-list-fil-1">Under $25 <span class="rbt-lable count">(9)</span></label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-fil-2" type="checkbox" name="rbt-cat-list-fil-2">
-                                <label for="rbt-cat-list-fil-2">$25 to $50 <span class="rbt-lable count">(12)</span></label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-fil-3" type="checkbox" name="rbt-cat-list-fil-3">
-                                <label for="rbt-cat-list-fil-3">$50 to $100 <span class="rbt-lable count">(67)</span></label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-fil-4" type="checkbox" name="rbt-cat-list-fil-4">
-                                <label for="rbt-cat-list-fil-4">$100 to $200<span class="rbt-lable count">(30)</span></label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-fil-5" type="checkbox" name="rbt-cat-list-fil-5">
-                                <label for="rbt-cat-list-fil-5">$200 &amp; Above<span class="rbt-lable count">(89)</span></label>
-                            </li>
-                        </ul>
-                        <div class="rbt-price-range-slider">
-                            <div id="rbt-slider-range" class="rbt-range-bar"></div>
-
-                            <p class="rbt-range-value">
-                                <input type="text" id="amount" readonly="">
-                            </p>
-                        </div>
-                        <div class="rbt-price-input-grp">
-                            <input type="number" min="0" placeholder="$ Min">
-                            <input type="number" min="0" placeholder="$ Max">
-                            <a href="#" class="rbt-btn">$Go</a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Widget Area  -->
+            <ng-container *ngTemplateOutlet="priceFilter; context: { prefix: 'desktop' }"></ng-container>
+<!-- End Widget Area  -->
 
             <!-- Start Widget Area  -->
-            <div class="rbt-single-widget rbt-widget-categories">
-                <div class="rbt-single-widget-inner">
-                    <h2 class="rbt-widget-title rbt-widget-title-without-border pb--0 h4">
-                        <a data-bs-toggle="collapse" href="#rbt-collapse-8" role="button" aria-expanded="false" aria-controls="rbt-collapse-8">
-                            Filter by color
-                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                        </a>
-                    </h2>
-                    <div class="rbt-inner-search-field border-0 pt--16 pb--16">
-                        <div class="rbt-search-input-section rbt-sm-search-section">
-                            <input class="rbt-filter-search-field" type="text" placeholder="Search and Select Product">
-                            <span class="search-btn search-btn-dark bg-transparent rbt-text-color-gray-400"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></span>
-                        </div>
-                    </div>
-                    <div class="collapse show" id="rbt-collapse-8">
-                        <div class="rbt-has-show-more">
-                            <span class="rbt-filter-item-not-found rbt-text-color-danger">Color not matched</span>
-                            <ul class="rbt-sidebar-list-wrapper rbt-categories-list-color-swatch rbt-search-filter-item-list rbt-has-show-more-inner-content">
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-black"></span>
-                                            <span class="rbt-color-swatch-text">Black</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(33)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content active">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-blue"></span>
-                                            <span class="rbt-color-swatch-text">Blue</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(56)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-brown"></span>
-                                            <span class="rbt-color-swatch-text">Brown</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(90)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-gray"></span>
-                                            <span class="rbt-color-swatch-text">Gray</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(33)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-green"></span>
-                                            <span class="rbt-color-swatch-text">Green</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(46)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-orange"></span>
-                                            <span class="rbt-color-swatch-text">Orange</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(94)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-red"></span>
-                                            <span class="rbt-color-swatch-text">Red</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(85)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-yellow"></span>
-                                            <span class="rbt-color-swatch-text">Yellow</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(55)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-orange"></span>
-                                            <span class="rbt-color-swatch-text">Orange</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(94)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-red"></span>
-                                            <span class="rbt-color-swatch-text">Red</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(85)</span>
-                                </li>
-                                <li class="rbt-color-swatch-group">
-                                    <a href="#" class="rbt-color-swatch-content">
-                                        <span class="rbt-color-swatch">
-                                            <span class="rbt-color-swatch-bg rbt-swatch-bg-yellow"></span>
-                                            <span class="rbt-color-swatch-text">Yellow</span>
-                                        </span>
-                                    </a>
-                                    <span class="rbt-color-swatch-count">(55)</span>
-                                </li>
-                            </ul>
-                            <div class="rbt-show-more-btn-area">
-                                <button class="rbt-show-more-btn">Show More</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Widget Area  -->
+            <ng-container *ngTemplateOutlet="colourFilter; context: { prefix: 'desktop' }"></ng-container>
+<!-- End Widget Area  -->
 
             <!-- Start Widget Area  -->
             <div class="rbt-single-widget rbt-widget-categories">
@@ -385,36 +216,24 @@
     <div class="col-md-12">
         <div class="rbt-shop-tools-wrapper">
             <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper w-100">
-                <p class="rbt-shop-tools-title h6">Fast FIlter :</p>
+                <p class="rbt-shop-tools-title h6">Fast Filter :</p>
                 <div class="rbt-shop-filter-tag-list rbt-tag-list rbt-tag-list-rounded rbt-tag-list-var-one">
-                    <a href="#"><i class="fa-regular fa-truck-fast"></i> Featured</a>
-                    <a href="#"><i class="fa-sharp fa-regular fa-stars"></i> Best Sellers</a>
-                    <a href="#"><i class="fa-regular fa-badge-check"></i> Top Rated </a>
-                    <a href="#"><i class="fa-regular fa-money-bill"></i> New</a>
-                    <a href="#"><i class="fa-sharp fa-regular fa-calendar-days"></i> Top Items</a>
-                    <a href="#"><i class="fa-sharp fa-regular fa-stars"></i> Popular Item</a>
-                    <a href="#"><i class="fa-regular fa-badge-check"></i> Top Rated </a>
-                    <a href="#"><i class="fa-regular fa-palette"></i> Best Colors</a>
+                    @for (tag of tagOptions(); track tag.id) {
+                    <a href="#" [class.catalog-tag-selected]="selectedTags().includes(tag.id)" [attr.aria-pressed]="selectedTags().includes(tag.id)" role="button" (click)="chooseTag(tag.id,$event)"><i [class]="tag.icon" aria-hidden="true"></i> {{ tag.name }}</a>
+                    }
                 </div>
             </div>
         </div>
         <div class="rbt-shop-tools-wrapper rbt-shop-tools-wrapper-var-one mt--20 mt_sm--12">
             <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper sm_w-100 md_w-100">
                 <p class="rbt-shop-tools-title h6">{{ resultSummary() }}</p>
-                <div class="rbt-shop-view-btn-list rbt-tag-list-rounded rbt-shop-view-menu d-none d-lg-flex">
-                    <a href="#" class="tooltips" data-tooltip="List Style" data-tooltip-position="top"><i class="fa-regular fa-list"></i></a>
-                    <a href="#" class="tooltips" data-tooltip="Two Column" data-tooltip-position="top"><i class="fa-regular fa-grid-2"></i></a>
-                    <a class="active tooltips" href="#" data-tooltip="Three Column" data-tooltip-position="top"><i class="fa-sharp fa-light fa-grid"></i></a>
-                    <a href="#" class="tooltips" data-tooltip="Four Column" data-tooltip-position="top"><i class="fa-sharp fa-light fa-grid-4"></i></a>
+                <div class="catalog-layout-controls d-none d-lg-flex" role="group" aria-label="Products per row">
+                    @for (count of [2,3,4]; track count) { <button type="button" [class.active]="columns() === count" [attr.aria-pressed]="columns() === count" [attr.aria-label]="count + ' products per row'" [title]="count + ' products per row'" (click)="chooseColumns(count,$event)"><i class="fa-regular" [class.fa-grid-2]="count === 2" [class.fa-grid]="count === 3" [class.fa-grid-4]="count === 4"></i></button> }
                 </div>
                 <div class="rbt-shop-tools-title h3 rbt--text-color-heading d-flex w-100 justify-content-end d-lg-none">
                     <div class="rbt-modern-select rbt-shop-view-sort-select-one rbt-shop-sort-icon-only">
-                        <select class="rbt-select-activation rbt-select-icon-only" aria-label="Sort products">
-                            <option value="latest">Sort by latest</option>
-                            <option value="date">Sort by date</option>
-                            <option value="oldest">Sort by oldest</option>
-                            <option value="type">Sort by type</option>
-                        </select>
+                        <select class="rbt-select-activation rbt-select-icon-only" data-catalog-sort aria-label="Sort products" [value]="selectedSort()" (change)="chooseSort($any($event.target).value)">
+<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
                     </div>
                 </div>
 
@@ -424,12 +243,8 @@
                 <div class="rbt-tools-select-single">
                     <p class="rbt-shop-tools-title h6">Sort :</p>
                     <div class="rbt-modern-select rbt-shop-view-sort-select-one">
-                        <select class="rbt-select-activation">
-                            <option>Sort by latest</option>
-                            <option>Sort by date</option>
-                            <option>Sort by oldest</option>
-                            <option>Sort by type</option>
-                        </select>
+                        <select class="rbt-select-activation" data-catalog-sort aria-label="Sort products" [value]="selectedSort()" (change)="chooseSort($any($event.target).value)">
+<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
                     </div>
                 </div>
                 <div class="rbt-tools-select-single d-none d-lg-flex">
@@ -455,10 +270,10 @@
         <div class="rbt-shop-tools-wrapper mt--20 d-none d-lg-block">
             <div class="rbt-shop-tool-content rbt-shop-filter-tag-wrapper">
                 <div class="rbt-shop-filter-tag-list rbt-tag-list rbt-tag-list-sm rbt-tag-list-bg-var-one rbt-tag-list-rounded rbt-tag-cancel-var">
-                    <a href="#"><i class="fa-solid fa-xmark"></i> Featured</a>
-                    <a href="#"><i class="fa-solid fa-xmark"></i> Best Products</a>
-                    <a href="#"><i class="fa-solid fa-xmark"></i> Popular</a>
-                    <a href="#" class="text-decoration-underline">Clear All</a>
+                    @for (tag of selectedTagOptions(); track tag.id) {
+                    <a href="#" (click)="chooseTag(tag.id,$event)" [attr.aria-label]="'Remove ' + tag.name + ' filter'"><i class="fa-solid fa-xmark"></i> {{tag.name}}</a>
+                    }
+                    @if (selectedTagOptions().length) { <a href="#" class="text-decoration-underline" (click)="clearTags($event)">Clear tags</a> }
                 </div>
             </div>
         </div>
@@ -645,156 +460,12 @@
                     <!-- End Widget Area  -->
 
                     <!-- Start Widget Area  -->
-                    <div class="rbt-single-widget rbt-widget-categories">
-                        <div class="rbt-single-widget-inner">
-                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
-                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-7" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-7">
-                                    Filter by price
-                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                                </a>
-                            </h2>
-                            <div class="collapse show" id="mobile-rbt-collapse-7">
-                                <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check">
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-fil-1" type="checkbox" name="rbt-cat-list-fil-1">
-                                        <label for="mobile-rbt-cat-list-fil-1">Under $25 <span class="rbt-lable count">(9)</span></label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-fil-2" type="checkbox" name="rbt-cat-list-fil-2">
-                                        <label for="mobile-rbt-cat-list-fil-2">$25 to $50 <span class="rbt-lable count">(12)</span></label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-fil-3" type="checkbox" name="rbt-cat-list-fil-3">
-                                        <label for="mobile-rbt-cat-list-fil-3">$50 to $100 <span class="rbt-lable count">(67)</span></label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-fil-4" type="checkbox" name="rbt-cat-list-fil-4">
-                                        <label for="mobile-rbt-cat-list-fil-4">$100 to $200<span class="rbt-lable count">(30)</span></label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-fil-5" type="checkbox" name="rbt-cat-list-fil-5">
-                                        <label for="mobile-rbt-cat-list-fil-5">$200 &amp; Above<span class="rbt-lable count">(89)</span></label>
-                                    </li>
-                                </ul>
-                                <div class="rbt-price-range-slider">
-                                    <div id="mobile-rbt-slider-range" class="rbt-range-bar"></div>
-
-                                    <p class="rbt-range-value">
-                                        <input type="text" id="mobile-amount" readonly="">
-                                    </p>
-                                </div>
-                                <div class="rbt-price-input-grp">
-                                    <input type="number" min="0" placeholder="$ Min">
-                                    <input type="number" min="0" placeholder="$ Max">
-                                    <a href="#" class="rbt-btn">$Go</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Widget Area  -->
+                    <ng-container *ngTemplateOutlet="priceFilter; context: { prefix: 'mobile' }"></ng-container>
+<!-- End Widget Area  -->
 
                     <!-- Start Widget Area  -->
-                    <div class="rbt-single-widget rbt-widget-categories">
-                        <div class="rbt-single-widget-inner">
-                            <h2 class="rbt-widget-title rbt-widget-title-without-border pb--0 h4">
-                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-8" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-8">
-                                    Filter by color
-                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                                </a>
-                            </h2>
-                            <div class="collapse show" id="mobile-rbt-collapse-8">
-                                <div class="rbt-has-show-more">
-                                    <span class="rbt-filter-item-not-found rbt-text-color-danger">Color not
-                                        matched</span>
-                                    <ul class="rbt-sidebar-list-wrapper rbt-categories-list-color-swatch rbt-search-filter-item-list rbt-has-show-more-inner-content">
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-black"></span>
-                                                    <span class="rbt-color-swatch-text">Black</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(33)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content active">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-blue"></span>
-                                                    <span class="rbt-color-swatch-text">Blue</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(56)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-brown"></span>
-                                                    <span class="rbt-color-swatch-text">Brown</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(90)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-gray"></span>
-                                                    <span class="rbt-color-swatch-text">Gray</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(33)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-green"></span>
-                                                    <span class="rbt-color-swatch-text">Green</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(46)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-orange"></span>
-                                                    <span class="rbt-color-swatch-text">Orange</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(94)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-red"></span>
-                                                    <span class="rbt-color-swatch-text">Red</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(85)</span>
-                                        </li>
-                                        <li class="rbt-color-swatch-group">
-                                            <a href="#" class="rbt-color-swatch-content">
-                                                <span class="rbt-color-swatch">
-                                                    <span class="rbt-color-swatch-bg rbt-swatch-bg-yellow"></span>
-                                                    <span class="rbt-color-swatch-text">Yellow</span>
-                                                </span>
-                                            </a>
-                                            <span class="rbt-color-swatch-count">(55)</span>
-                                        </li>
-                                    </ul>
-
-                                    <div class="rbt-show-more-btn-area">
-                                        <button class="rbt-show-more-btn">Show More</button>
-                                    </div>
-                                </div>
-                                <div class="rbt-inner-search-field border-0 pt--16 pb--16">
-                                    <div class="rbt-search-input-section rbt-sm-search-section">
-                                        <input class="rbt-filter-search-field" type="text" placeholder="Search and Select Product">
-                                        <span class="search-btn search-btn-dark bg-transparent rbt-text-color-gray-400"><i class="fa-sharp fa-solid fa-magnifying-glass"></i></span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Widget Area  -->
+                    <ng-container *ngTemplateOutlet="colourFilter; context: { prefix: 'mobile' }"></ng-container>
+<!-- End Widget Area  -->
 
 
                     <!-- Start Widget Area  -->
@@ -908,7 +579,7 @@
 @else if (state().status === "error") { <div class="mt--24" role="alert"><p>{{ state().message }}</p><button class="rbt-btn rbt-btn-sm" type="button" (click)="retry()">Retry products</button></div> }
 @else if (state().result; as result) {
 @if (!result.items.length) { <p class="mt--24" role="status">No products found{{ result.categoryId ? " in this category or its subcategories" : "" }}.</p> }
-@for (product of visibleProducts(); track product.id) { <div class="col-xxl-4 col-xl-6 col-lg-6 col-md-6 col-sm-6 col-6 mt--24"><app-product-card [item]="product"></app-product-card></div> }
+@for (product of visibleProducts(); track product.id) { <div class="catalog-product-column col-6 mt--24" [style.--catalog-columns]="columns()"><app-product-card [item]="product"></app-product-card></div> }
 }</div>
 <!-- End Card Area -->
                     <div class="row mt--40 mt_sm--16">
@@ -947,3 +618,36 @@
   </ul>
 </ng-template>
 
+
+<ng-template #colourFilter let-prefix="prefix">
+  <div class="rbt-single-widget rbt-widget-categories colour-filter">
+    <h2 class="rbt-widget-title rbt-widget-title-without-border h4"><button type="button" class="colour-filter-heading" data-bs-toggle="collapse" [attr.data-bs-target]="'#' + prefix + '-colour-filter'" aria-expanded="true">Filter by color <i class="fa-regular fa-chevron-up"></i></button></h2>
+    <div class="collapse show" [id]="prefix + '-colour-filter'">
+      <div class="rbt-inner-search-field pt--16 pb--16"><input type="search" placeholder="Search colours" aria-label="Search colours" [value]="colourSearch()" (input)="colourSearch.set($any($event.target).value)"></div>
+      <ul class="rbt-sidebar-list-wrapper rbt-categories-list-color-swatch">
+        @for (colour of shownColours(); track colour.name) {
+          <li class="rbt-color-swatch-group"><button type="button" class="colour-filter-option" [attr.aria-pressed]="selectedColours().includes(colour.name)" [disabled]="state().status === 'loading' || (!colourCount(colour.name) && !selectedColours().includes(colour.name))" (click)="chooseColour(colour.name)"><span class="colour-filter-dot" [style.backgroundColor]="colour.hex">@if (selectedColours().includes(colour.name)) { <i class="fa-solid fa-check"></i> }</span><span>{{colour.name}}</span><span class="colour-filter-count">({{colourCount(colour.name)}})</span></button></li>
+        }
+      </ul>
+      @if (!filteredColours().length) { <p>No colours match your search.</p> }
+      @if (!colourSearch()) { <button type="button" class="colour-filter-more" (click)="showAllColours.set(!showAllColours())">{{showAllColours() ? 'Show less' : 'Show more'}} <i class="fa-regular fa-chevron-down"></i></button> }
+      @if (selectedColours().length) { <button type="button" class="colour-filter-more" (click)="clearColours()">Clear colours</button> }
+    </div>
+  </div>
+</ng-template>
+<ng-template #priceFilter let-prefix="prefix">
+  <div class="rbt-single-widget rbt-widget-categories price-filter"><h2 class="rbt-widget-title rbt-widget-title-without-border h4">Filter by price</h2>
+    <ul class="rbt-sidebar-list-wrapper">
+      @for (range of priceRanges; track range.key) { <li><label class="price-filter-option" [for]="prefix + range.key"><input type="checkbox" [id]="prefix + range.key" [checked]="selectedPrices().includes(range.key)" (change)="choosePrice(range.key)"><span>{{range.label}}</span><span class="price-filter-count">({{priceCount(range.key)}})</span></label></li> }
+    </ul>
+    <div class="price-range-slider" role="group" aria-label="Price range">
+      <div class="price-range-track"></div>
+      <div class="price-range-selected" [style.left.%]="priceSliderMin() / priceSliderLimit() * 100" [style.right.%]="100 - priceSliderMax() / priceSliderLimit() * 100"></div>
+      <input class="price-range-min" type="range" min="0" [max]="priceSliderLimit()" step="1" [value]="priceSliderMin()" [style.z-index]="priceSliderMin() >= priceSliderLimit() * 0.95 ? 4 : 2" aria-label="Minimum price" [attr.aria-valuetext]="'₹' + priceSliderMin()" (input)="slidePrice($any($event.target).value, true)">
+      <input class="price-range-max" type="range" min="0" [max]="priceSliderLimit()" step="1" [value]="priceSliderMax()" aria-label="Maximum price" [attr.aria-valuetext]="'₹' + priceSliderMax()" (input)="slidePrice($any($event.target).value, false)">
+    </div>
+    <form class="price-filter-inputs" (submit)="$event.preventDefault(); applyPrice()"><input type="number" min="0" step="0.01" placeholder="₹ Min" aria-label="Minimum price in INR" [value]="minimumPrice()" (input)="minimumPrice.set($any($event.target).value)"><input type="number" min="0" step="0.01" placeholder="₹ Max" aria-label="Maximum price in INR" [value]="maximumPrice()" (input)="maximumPrice.set($any($event.target).value)"><button type="submit" class="rbt-btn rbt-btn-sm">Go</button></form>
+    @if (priceError()) { <p role="alert">{{priceError()}}</p> }
+    <button type="button" class="colour-filter-more" (click)="clearPrice()">Clear price</button>
+  </div>
+</ng-template>

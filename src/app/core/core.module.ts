@@ -1,6 +1,10 @@
+import { AddressesComponent } from './addresses/addresses.component';
+import { AccountComponent } from './account/account.component';
+import { OrderHistoryComponent } from './order-history/order-history.component';
 import { CheckoutAddressComponent } from './checkout/checkout-address/checkout-address.component';
 import { ReactiveFormsModule } from '@angular/forms';
 import { LoginComponent } from './login/login.component';
+import { WishlistComponent } from './wishlist/wishlist.component';
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule, Routes } from '@angular/router';
@@ -23,10 +27,17 @@ const routes: Routes = [
   { path: 'cart.html', component: CartComponent },
   { path: 'checkout', component: CheckoutComponent },
   { path: 'checkout-delivery-step-one.html', component: CheckoutComponent },
+  { path: 'addresses', component: AddressesComponent },
+  { path: 'account', component: AccountComponent },
+  { path: 'account-info.html', redirectTo: 'account' },
+  { path: 'order-history', component: OrderHistoryComponent },
+  { path: 'my-order-history.html', redirectTo: 'order-history' },
+  { path: 'wishlist', component: WishlistComponent },
+  { path: 'wishlist.html', redirectTo: 'wishlist' },
   { path: '**', redirectTo: '' },
 ];
 @NgModule({
- declarations: [LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],
+ declarations: [AddressesComponent, AccountComponent, OrderHistoryComponent, WishlistComponent, LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],
  imports: [CheckoutAddressComponent, ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
 })
 export class CoreModule {}
