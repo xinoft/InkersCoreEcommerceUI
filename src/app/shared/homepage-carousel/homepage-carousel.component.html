@@ -1,0 +1,20 @@
+@if(slides().length){
+<div class="rbt-component-area rbt-products-area rbt-section-gap pt--32 rbt-bg-color-white">
+  <div class="wrapper plr--48 plr_lg--20 plr_md--20 plr_sm--16"><div class="row row--12 mt_dec--24"><div class="col-12 mt--24 d-flex justify-content-center p-0">
+    <div class="rbt-swiper-container-one rbt-dot-right-center plr--68 plr_lg--48 plr_md--48 plr_sm--0">
+      <div class="swiper homepage-custom-carousel"><div class="swiper-wrapper">
+      @for(slide of slides();track slide.id){<div class="swiper-slide" [attr.data-slide-id]="slide.id"><div class="rbt-card rbt-product-card rbt-card-has-animated rbt-product-card-style-3 rbt-rounded--24">
+        <div class="rbt-card-img rbt-card-img-bg-blue rbt-rounded--24">
+          <a [attr.href]="slide.url" [attr.aria-label]="slide.largeHeading||slide.smallHeading||'View collection'"><img [src]="slide.imageUrl" [alt]="slide.largeHeading||slide.smallHeading||'Carousel image'" loading="eager"></a>
+          @if(slide.url){<div class="rbt-right-corner-portion rbt-right-corner-portion-lg show-rbt-right-corner-portion"><div class="rbt-corner-portion-wrapper"><a [href]="slide.url" class="rbt-icon-overlay-link-btn" [attr.aria-label]="slide.largeHeading||'View collection'"><span class="rbt-btn-overlay"><i class="rbt-icon fa-solid fa-arrow-up-right"></i><i class="rbt-icon-bottom fa-solid fa-arrow-up-right"></i></span></a></div></div>}
+        </div>
+        @if(slide.smallHeading||slide.largeHeading||slide.url){<div class="rbt-card-body rbt-card-body-center-align">
+          @if(slide.smallHeading){<a [attr.href]="slide.url" class="rbt-card-subtitle rbt-card-catagories-text rbt-text-color-heading">{{slide.smallHeading}}</a>}
+          @if(slide.largeHeading){<h2 class="rbt-card-title-2 h4"><a [attr.href]="slide.url"><span class="rbt-title-bold">{{slide.largeHeading}}</span></a></h2>}
+          @if(slide.url){<a class="rbt-btn rbt-btn-secondary rbt-btn-sm-2 mt--12" [href]="slide.url"><span class="btn-text">Shop Products</span><span class="btn-icon ml--4"><i class="fa-regular fa-bag-shopping"></i></span></a>}
+        </div>}
+      </div></div>}
+      </div></div><div class="rbt-swiper-pagination rbt-swiper-pagination-var-one"></div>
+    </div>
+  </div></div></div>
+</div>}

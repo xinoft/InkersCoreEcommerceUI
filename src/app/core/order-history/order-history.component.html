@@ -11,6 +11,7 @@
     </div>
     @if (!auth.customer()) { <button class="rbt-btn" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in to view your orders</button> }
     @else {
+      @if(requestMessage()){<p role="status" class="request-message">{{requestMessage()}}</p>}
       @if (busy()) { <p role="status">Loading orders…</p> }
       @if (error()) { <p role="alert">{{error()}}</p><button class="rbt-btn rbt-btn-sm" (click)="load()">Try again</button> }
       @if (!busy() && !error() && !orders().length) { <p>No orders found.</p> }
@@ -18,7 +19,44 @@
       @for (order of orders(); track order.orderNumber) {
         <details class="order-card">
           <summary class="order-summary"><strong>{{order.orderNumber}}</strong><span>{{order.createdAt | date:'mediumDate'}}</span><span class="order-status">{{order.statusName}}</span><strong>{{order.totalAmount | currency:'INR'}}</strong><span class="order-preview"><span>{{order.quantity}} items</span><i class="fa-regular fa-chevron-down"></i></span></summary>
-          <div class="table-responsive order-item-table"><table class="w-100"><thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th></tr></thead><tbody>@for (item of order.items; track $index) { <tr><td><div class="order-product">@if (item.imageUrl) { <img [src]="item.imageUrl" [alt]="item.name" loading="lazy" (error)="imageFailed($event)"> }<div>{{item.name}}<small class="d-block">{{item.code}}</small></div></div></td><td>{{item.quantity}}</td><td>{{item.unitPrice | currency:'INR'}}</td><td>{{item.totalAmount | currency:'INR'}}</td></tr> }</tbody></table></div>
+          <div class="table-responsive order-item-table">
+            <table class="w-100"><thead><tr><th>Product</th><th>Quantity</th><th>Price</th><th>Total</th><th>Status / requests</th></tr></thead>
+              <tbody>@for (item of order.items; track $index) {
+                <tr><td><div class="order-product">
+                  @if (item.imageUrl) {<img [src]="item.imageUrl" [alt]="item.name" loading="lazy" (error)="imageFailed($event)">}
+                  <div>{{item.name}}<small class="d-block">{{item.code}}</small></div>
+                </div></td><td>{{item.quantity}}</td><td>{{item.unitPrice | currency:'INR'}}</td><td>{{item.totalAmount | currency:'INR'}}</td>
+                <td class="order-item-status"><div class="item-status-stack">
+                  <span class="order-status">{{item.statusName || order.statusName}}</span>
+                  @if(item.cancellationRefund;as refund){<small class="cancellation-refund-status">{{refund.status}}: {{refund.amount|currency:'INR'}} · {{refund.initiatedAt|date:'medium'}}</small>}
+                  @if(item.deliveryRejectionStatus){<small class="delivery-rejection-status">{{item.deliveryRejectionStatus}}</small>}
+                  @if(item.cancellationRequestStatus){<small class="cancellation-request-status">Cancellation request: {{item.cancellationRequestStatus}}</small>}
+                  @if(item.returnStatusName){<small class="return-request-status">Return request: {{item.returnStatusName}}</small>}
+                  @if(item.returnRequest?.refundAmount!=null && item.returnRequest?.status!=='No refund required'){<small class="item-refund-amount">Refund amount: {{item.returnRequest!.refundAmount | currency:'INR'}}</small>}
+                  @if(item.requestHistory?.length){
+                    <details class="item-request-history"><summary><span>Request history</span><span class="history-toggle" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span></summary>
+                      @for(request of item.requestHistory || [];track request.id){
+                        <div class="item-request-entry"><p class="request-note">{{request.kindName}} request · {{request.status}} · {{request.createdAt | date:'medium'}}</p>
+                          @if(request.reason){<p class="request-note">Reason: {{request.reason}}</p>}
+                          @for(event of request.returnHistory || [];track event.id){<p>{{event.statusName}} · {{event.changedAt | date:'medium'}} @if(event.refundAmount!=null){ · {{event.refundAmount | currency:'INR'}}}</p>}
+                        </div>
+                      }
+                    </details>
+                  }
+                  @if(item.canCancel || item.canReturn){<div class="request-actions">
+                    @if(item.canCancel){<button type="button" (click)="openRequest(order.id,item.id!,1,item.name)">Request cancellation</button>}
+                    @if(item.canReturn){<button type="button" (click)="openRequest(order.id,item.id!,2,item.name)">Request return</button>}
+                  </div>}
+                </div></td></tr>
+              }</tbody>
+            </table>
+          </div>
+          @if(order.financials;as amounts){<dl class="order-financial-summary" aria-label="Order value breakdown"><div><dt>Original total</dt><dd>{{amounts.originalAmount|currency:'INR'}}</dd></div><div><dt>Cancelled amount</dt><dd>{{amounts.cancelledAmount|currency:'INR'}}</dd></div><div><dt>Recorded refunds</dt><dd>{{amounts.refundedAmount|currency:'INR'}}</dd></div>@if(amounts.cancellationRefundedAmount){<div><dt>Cancellation refunds</dt><dd>{{amounts.cancellationRefundedAmount|currency:'INR'}}</dd></div>}<div><dt>Net order value</dt><dd>{{amounts.netAmount|currency:'INR'}}</dd></div></dl>}
+          @if(order.canCancel || order.canReturn){<div class="request-actions order-request-actions">
+            @if(order.canCancel){<button type="button" (click)="openRequest(order.id,null,1,order.orderNumber)">Request order cancellation</button>}
+            @if(order.canReturn){<button type="button" (click)="openRequest(order.id,null,2,order.orderNumber)">Request order return</button>}
+          </div>}
+
         </details>
       }
       @if (total() > 10) { <nav aria-label="Order history pages" class="d-flex justify-content-between mt--24"><button class="rbt-btn rbt-btn-sm" [disabled]="busy() || page() <= 1" (click)="move(-1)">Previous</button><span>Page {{page()}}</span><button class="rbt-btn rbt-btn-sm" [disabled]="busy() || page() * 10 >= total()" (click)="move(1)">Next</button></nav> }
@@ -30,3 +68,8 @@
 
 
 
+
+<dialog #requestDialog class="order-request-dialog" aria-labelledby="order-request-title" (cancel)="closeRequest($event)"><form (submit)="submitRequest($event)">
+<h2 id="order-request-title" class="h5">{{requestTarget()?.kind===1 ? 'Cancellation request' : 'Return request'}}</h2><p>{{requestTarget()?.label}}</p><p class="request-note">{{requestTarget()?.kind===1 ? 'Your item will be cancelled after the administrator approves this request.' : 'This sends a return request for administrator review.'}}</p>
+<label for="order-request-reason">Reason (optional)</label><textarea id="order-request-reason" maxlength="500" rows="3" [value]="requestReason()" (input)="requestReason.set($any($event.target).value)" [disabled]="requestBusy() || requestTarget()?.submittedReason!==undefined"></textarea>
+@if(requestError()){<p role="alert">{{requestError()}}</p>}<div class="request-actions"><button type="submit" class="rbt-btn rbt-btn-sm" [disabled]="requestBusy()">{{requestBusy() ? 'Submitting…' : 'Submit request'}}</button><button type="button" [disabled]="requestBusy()" (click)="closeRequest()">Close</button></div></form></dialog>

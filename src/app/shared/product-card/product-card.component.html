@@ -12,7 +12,7 @@
                             Seller</div>
                     </div>
                     <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                        <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
+                        <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
                         <app-wishlist-button [productId]="product.id" [compact]="true"></app-wishlist-button>
                     </div>
 

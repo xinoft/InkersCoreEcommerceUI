@@ -52,7 +52,7 @@
         <p>{{receipt.address.name}} · {{receipt.address.phone}}<br>{{receipt.address.line1}} {{receipt.address.line2}} {{receipt.address.line3}} · {{receipt.address.pincode}}</p>
         @for(item of receipt.items; track item.productId){<div class="rbt-cart-subttotal"><p>{{item.name}} × {{item.quantity}}@if(item.fulfillment?.length){@for(part of item.fulfillment;track part.id){<small class="d-block">{{part.quantity}} × {{part.statusName}}</small>}}</p><p>{{item.totalAmount | currency:'INR'}}</p></div>}
         @if(receipt.couponApplied){<p>Coupon {{receipt.couponApplied}}: −{{receipt.discountAmount | currency:'INR'}}</p>}
-        <h3 class="h5">Total: {{receipt.totalAmount | currency:'INR'}}</h3>
+        <h3 class="h5">Original total: {{receipt.totalAmount | currency:'INR'}}</h3>@if(receipt.financials;as amounts){<p>Cancelled amount: {{amounts.cancelledAmount|currency:'INR'}} · Recorded refunds: {{amounts.refundedAmount|currency:'INR'}}</p><h3 class="h5">Net order value: {{amounts.netAmount|currency:'INR'}}</h3>}
         <p>Your order is recorded. No online payment has been collected.</p>
         <a routerLink="/products" class="rbt-btn">Continue shopping</a>
       </div>

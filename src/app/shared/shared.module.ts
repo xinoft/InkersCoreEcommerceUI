@@ -1,3 +1,5 @@
+import { HomepageCarouselComponent } from './homepage-carousel/homepage-carousel.component';
+import { ProductQuickViewComponent } from './product-quick-view/product-quick-view.component';
 import { CartCouponComponent } from './cart-coupon/cart-coupon.component';
 import { AccountSidebarComponent } from './account-sidebar/account-sidebar.component';
 import { ProductPriceComponent } from './product-price/product-price.component';
@@ -20,7 +22,7 @@ import { CategoryNavigationComponent } from './category-navigation/category-navi
 import { ProductCatalogComponent } from './product-catalog/product-catalog.component';
 import { ProductCardComponent } from './product-card/product-card.component';
 
-const COMPONENTS = [AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
+const COMPONENTS = [HomepageCarouselComponent, ProductQuickViewComponent, AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
 @NgModule({ declarations: COMPONENTS, imports: [CommonModule, RouterModule, CartCouponComponent], exports: [...COMPONENTS, CartCouponComponent] })
 export class SharedModule {}
 

@@ -4,6 +4,7 @@ export interface StorefrontProductFile {
 }
 export interface ProductVariant { customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
 export interface StorefrontProduct {
+  isReturnEligible?: boolean; returnDays?:number|null;
   customAttributes?:StorefrontAttribute[];
   variants?: ProductVariant[];
   scheduledOfferEndsAt?:string|null;

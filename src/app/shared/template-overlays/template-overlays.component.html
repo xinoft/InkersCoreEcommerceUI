@@ -340,7 +340,10 @@
 </div>
 }
 @case ('quickviewModal') {
-<div class="rbt-default-modal modal fade has-rbt-top-folder-shape" id="quickviewModal" tabindex="-1" aria-hidden="true">
+<div class="rbt-default-modal modal fade" [class.has-rbt-top-folder-shape]="!quickView.selected()" id="quickviewModal" tabindex="-1" aria-hidden="true">
+    @if (quickView.selected()) {
+    <div class="modal-dialog modal-dialog-centered"><div class="modal-content live-quick-view"><button type="button" class="rbt-round-btn rbt-modal-dis-btn" data-bs-dismiss="modal" aria-label="Close"><i class="fa-solid fa-xmark"></i></button><app-product-quick-view /></div></div>
+    } @else {
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
 
@@ -992,6 +995,7 @@
 
         </div>
     </div>
+    }
 </div>
 }
 @case ('popup-cartModal') {

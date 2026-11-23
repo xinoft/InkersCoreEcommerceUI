@@ -1,3 +1,4 @@
+import { ProductQuickViewService } from '../services/product-quick-view.service';
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, NgZone, afterNextRender, computed, inject, input, signal } from '@angular/core';
 import { StorefrontProduct } from '../models/storefront-product';
 import { TemplateRuntimeService } from '../services/template-runtime.service';
@@ -8,6 +9,7 @@ import { TemplateRuntimeService } from '../services/template-runtime.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductCardComponent {
+  readonly quickView = inject(ProductQuickViewService);
   readonly item = input.required<StorefrontProduct>();
   readonly compared = signal(false);
   private readonly failedImages = signal<ReadonlySet<string>>(new Set());

@@ -1,1 +1,8 @@
 :host { display: contents; }
+
+#quickviewModal .live-quick-view{position:relative;overflow:visible;border-radius:16px}#quickviewModal .live-quick-view>.rbt-modal-dis-btn{position:absolute;top:12px;right:12px;z-index:5;width:36px;height:36px;line-height:36px}#quickviewModal .live-quick-view app-product-quick-view{display:block}@media(max-width:767px){#quickviewModal .live-quick-view{max-height:90dvh;overflow-y:auto;overflow-x:hidden}}
+
+#quickviewModal .modal-content.live-quick-view{background:#fff!important;padding:8px 0 0!important;clip-path:none!important;mask:none!important}#quickviewModal .live-quick-view::before,#quickviewModal .live-quick-view::after{display:none!important}#quickviewModal .live-quick-view>.rbt-modal-dis-btn{background:#f4f4f4;color:#111;transform:none!important;right:12px!important;top:12px!important}
+
+/* Keep the original demo quick-view close control above its gallery on touch screens. */
+#quickviewModal .modal-content>.modal-header{position:absolute;top:12px;right:12px;z-index:20;padding:0;border:0}#quickviewModal .modal-header>.rbt-modal-dis-btn{position:relative!important;inset:auto!important;transform:none!important;margin:0;width:40px;height:40px;line-height:40px;background:#f5f5f5;color:#111}

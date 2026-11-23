@@ -10,6 +10,9 @@
 
 <h1 class="visually-hidden">Home Fashion</h1>
 
+@if(homepage()?.isCustomized && homepage()?.designId === 1){
+<app-homepage-carousel [slides]="homepage()!.slides" />
+} @else {
 <div class="rbt-component-area rbt-products-area rbt-section-gap pt--32 rbt-bg-color-white">
         <div class="wrapper plr--48 plr_lg--20 plr_md--20 plr_sm--16">
 
@@ -193,6 +196,7 @@
         </div>
     </div>
 
+}
 <div class="rbt-component-area rbt-catagories-scroll-area rbt-bg-color-white">
         <div class="wrapper">
 

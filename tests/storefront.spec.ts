@@ -2,6 +2,7 @@ import { mockCart } from './mock-cart';
 import { test, expect, Page } from '@playwright/test';
 
 test.beforeEach(async ({page}) => {
+ await page.route('**/api/ecommerce/homepage',r=>r.fulfill({json:{designId:1,isCustomized:false,slides:[]}}));
  await page.route('**/api/ecommerce/categories', route => route.fulfill({json:[]}));
  await page.route('**/api/ecommerce/products*', route => route.fulfill({json:{categoryId:null,categoryName:null,totalCount:0,items:[]}}));
 });
