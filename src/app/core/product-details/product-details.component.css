@@ -64,3 +64,6 @@
 .variant-custom-field .variant-sizes { margin-top:5px;gap:7px; }
 .variant-custom-field .variant-sizes a { display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:38px;padding:2px 11px;font-size:14px;line-height:1.4; }
 @media(max-width:600px) { .variant-custom-field .variant-sizes a { min-height:36px; } }
+
+/* Keep actual ratings and the saved return window visible without the demo vertical ticker. */
+.product-rating-policy{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.product-return-policy{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--color-body,#666)}

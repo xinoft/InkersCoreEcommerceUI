@@ -2,7 +2,7 @@
 @if (cart.message()) {
   <div class="cart-status" role="status">
     <p>{{ cart.message() }}</p>
-    @if (!cart.loading()) { <button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm" (click)="cart.refresh()">Refresh cart</button> }
+    @if (!cart.loading()) { <button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm" (click)="cart.reconcile()">Refresh cart</button> }
   </div>
 }
 @if (cart.loading()) { <p role="status">Loading your cart…</p> }

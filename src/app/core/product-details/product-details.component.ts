@@ -18,6 +18,7 @@ type DetailState = {product:StorefrontProduct|null;message:string;loading:boolea
 @Component({selector:'app-product-details',standalone:false,templateUrl:'./product-details.component.html',
   styleUrl:'./product-details.component.css',changeDetection:ChangeDetectionStrategy.OnPush})
 export class ProductDetailsComponent extends TemplatePage {
+  readonly reviewSummary = signal<{enabled:boolean|null;count:number;average:number}>({enabled:null,count:0,average:0});
   private readonly products = inject(EcommerceProductsService);
   private readonly refresh = new Subject<void>();
   private readonly now = signal(Date.now());
@@ -80,6 +81,7 @@ export class ProductDetailsComponent extends TemplatePage {
     interval(1000).pipe(takeUntilDestroyed()).subscribe(() => this.tickOffer());
     const runtime = inject(TemplateRuntimeService);
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
+    afterRenderEffect(() => this.leaveDisabledReviews(host));
     let alive = true;
     inject(DestroyRef).onDestroy(() => { alive = false; });
     afterRenderEffect(() => {
@@ -89,6 +91,15 @@ export class ProductDetailsComponent extends TemplatePage {
         if (alive && this.state().product?.id === product.id) runtime.mount(host);
       });
     });
+  }
+
+  /** Returns to the description if a reload disables the currently open review tab. */
+  private leaveDisabledReviews(host: HTMLElement): void {
+    if (this.reviewSummary().enabled !== false) return;
+    const pane = host.querySelector('#rbt-reviews.active');
+    if (!pane) return;
+    pane.classList.remove('active', 'show');
+    host.querySelector<HTMLAnchorElement>('#rbt-description-tab')?.click();
   }
 
   /** Updates the timer and reloads effective pricing once when the active offer expires. */
@@ -102,6 +113,7 @@ export class ProductDetailsComponent extends TemplatePage {
 
   /** Rejects malformed links and cancels obsolete detail requests through switchMap. */
   private load(value:string|null): Observable<DetailState> {
+    this.reviewSummary.set({enabled:null,count:0,average:0});
     this.selectedUrl.set(''); this.failedUrls.set(new Set());
     const id = Number(value);
     this.activityProduct.next(value && /^\d+$/.test(value) && Number.isSafeInteger(id) && id>0 ? id : 0);

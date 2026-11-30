@@ -1,1 +1,12 @@
 /* Original template styles are loaded in their original order from index.html. */
+
+/* Shared template corner actions for every live product listing. Keep them visible on touch devices. */
+.rbt-card .listing-corner.rbt-right-corner-portion { right:0; bottom:0; opacity:1; visibility:visible; z-index:4; }
+.rbt-card .listing-corner .listing-quick-actions { position:static; display:flex; flex-direction:column; align-items:center; gap:6px; opacity:1; visibility:visible; transform:none; }
+.rbt-card .listing-quick-actions .listing-quick-action { padding:0; margin:0; border:0; background:transparent; display:block; position:relative; }
+.rbt-card .listing-quick-actions .listing-quick-action i { width:48px; height:48px; border-radius:50%; display:grid; place-items:center; background:var(--color-brand-300,#D3E1F8); color:var(--color-primary,#4059cf); font-size:18px; position:relative; z-index:2; }
+.rbt-card .listing-quick-actions .listing-quick-view::before { content:""; position:absolute; left:50%; top:-15px; transform:translateX(-50%); width:15px; height:24px; background:url('/assets/images/icons/card-inner-svg/icon-layout-01-brand-color.svg') bottom/cover no-repeat; pointer-events:none; }
+.rbt-card .listing-quick-actions .listing-quick-action:hover i,
+.rbt-card .listing-quick-actions .listing-quick-action.added-compare i { background:var(--color-primary,#4059cf); color:#fff; }
+.rbt-card .listing-quick-actions .listing-quick-action:focus-visible { outline:2px solid var(--color-primary,#4059cf); outline-offset:2px; border-radius:50%; }
+@media(max-width:767px) { .rbt-card .listing-quick-actions .listing-quick-action i { width:34px; height:34px; font-size:15px; } }

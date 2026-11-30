@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { CartLine, CartService } from '../services/cart.service';
+import { maximumQuantity, minimumQuantity } from '../models/product-quantity';
 
 @Component({
   selector: 'app-cart-quantity', standalone: false, changeDetection: ChangeDetectionStrategy.OnPush,
@@ -7,6 +8,8 @@ import { CartLine, CartService } from '../services/cart.service';
 })
 export class CartQuantityComponent {
   readonly line = input.required<CartLine>();
+  readonly minimum = computed(() => minimumQuantity(this.line().product));
+  readonly maximum = computed(() => maximumQuantity(this.line().product));
   readonly cart = inject(CartService);
   change(event: Event, quantity: number): void {
     // Prevent the original template's jQuery handler from applying a second increment.

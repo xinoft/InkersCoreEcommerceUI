@@ -5,6 +5,8 @@ export interface StorefrontProductFile {
 export interface ProductVariant { customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
 export interface StorefrontProduct {
   isReturnEligible?: boolean; returnDays?:number|null;
+  minimumOrderQuantity?: number|null; maximumOrderQuantity?: number|null; maximumCustomerQuantity?: number|null;
+  previouslyPurchasedQuantity?: number;
   customAttributes?:StorefrontAttribute[];
   variants?: ProductVariant[];
   scheduledOfferEndsAt?:string|null;
@@ -23,5 +25,9 @@ export interface StorefrontProductList {
   colourCounts?: Record<string, number>;
   page?: number; pageSize?: number; categoryId: number | null; categoryName: string | null; totalCount: number; items: StorefrontProduct[];
 }
+
+/** Public, bounded alternatives sampled from saved directional upselling links. */
+export interface StorefrontUpsellItem { product: StorefrontProduct; reviewCount: number; averageRating: number; }
+export interface StorefrontProductUpsells { reviewsEnabled: boolean; items: StorefrontUpsellItem[]; }
 
 

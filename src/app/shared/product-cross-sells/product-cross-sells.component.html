@@ -1,0 +1,39 @@
+@if(crossSells().length) {
+  <section class="rbt-component-area cross-sell-section" aria-label="Complete the bundle">
+    <div class="container"><div class="bundle-box">
+      <header class="bundle-heading"><i class="fa-regular fa-cube" aria-hidden="true"></i><h2>There's more in the complete bundle</h2></header>
+      <div class="bundle-content">
+        <div class="bundle-top">
+          <div class="bundle-products">
+            @for(item of products(); track item.id) {
+              <div class="bundle-product" [attr.data-bundle-product]="item.id">
+                <a class="bundle-image" routerLink="/product-details" [queryParams]="{productId:item.id}" [attr.aria-label]="'View '+item.name">
+                  @if(image(item); as url) {<img [src]="url" [alt]="item.name" loading="lazy" (error)="imageFailed(url)">} @else {<i class="fa-regular fa-image" aria-hidden="true"></i>}
+                </a>
+                <input type="checkbox" [id]="'bundle-product-'+item.id" [checked]="selected().has(item.id)" [disabled]="busy()" [attr.aria-label]="'Include '+item.name" (change)="toggle(item.id,$any($event.target).checked)">
+              </div>
+            }
+          </div>
+          <div class="bundle-summary">
+            <p class="bundle-total">Total: <strong>@if(total() != null) { {{total()|currency:'INR'}} } @else {Price unavailable}</strong></p>
+            <div class="bundle-actions">
+              <button class="rbt-btn rbt-btn-sm" type="button" [disabled]="busy()||!canAddCart()" (click)="addCart()"><i class="fa-regular fa-cart-shopping mr--8" aria-hidden="true"></i>{{action()==='cart'?'Adding…':'Add To Cart All'}}</button>
+              <button class="rbt-btn rbt-btn-sm rbt-btn-border" type="button" [disabled]="busy()||!picked().length" [attr.data-bs-toggle]="wishlist.auth.customer()?null:'modal'" [attr.data-bs-target]="wishlist.auth.customer()?null:'#signinModal'" (click)="saveWishlist($event)">{{action()==='wishlist'?'Saving…':'Add All To Wishlist'}}</button>
+            </div>
+          </div>
+        </div>
+        <div class="bundle-selection">
+          @for(item of products(); track item.id) {
+            <div class="bundle-choice" [class.unselected]="!selected().has(item.id)">
+              <label [for]="'bundle-product-'+item.id"><i class="fa-regular" [class.fa-square-check]="selected().has(item.id)" [class.fa-square]="!selected().has(item.id)" aria-hidden="true"></i><span>{{item.name}}@if(item.stockCount<1){<small>Out of stock</small>}</span></label>
+              <app-product-price [product]="item"></app-product-price>
+            </div>
+          }
+        </div>
+        <small class="bundle-note">Subtotal for one of each selected product.</small>
+        @if(picked().length&&!canAddCart()){<p class="bundle-feedback">Deselect products that are out of stock or have no available price to add this selection to your cart.</p>}
+        @if(message()){<p class="bundle-feedback" role="status">{{message()}}</p>}
+      </div>
+    </div></div>
+  </section>
+}

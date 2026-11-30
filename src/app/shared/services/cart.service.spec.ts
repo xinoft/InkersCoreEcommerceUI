@@ -59,6 +59,15 @@ describe('Server cart state', () => {
     expect(service.count()).toBe(0);
     const clear = service.clear(); TestBed.inject(HttpTestingController).expectOne('/api/ecommerce/cart').flush(response()); await clear;
   });
+  it('reconciles stale server-side cart availability when refreshing', async () => {
+    const service = await cart(2);
+    const pending = service.reconcile();
+    const request = TestBed.inject(HttpTestingController).expectOne('/api/ecommerce/cart/refresh');
+    expect(request.request.method).toBe('POST');
+    expect(request.request.headers.get('X-Storefront-CSRF')).toBe('csrf-test');
+    request.flush(response(1)); await pending;
+    expect(service.count()).toBe(1);
+  });
   it('drops the old account state before refresh and ignores a stale response', async () => {
     const service = await cart(2);
     const old = service.refresh();

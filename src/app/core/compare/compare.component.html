@@ -1,0 +1,60 @@
+<app-header-navigation kind="header" variant="home" />
+<app-side-navigation kind="mobile" variant="home" />
+<app-side-navigation kind="categories" variant="home" />
+<app-side-cart kind="cart" variant="home" />
+<main class="rbt-component-area rbt-compare-table-area rbt-section-gap2Bottom pt--40">
+  <div class="container">
+    <div class="rbt-component-section-title rbt-gap--4 mb--40 p-0 border-0 text-center">
+      <h1 class="rbt-title mb--8"><span class="rbt-text-bold">Compare Products</span></h1>
+      <p class="description mx-auto">Compare up to 4 products side by side.</p>
+    </div>
+    <div class="comparison-toolbar">
+      <app-comparison-search />
+      <div class="comparison-actions"><a routerLink="/products" class="rbt-btn rbt-btn-border rbt-btn-sm">Browse Products</a>
+        @if(comparison.count()){
+          <button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm" [disabled]="comparison.state().loading" (click)="refresh()">Refresh</button>
+          <button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm" (click)="comparison.clear()">Clear All</button>
+        }
+      </div>
+    </div>
+    @if(comparison.storageWarning()){<p role="status">{{comparison.storageWarning()}}</p>}
+    @if(comparison.state().loading){<p class="comparison-loading" role="status">Loading comparison…</p>}
+    @else if(!comparison.count()){
+      <div class="rbt-compare-product-empty-area text-center pt--40 pb--40"><div class="rbt-compare-product-empty-box">
+        <i class="fa-regular fa-scale-balanced" aria-hidden="true"></i><h2 class="h4">Your comparison is empty</h2><p>Search above or add products while browsing to compare their features.</p>
+      </div></div>
+    } @else {
+      <label class="comparison-differences"><input type="checkbox" [checked]="differencesOnly()" (change)="differencesOnly.set($any($event.target).checked)">Show differences only</label>
+      <div class="rbt-scrollable-content comparison-scroll" tabindex="0" role="region" aria-label="Product comparison table">
+        <table class="rbt-compare-table live-comparison">
+          <caption class="visually-hidden">Selected product features and current prices</caption>
+          <colgroup><col class="feature-column">@for(slot of [0,1,2,3];track slot){<col class="product-column">}</colgroup>
+          <tbody>
+            <tr class="rbt-compare-prd-table-head">
+              <th scope="row" class="rbt-compare-table-title"><div class="rbt-compare-values"><i class="fa-regular fa-scale-balanced" aria-hidden="true"></i><p class="rbt-compare-table-text">Find the differences and similarities between your selected products.</p></div></th>
+              @for(item of comparison.state().items; track item.id){
+                <td [attr.data-comparison-product]="item.id"><div class="rbt-compare-item-wrapper">
+                  <button type="button" class="rbt-product-remove-btn" [attr.aria-label]="'Remove '+(item.product?.name || 'product '+item.id)+' from comparison'" (click)="comparison.remove(item.id)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+                  @if(item.product; as product){
+                    <a class="rbt-product-item-img" routerLink="/product-details" [queryParams]="{productId:product.id}" [attr.aria-label]="'View '+product.name"><app-comparison-image [product]="product" /></a>
+                    <div class="rbt-compare-values">
+                      <div class="rbt-product-item-category">@for(category of product.categories; track category.id; let last=$last){<a routerLink="/products" [queryParams]="{categoryId:category.id}">{{category.name}}</a>{{last?'':', '}}}</div>
+                      <h2 class="rbt-product-item-title h6"><a routerLink="/product-details" [queryParams]="{productId:product.id}">{{product.name}}</a></h2>
+                      <app-add-to-cart [product]="product" />
+                    </div>
+                  } @else {<div class="comparison-unavailable"><i class="fa-regular fa-image" aria-hidden="true"></i><h2 class="h6">{{item.error === 'unavailable' ? 'Product unavailable' : 'Could not load product'}}</h2><p>Product #{{item.id}}</p>@if(item.error === 'failed'){<button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm" (click)="refresh()">Retry</button>}</div>}
+                </div></td>
+              }
+              @for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}
+            </tr>
+            @if(showPrice()) {<tr><th scope="row" class="rbt-product-feature-name">Price</th>@for(item of comparison.state().items; track item.id){<td>@if(item.product; as product){<app-product-price [product]="product" />}@else{—}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
+            @if(showRatings()){<tr><th scope="row" class="rbt-product-feature-name">Customer Rating</th>@for(item of comparison.state().items; track item.id){<td>@if(item.rating?.enabled){<app-product-rating [average]="item.rating?.average ?? 0" [count]="item.rating?.count ?? 0" />}@else{—}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
+            @for(row of rows(); track row.key){<tr><th scope="row" class="rbt-product-feature-name">{{row.title}}</th>@for(value of row.values; track $index){<td>{{value}}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
+          </tbody>
+        </table>
+      </div>
+    }
+  </div>
+</main>
+<app-login />
+<app-template-utilities kind="rbt-toolbar" variant="home" />

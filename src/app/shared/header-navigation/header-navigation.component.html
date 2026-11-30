@@ -170,9 +170,9 @@
                         </li>
 
                         <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-4 tooltips tooltip-distance-lg" data-tooltip="Compare" data-tooltip-position="bottom">
-                            <a class="rbt-round-btn rbt-bg-static-gray has-rbt-sm-fsize" href="#!" data-bs-toggle="modal" data-bs-target="#compareviewModal">
+                            <a class="rbt-round-btn rbt-bg-static-gray has-rbt-sm-fsize" routerLink="/compare" aria-label="Compare products">
                                 <i class="fa-regular fa-code-compare"></i>
-                                <div class="access-box-count">3</div>
+                                <div class="access-box-count">{{ comparison.count() }}</div>
                             </a>
                         </li>
                         <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-5 rbt-wishlist d-none d-lg-flex tooltips tooltip-distance-lg" data-tooltip="wishlist" data-tooltip-position="bottom">
@@ -860,9 +860,9 @@
                     </li>
 
                     <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-4 tooltips tooltip-distance-lg  d-none d-lg-flex" data-tooltip="Compare" data-tooltip-position="bottom">
-                        <a class="rbt-round-btn has-rbt-md-fsize" href="#" data-bs-toggle="modal" data-bs-target="#compareviewModal">
+                        <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/compare" aria-label="Compare products">
                             <i class="fa-regular fa-code-compare"></i>
-                            <div class="access-box-count">6</div>
+                            <div class="access-box-count">{{ comparison.count() }}</div>
                         </a>
                     </li>
 
@@ -1678,9 +1678,9 @@
                     </li>
 
                     <li class="rbt-access-box rbt-scroll-trigger fade_in animation-order-4 tooltips tooltip-distance-lg  d-none d-lg-flex" data-tooltip="Compare" data-tooltip-position="bottom">
-                        <a class="rbt-round-btn has-rbt-md-fsize" href="#" data-bs-toggle="modal" data-bs-target="#compareviewModal">
+                        <a class="rbt-round-btn has-rbt-md-fsize" routerLink="/compare" aria-label="Compare products">
                             <i class="fa-regular fa-code-compare"></i>
-                            <div class="access-box-count">6</div>
+                            <div class="access-box-count">{{ comparison.count() }}</div>
                         </a>
                     </li>
 

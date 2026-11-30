@@ -32,6 +32,7 @@
     @if (item.scheduledOfferEndsAt) {<p><strong>Offer ends:</strong> {{ item.scheduledOfferEndsAt | date:'medium' }}</p>}
     @if (item.fullDescription) {<details><summary>Description</summary><div [innerHTML]="item.fullDescription"></div></details>}
     <div class="quick-purchase"><app-add-to-cart [product]="item" [detailStyle]="true" /></div>
+    <app-comparison-button [product]="item" variant="link" label="Compare Product" />
     <a class="quick-full" routerLink="/product-details" [queryParams]="{productId:item.id}" data-bs-dismiss="modal">View full product details <i class="fa-regular fa-arrow-right"></i></a>
     <p class="quick-footnote">Free shipping · Quality support · Secure shopping</p>
   </div>

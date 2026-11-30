@@ -1,3 +1,8 @@
+import { ProductRatingComponent } from '../shared/product-rating/product-rating.component';
+import { CompareComponent } from './compare/compare.component';
+import { ComparisonSearchComponent } from './compare/comparison-search.component';
+import { ProductReviewsComponent } from './product-details/product-reviews.component';
+import { ProductOffersComponent } from './product-details/product-offers.component';
 import { AddressesComponent } from './addresses/addresses.component';
 import { AccountComponent } from './account/account.component';
 import { OrderHistoryComponent } from './order-history/order-history.component';
@@ -16,6 +21,10 @@ import { CartComponent } from './cart/cart.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 
 const routes: Routes = [
+  { path: 'compare', component: CompareComponent },
+  { path: 'compare-product.html', redirectTo: 'compare' },
+  { path: 'compare.html', redirectTo: 'compare' },
+  { path: 'compare-empty-page.html', redirectTo: 'compare' },
   { path: '', pathMatch: 'full', component: HomeComponent },
   { path: 'home', component: HomeComponent },
   { path: 'home-fashion.html', component: HomeComponent },
@@ -37,7 +46,7 @@ const routes: Routes = [
   { path: '**', redirectTo: '' },
 ];
 @NgModule({
- declarations: [AddressesComponent, AccountComponent, OrderHistoryComponent, WishlistComponent, LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],
- imports: [CheckoutAddressComponent, ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
+ declarations: [CompareComponent, AddressesComponent, AccountComponent, OrderHistoryComponent, WishlistComponent, LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],
+ imports: [ComparisonSearchComponent, ProductRatingComponent, ProductReviewsComponent, ProductOffersComponent, CheckoutAddressComponent, ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
 })
 export class CoreModule {}

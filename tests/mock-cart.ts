@@ -7,7 +7,17 @@ export async function mockCart(page: Page, products: any[] = [], initial: { id: 
     if (method !== 'GET' && request.headers()['x-storefront-csrf'] !== 'cart-csrf') {
       await route.fulfill({ status: 400, json: { message: 'Missing CSRF' } }); return;
     }
-    if (method === 'POST' && path === '/items' || method === 'PUT') {
+    if (method === 'POST' && path === '/bundle') {
+      const ids = request.postDataJSON().productIds as number[];
+      if (!ids?.length || ids.length > 3 || new Set(ids).size !== ids.length) {
+        await route.fulfill({ status: 400, json: { message: 'Invalid bundle selection.' } }); return;
+      }
+      const staged = ids.map(id => ({ id, product: products.find(p => p.id === id), quantity: (quantities.get(id) || 0) + 1 }));
+      if (staged.some(item => !item.product || item.quantity > item.product.stockCount)) {
+        await route.fulfill({ status: 409, json: { message: 'Requested quantity exceeds available stock.' } }); return;
+      }
+      staged.forEach(item => quantities.set(item.id, item.quantity));
+    } else if (method === 'POST' && path === '/items' || method === 'PUT') {
       const body = request.postDataJSON(), id = method === 'POST' ? body.productId : Number(path.split('/').pop());
       const product = products.find(p => p.id === id);
       const quantity = method === 'POST' ? (quantities.get(id) || 0) + body.quantity : body.quantity;

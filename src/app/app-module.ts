@@ -4,12 +4,14 @@ import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing-module';
 import { App } from './app';
 import { ServiceWorkerModule } from '@angular/service-worker';
+import { ComparisonTrayComponent } from './shared/product-comparison/comparison-tray.component';
 
 @NgModule({
   declarations: [App],
   imports: [
     BrowserModule,
     AppRoutingModule,
+    ComparisonTrayComponent,
 
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: !isDevMode(),

@@ -2,10 +2,11 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { timeout } from 'rxjs';
 import { ECOMMERCE_API_URL } from './ecommerce-categories.service';
-import { StorefrontProduct, StorefrontProductList } from '../models/storefront-product';
+import { StorefrontProduct, StorefrontProductList, StorefrontProductUpsells } from '../models/storefront-product';
 
 /** Public query options shared by catalog navigation and the API adapter. */
 export interface CatalogSelection {
+  search?:string|null;
   minPrice?:string|null;
   maxPrice?:string|null;
   priceRanges?:string|null;
@@ -16,6 +17,10 @@ export interface CatalogSelection {
 /** Repository API adapter for read-only storefront products and merchandising choices. */
 @Injectable({ providedIn: 'root' })
 export class EcommerceProductsService {
+  /** Reads up to two random configured cross-selling products for a bundle. */
+  crossSells(productId: number) { return this.http.get<StorefrontProduct[]>(this.api + '/products/' + productId + '/cross-sells').pipe(timeout(15000)); }
+  /** Reads a fresh server-sampled selection of up to four configured upselling products. */
+  upsells(productId: number) { return this.http.get<StorefrontProductUpsells>(this.api + '/products/' + productId + '/upsells').pipe(timeout(15000)); }
   /** Loads public merchandising labels and icons from the product master. */
   tags() { return this.http.get<{id:number;name:string;icon:string}[]>(this.api + "/product-tags").pipe(timeout(15000)); }
   private readonly http = inject(HttpClient);

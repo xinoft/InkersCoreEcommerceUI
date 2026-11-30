@@ -1,0 +1,32 @@
+@if(state().loading) { <p role="status">Loading reviews…</p> }
+@if(state().error) { <div role="alert"><p>{{state().error}}</p><button type="button" class="rbt-btn rbt-btn-sm" (click)="load()">Retry reviews</button></div> }
+@if(state().data; as data) {
+  @if(data.isEnabled) {
+    <section aria-label="Product reviews" class="product-reviews">
+      <header class="reviews-heading"><h2>Customer reviews</h2><p><strong>{{data.averageRating|number:'1.1-1'}} / 5</strong> · {{data.totalCount}} {{data.totalCount===1?'review':'reviews'}}</p><button type="button" class="rbt-btn rbt-btn-sm rbt-btn-border" [disabled]="submitting()" (click)="load(data.page)">Reload reviews</button></header>
+      <div class="review-list">
+        @for(review of data.items; track review.id) {
+          <article class="review-card"><div class="review-meta"><strong>{{review.author}}</strong><span class="verified">Verified purchase</span><time>{{review.createdAt|date:'mediumDate'}}</time></div>
+            <div class="review-stars" [attr.aria-label]="review.rating+' out of 5 stars'">@for(star of stars;track star){<i class="fa-solid fa-star" [class.rated]="star<=review.rating" aria-hidden="true"></i>}</div>
+            <h3>{{review.title}}</h3><p class="review-text">{{review.comment}}</p></article>
+        } @empty { <p>No reviews yet. Share your experience after receiving this product.</p> }
+      </div>
+      @if(data.totalCount>data.pageSize) {<nav class="review-pages" aria-label="Review pages"><button type="button" class="rbt-btn rbt-btn-sm rbt-btn-border" [disabled]="submitting()||data.page<=1" (click)="load(data.page-1)">Previous</button><span>Page {{data.page}}</span><button type="button" class="rbt-btn rbt-btn-sm rbt-btn-border" [disabled]="submitting()||data.page*data.pageSize>=data.totalCount" (click)="load(data.page+1)">Next</button></nav>}
+      <div class="review-form-area">
+        @if(data.ownReview; as own) {<p class="own-status">Your review: <strong>{{states[own.status]}}</strong>@if(own.reason){<span class="d-block">{{own.reason}}</span>}</p>}
+        @if(!auth.customer()) {<p><a routerLink="/login">Sign in</a> to review a product you purchased and received.</p>}
+        @else if(!data.canReview) {<p>Only customers who purchased and received this product can submit a review.</p>}
+        @else if(!editing()) {<button type="button" class="rbt-btn rbt-btn-sm" [disabled]="submitting()" (click)="edit()">{{data.ownReview?'Edit your review':'Write a review'}}</button>}
+        @if(editing()&&data.canReview) {
+          <form (ngSubmit)="submit()"><h3>{{data.ownReview?'Edit your review':'Write a review'}}</h3>
+            <label for="product-review-rating">Rating</label><select id="product-review-rating" name="rating" [(ngModel)]="rating" [disabled]="submitting()">@for(star of stars;track star){<option [ngValue]="star">{{star}} {{star===1?'star':'stars'}}</option>}</select>
+            <label for="product-review-title">Title</label><input id="product-review-title" name="title" maxlength="120" required [(ngModel)]="title" [disabled]="submitting()">
+            <label for="product-review-comment">Your review</label><textarea id="product-review-comment" name="comment" rows="4" maxlength="2000" required [(ngModel)]="comment" [disabled]="submitting()"></textarea>
+            <small>Reviews and edits are published after admin approval.</small><div class="review-form-actions"><button type="submit" class="rbt-btn rbt-btn-sm" [disabled]="submitting()||!valid">{{submitting()?'Submitting…':'Submit review'}}</button><button type="button" class="rbt-btn rbt-btn-sm rbt-btn-border" [disabled]="submitting()" (click)="editing.set(false)">Cancel</button></div>
+          </form>
+        }
+        @if(message()) {<p class="review-message" role="status">{{message()}}</p>}
+      </div>
+    </section>
+  }
+}

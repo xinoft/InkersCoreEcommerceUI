@@ -1,0 +1,8 @@
+:host { display:inline-block; }
+.rating-summary,.rating-stars { display:inline-flex; align-items:center; gap:5px; }
+.rating-summary { gap:10px; vertical-align:middle; cursor:help; border-radius:4px; }
+.rating-summary:focus-visible { outline:2px solid var(--color-primary,#435cda); outline-offset:4px; }
+.rating-star { position:relative; display:block; width:1em; height:1em; font-size:18px; line-height:1; color:#c9cdd3; }
+.rating-star i { display:block; width:1em; line-height:1; }
+.star-fill { position:absolute; top:0; left:0; height:100%; overflow:hidden; color:#efbf39; }
+.rating-count { font-size:14px; color:var(--color-heading,#111); line-height:1.4; }

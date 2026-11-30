@@ -10,7 +10,9 @@
 
 <h1 class="visually-hidden">Home Fashion</h1>
 
-@if(homepage()?.isCustomized && homepage()?.designId === 1){
+@if(homepage()?.carouselEnabled === false){
+  <!-- Disabled sections retain their saved slides for later use. -->
+} @else if(homepage()?.isCustomized && homepage()?.designId === 1){
 <app-homepage-carousel [slides]="homepage()!.slides" />
 } @else {
 <div class="rbt-component-area rbt-products-area rbt-section-gap pt--32 rbt-bg-color-white">
@@ -197,6 +199,20 @@
     </div>
 
 }
+@if(homepage()?.headingStripEnabled === false){
+} @else if(homepage()?.headingStripCustomized){
+@if(homepage()?.headingItems?.length){
+<section class="rbt-component-area rbt-catagories-scroll-area rbt-bg-color-white" data-homepage-heading-strip>
+  <div class="wrapper"><div class="rbt-scroll-animation-container"><div class="rbt-scroll-animation-wrapper rbt-no-overlay ptb--32 ptb_sm--16"><div class="rbt-scroll-animation rbt-scroll-right-left">
+    <div class="rbt-single-column-100"><div class="rbt-category-list">
+      @for(copy of [0,1];track copy){@for(item of homepage()!.headingItems;track item.id){
+        <a [attr.href]="item.url" [attr.aria-hidden]="copy===1?true:null" [attr.tabindex]="copy===1?-1:null"><span class="rbt-catagory-icon"><img src="assets/images/icons/scroll-icon-01.svg" alt=""></span>{{item.heading}}</a>
+      }}
+    </div></div>
+  </div></div></div></div>
+</section>
+}
+} @else {
 <div class="rbt-component-area rbt-catagories-scroll-area rbt-bg-color-white">
         <div class="wrapper">
 
@@ -244,6 +260,11 @@
         </div>
     </div>
 
+}
+@if(homepage()?.collection?.isEnabled === false){
+} @else if(homepage()?.collection?.isCustomized){
+@if(homepage()!.collection!.items.length){<app-homepage-collection [configuration]="homepage()!.collection!" />}
+} @else {
 <div class="rbt-component-area rbt-catagories-area rbt-section-gap rbt-bg-color-white">
         <div class="container">
 
@@ -427,7 +448,13 @@
 <!-- End Card Area -->
         </div>
     </div>
+}
 
+
+@if(homepage()?.recommendations?.isEnabled === false){
+} @else if(homepage()?.recommendations?.isCustomized){
+@if(homepage()!.recommendations!.items.length){<app-homepage-recommendations [configuration]="homepage()!.recommendations!" />}
+} @else {
 <div id="rbt-product-block-01" class="rbt-component-area rbt-products-area rbt-section-gapTop rbt-bg-color-gray-light">
         <div class="container">
 
@@ -732,7 +759,9 @@
         </div>
     </div>
 
-<div class="rbt-component-area rbt-product-banner-area rbt-section-gapTop rbt-bg-color-gray-light">
+
+}
+@if(homepage()?.banners?.isEnabled!==false){@if(homepage()?.banners?.isCustomized){@if(homepage()?.banners?.items?.length){<app-homepage-banners [configuration]="homepage()!.banners!" />}}@else{<div class="rbt-component-area rbt-product-banner-area rbt-section-gapTop rbt-bg-color-gray-light">
         <div class="container">
             <!-- Start Product Banner Area -->
 <div class="row row--12 mt_dec--24">
@@ -780,7 +809,8 @@
         </div>
     </div>
 
-<div class="rbt-component-area rbt-catagories-area pt_lg--100 rbt-section-gap rbt-section-gap3Top rbt-bg-color-gray-light">
+}}
+@if(homepage()?.clearance?.isEnabled!==false){@if(homepage()?.clearance?.isCustomized){<app-homepage-clearance [configuration]="homepage()!.clearance!" />}@else{<div data-template-clearance class="rbt-component-area rbt-catagories-area pt_lg--100 rbt-section-gap rbt-section-gap3Top rbt-bg-color-gray-light">
         <div class="container">
 
             <div class="rbt-fshape-box-outline-style rbt-fshape-box-outline-style-extend-width rbt-product-fshape-box-outline-style">
@@ -1183,6 +1213,8 @@
         </div>
     </div>
 
+}}
+@if(homepage()?.weeklyItem?.isEnabled!==false){@if(homepage()?.weeklyItem?.isCustomized){@if(homepage()?.weeklyItem?.product){<app-homepage-weekly-item [configuration]="homepage()!.weeklyItem!" />}}@else{
 <div id="rbt-product-block-02" class="rbt-single-product-area rbt-section-gapTop rbt-bg-color-white">
         <div class="container">
 
@@ -1373,8 +1405,8 @@
             </div>
         </div>
     </div>
-
-<div class="rbt-component-area rbt-lookbook-area rbt-lookbook-area-one rbt-section-gapTop rbt-bg-color-white">
+}}
+@if(homepage()?.lookbook?.isEnabled!==false){@if(homepage()?.lookbook?.isCustomized){@if(homepage()?.lookbook?.points?.length){<app-homepage-lookbook [configuration]="homepage()!.lookbook!" />}}@else{<div data-template-lookbook class="rbt-component-area rbt-lookbook-area rbt-lookbook-area-one rbt-section-gapTop rbt-bg-color-white">
         <div class="wrapper">
             <!-- Start Look Book Area -->
 <div class="row row--0 mt_dec--24 align-items-center justify-content-center">
@@ -1639,262 +1671,8 @@
         </div>
     </div>
 
-<div id="rbt-product-block-03" class="rbt-component-area rbt-products-area rbt-section-gap rbt-bg-color-white">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="rbt-component-section-title text-center border-0 p-0 align-items-center">
-                        <h2 class="rbt-title rbt-scroll-trigger fade_in animation-order-1"><span class="rbt-bold--text">Top Selling </span>Items</h2>
-                        <p class="description rbt-scroll-trigger fade_in animation-order-2">Discover fresh looks and modern outfits that define your unique style now.
-                            Perfect for any occasion, from casual outings to special events.
-                        </p>
-                        <div class="mobile-horizontal-scroll-section">
-                            <div class="rbt-product-nav-section rbt-nav-effect-activation rbt-scroll-trigger fade_in animation-order-3 justify-content-center">
-                                <ul class="rbt-product-nav-grp">
-                                    <li><a href="#" class="rbt-product-nav active">This Week</a></li>
-                                    <li><a href="#" class="rbt-product-nav">This Month</a></li>
-                                    <li><a href="#" class="rbt-product-nav">This Year</a></li>
-                                </ul>
-                                <ul class="rbt-product-nav-grp">
-                                    <li><a href="#" class="rbt-product-nav">All Time</a></li>
-                                </ul>
-                                <span class="rbt-bg-highlight"></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Start Card Area -->
-            <div class="row row--12 mt_dec--24 rbt-mobile-row">
-
-                <!-- Start Single Card  -->
-                <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-12 col-12 mt--24">
-                    <div class="rbt-card rbt-product-card rbt-product-card-style-2 rounded--16 rbt-scroll-trigger fade_in animation-order-1">
-                        <div class="rbt-card-img rounded--16">
-                            <a href="product-single-fashion.html"><img class="rbt-scroll-trigger fade_in animation-order-1 rbt-prd-img" src="assets/images/product-img/fashion/product-01.webp" alt="Card Image"></a>
-                            <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
-                        </div>
-
-                        <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
-                            <div class="rbt-curved-radius-bottom-corner"></div>
-
-                            <div class="rbt-right-corner-portion bottom--position">
-                                <div class="rbt-corner-portion-wrapper">
-                                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                        <button class="rbt-compare-btn rbt-quick-btn tooltips" data-tooltip="Add to Compare" data-tooltip-position="left" type="button"><i class="fa-regular fa-scale-balanced"></i></button>
-                                        <button class="rbt-watch-btn rbt-quick-btn tooltips" data-tooltip="Quick View" data-tooltip-position="left" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal"><i class="fa-sharp fa-regular fa-eye"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rbt-card-top-content">
-                                <div class="rbt-product-switch-area">
-                                    <ul class="rbt-switcher-product-list product-switcher-activation">
-                                        <li class="active"><a class="rbt-switcher--prd rbt-switcher--prd-one" data-src="assets/images/product-img/fashion/product-01.webp" href="#"><img src="assets/images/product-img/fashion/product-01.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-two" data-src="assets/images/product-img/fashion/product-02.webp" href="#"><img src="assets/images/product-img/fashion/product-02.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-three" data-src="assets/images/product-img/fashion/product-03.webp" href="#"><img src="assets/images/product-img/fashion/product-03.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-four" data-src="assets/images/product-img/fashion/product-04.webp" href="#"><img src="assets/images/product-img/fashion/product-04.webp" alt="Product Image"></a></li>
-                                    </ul>
-                                    <a class="prd-link-text" href="product-single-fashion.html">+12 More</a>
-                                </div>
-                                <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
-                                <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Casual Cotton
-                                        Oversized Tee</a></h2>
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(25)</p>
-                                </div>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-footer d-flex footer-content-btn">
-                                <a class="rbt-btn rbt-btn-sm has-left-icon flex-basis-100" href="cart.html"><i class="fa-regular fa-cart-shopping"></i> Add To Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single Card  -->
-
-                <!-- Start Single Card  -->
-                <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-12 col-12 mt--24">
-                    <div class="rbt-card rbt-product-card rbt-product-card-style-2 rounded--16 rbt-scroll-trigger fade_in animation-order-2">
-                        <div class="rbt-card-img rounded--16">
-                            <a href="product-single-fashion.html"><img class="rbt-scroll-trigger fade_in animation-order-2 rbt-prd-img" src="assets/images/product-img/fashion/product-02.webp" alt="Card Image"></a>
-                            <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
-                        </div>
-
-                        <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
-                            <div class="rbt-curved-radius-bottom-corner"></div>
-
-                            <div class="rbt-right-corner-portion bottom--position">
-                                <div class="rbt-corner-portion-wrapper">
-                                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                        <button class="rbt-compare-btn rbt-quick-btn tooltips" data-tooltip="Add to Compare" data-tooltip-position="left" type="button"><i class="fa-regular fa-scale-balanced"></i></button>
-                                        <button class="rbt-watch-btn rbt-quick-btn tooltips" data-tooltip="Quick View" data-tooltip-position="left" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal"><i class="fa-sharp fa-regular fa-eye"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rbt-card-top-content">
-                                <div class="rbt-product-switch-area">
-                                    <ul class="rbt-switcher-product-list product-switcher-activation">
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-one" data-src="assets/images/product-img/fashion/product-01.webp" href="#"><img src="assets/images/product-img/fashion/product-01.webp" alt="Product Image"></a></li>
-                                        <li class="active"><a class="rbt-switcher--prd rbt-switcher--prd-two" data-src="assets/images/product-img/fashion/product-02.webp" href="#"><img src="assets/images/product-img/fashion/product-02.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-three" data-src="assets/images/product-img/fashion/product-03.webp" href="#"><img src="assets/images/product-img/fashion/product-03.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-four" data-src="assets/images/product-img/fashion/product-04.webp" href="#"><img src="assets/images/product-img/fashion/product-04.webp" alt="Product Image"></a></li>
-                                    </ul>
-                                    <a class="prd-link-text" href="product-single-fashion.html">+12 More</a>
-                                </div>
-                                <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
-                                <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Vintage Floral
-                                        Print Dress</a></h2>
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(25)</p>
-                                </div>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                    <span class="rbt-offer-badge">-30%</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-footer d-flex footer-content-btn">
-                                <a class="rbt-btn rbt-btn-sm has-left-icon flex-basis-100" href="cart.html"><i class="fa-regular fa-cart-shopping"></i> Add To Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single Card  -->
-
-                <!-- Start Single Card  -->
-                <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-12 col-12 mt--24">
-                    <div class="rbt-card rbt-product-card rbt-product-card-style-2 rounded--16 rbt-scroll-trigger fade_in animation-order-3">
-                        <div class="rbt-card-img rounded--16">
-                            <a href="product-single-fashion.html"><img class="rbt-scroll-trigger fade_in animation-order-3 rbt-prd-img" src="assets/images/product-img/fashion/product-03.webp" alt="Card Image"></a>
-                            <div class="rbt-product-badge rbt-product-badge-bg-green rbt-badge-top-left--position">NEW
-                                ARRIVAL</div>
-                            <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
-                        </div>
-
-                        <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
-                            <div class="rbt-curved-radius-bottom-corner"></div>
-
-                            <div class="rbt-right-corner-portion bottom--position">
-                                <div class="rbt-corner-portion-wrapper">
-                                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                        <button class="rbt-compare-btn rbt-quick-btn tooltips" data-tooltip="Add to Compare" data-tooltip-position="left" type="button"><i class="fa-regular fa-scale-balanced"></i></button>
-                                        <button class="rbt-watch-btn rbt-quick-btn tooltips" data-tooltip="Quick View" data-tooltip-position="left" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal"><i class="fa-sharp fa-regular fa-eye"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rbt-card-top-content">
-                                <div class="rbt-product-switch-area">
-                                    <ul class="rbt-switcher-product-list product-switcher-activation">
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-one" data-src="assets/images/product-img/fashion/product-01.webp" href="#"><img src="assets/images/product-img/fashion/product-01.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-two" data-src="assets/images/product-img/fashion/product-02.webp" href="#"><img src="assets/images/product-img/fashion/product-02.webp" alt="Product Image"></a></li>
-                                        <li class="active"><a class="rbt-switcher--prd rbt-switcher--prd-three" data-src="assets/images/product-img/fashion/product-03.webp" href="#"><img src="assets/images/product-img/fashion/product-03.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-four" data-src="assets/images/product-img/fashion/product-04.webp" href="#"><img src="assets/images/product-img/fashion/product-04.webp" alt="Product Image"></a></li>
-                                    </ul>
-                                    <a class="prd-link-text" href="product-single-fashion.html">+12 More</a>
-                                </div>
-                                <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
-                                <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Sporty
-                                        Lightweight Windbreaker</a></h2>
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(25)</p>
-                                </div>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-footer d-flex footer-content-btn">
-                                <a class="rbt-btn rbt-btn-sm has-left-icon flex-basis-100" href="cart.html"><i class="fa-regular fa-cart-shopping"></i> Add To Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single Card  -->
-
-                <!-- Start Single Card  -->
-                <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-12 col-12 mt--24">
-                    <div class="rbt-card rbt-product-card rbt-product-card-style-2 rounded--16 rbt-scroll-trigger fade_in animation-order-4">
-                        <div class="rbt-card-img rounded--16">
-                            <a href="product-single-fashion.html"><img class="rbt-scroll-trigger fade_in animation-order-4 rbt-prd-img" src="assets/images/product-img/fashion/product-04.webp" alt="Card Image"></a>
-                            <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
-                        </div>
-
-                        <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
-                            <div class="rbt-curved-radius-bottom-corner"></div>
-
-                            <div class="rbt-right-corner-portion bottom--position">
-                                <div class="rbt-corner-portion-wrapper">
-                                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                        <button class="rbt-compare-btn rbt-quick-btn tooltips" data-tooltip="Add to Compare" data-tooltip-position="left" type="button"><i class="fa-regular fa-scale-balanced"></i></button>
-                                        <button class="rbt-watch-btn rbt-quick-btn tooltips" data-tooltip="Quick View" data-tooltip-position="left" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal"><i class="fa-sharp fa-regular fa-eye"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rbt-card-top-content">
-                                <div class="rbt-product-switch-area">
-                                    <ul class="rbt-switcher-product-list product-switcher-activation">
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-one" data-src="assets/images/product-img/fashion/product-01.webp" href="#"><img src="assets/images/product-img/fashion/product-01.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-two" data-src="assets/images/product-img/fashion/product-02.webp" href="#"><img src="assets/images/product-img/fashion/product-02.webp" alt="Product Image"></a></li>
-                                        <li><a class="rbt-switcher--prd rbt-switcher--prd-three" data-src="assets/images/product-img/fashion/product-03.webp" href="#"><img src="assets/images/product-img/fashion/product-03.webp" alt="Product Image"></a></li>
-                                        <li class="active"><a class="rbt-switcher--prd rbt-switcher--prd-four " data-src="assets/images/product-img/fashion/product-04.webp" href="#"><img src="assets/images/product-img/fashion/product-04.webp" alt="Product Image"></a></li>
-                                    </ul>
-                                    <a class="prd-link-text" href="product-single-fashion.html">+12 More</a>
-                                </div>
-                                <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
-                                <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Boho Maxi
-                                        Skirt with Slit</a></h2>
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(25)</p>
-                                </div>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                    <span class="rbt-offer-badge">-30%</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-footer d-flex footer-content-btn">
-                                <a class="rbt-btn rbt-btn-sm has-left-icon flex-basis-100" href="cart.html"><i class="fa-regular fa-cart-shopping"></i> Add To Cart</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Single Card  -->
-            </div>
-            <!-- End Card Area -->
-        </div>
-    </div>
+}}
+@if(homepage()?.topSelling;as selling){<app-homepage-top-selling [configuration]="selling" />}
 
 <div class="rbt-component-area rbt-products-area rbt-section-gap rbt-bg-color-gray-light">
         <div class="container">

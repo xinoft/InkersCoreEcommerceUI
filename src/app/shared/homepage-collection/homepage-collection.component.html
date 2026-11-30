@@ -1,0 +1,26 @@
+<section class="rbt-component-area rbt-catagories-area rbt-section-gap rbt-bg-color-white" data-homepage-collection>
+ <div class="container">
+ @if(configuration().heading){<div class="rbt-component-section-title text-center border-0 p-0"><h2 class="rbt-title">{{configuration().heading}}</h2></div>}
+ <div class="collection-grid">
+ @for(slot of slots;track slot){
+  <div class="collection-cell" [class.wide]="wide(slot)" [attr.data-collection-slot]="slot">
+   @if(tile(slot);as item){
+    <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated collection-card" [class.wider-coloumn]="wide(slot)" [class.text-center]="!wide(slot)">
+     <div class="inner">
+      <div class="rbt-image-portion"><a [attr.href]="item.url" [attr.aria-label]="item.buttonText||item.largeHeading||item.smallHeading||'View collection'"><img [src]="item.imageUrl" [alt]="item.largeHeading||item.buttonText||''"></a></div>
+      @if(wide(slot)){
+       <div class="content"><div class="top-content">@if(item.badge){<span class="rbt-badge rbt-badge-small" [class.rbt-badge-green]="slot===3">{{item.badge}}</span>}@if(item.smallHeading){<p class="subtitle">{{item.smallHeading}}</p>}@if(item.largeHeading){<h2 class="title h5">{{item.largeHeading}}</h2>}</div>
+        @if(item.buttonText){<div class="bottom-content"><a [attr.href]="item.url" class="rbt-btn rbt-btn-white rbt-btn-md">{{item.buttonText}}</a></div>}
+       </div>
+      }@else{
+       @if(item.buttonText||item.largeHeading||item.smallHeading){<a [attr.href]="item.url" class="rbt-btn rbt-btn-white rbt-btn-md">{{item.buttonText||item.largeHeading||item.smallHeading}}</a>}
+      }
+     </div>
+     <div class="rbt-right-corner-portion"><div class="rbt-corner-portion-wrapper"><a [attr.href]="item.url" class="rbt-card-link-btn" [attr.aria-label]="item.buttonText||item.largeHeading||'View collection'"><i class="fa-solid fa-arrow-up-right" aria-hidden="true"></i></a></div></div>
+    </div>
+   }
+  </div>
+ }
+ </div>
+ </div>
+</section>

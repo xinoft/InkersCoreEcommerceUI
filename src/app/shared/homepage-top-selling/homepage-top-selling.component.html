@@ -1,0 +1,15 @@
+@if(configuration().isEnabled && active();as current){
+<section id="rbt-product-block-03" class="rbt-component-area rbt-products-area rbt-section-gap rbt-bg-color-white" data-homepage-top-selling>
+  <div class="container">
+    <div class="rbt-component-section-title text-center border-0 p-0 align-items-center">
+      @if(configuration().heading){<h2 class="rbt-title">{{configuration().heading}}</h2>}
+      @if(configuration().description){<p class="description">{{configuration().description}}</p>}
+      <div class="rbt-product-nav-grp"><ul class="rbt-product-nav-list" role="tablist" aria-label="Top-selling periods">
+        @for(tab of tabs();track tab.period;let i=$index){<li role="presentation"><button type="button" class="rbt-product-nav" role="tab" [id]="'top-selling-tab-'+tab.period" [class.active]="current.period===tab.period" [attr.aria-selected]="current.period===tab.period" [tabIndex]="current.period===tab.period?0:-1" aria-controls="top-selling-products" (click)="selected.set(tab.period)" (keydown)="keydown($event,i)">{{labels[tab.period]}}</button></li>}
+      </ul></div>
+    </div>
+    <div id="top-selling-products" class="top-selling-products" role="tabpanel" [attr.aria-labelledby]="'top-selling-tab-'+current.period">
+      @for(item of current.items;track item.id){<app-homepage-recommended-card [product]="item" [showSampleContent]="false" />}
+    </div>
+  </div>
+</section>}

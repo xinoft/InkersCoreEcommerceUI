@@ -59,9 +59,9 @@
 
 
                     <li class="rbt-access-box">
-                        <a href="compare.html" class="rbt-round-btn has-rbt-md-fsize">
+                        <a routerLink="/compare" aria-label="Compare products" class="rbt-round-btn has-rbt-md-fsize">
                             <i class="fa-regular fa-code-compare"></i>
-                            <div class="access-box-count">4</div>
+                            <div class="access-box-count">{{ comparison.count() }}</div>
                             <span class="rbt-toolbar-label"> Compare</span>
                         </a>
                     </li>
@@ -79,12 +79,7 @@
 </div>
 }
 @case ('rbt-toaster') {
-@if (variant() === 'home' || variant() === 'product-list' || variant() === 'product-details' || variant() === 'cart' || variant() === 'checkout') {
-<div class="rbt-toaster rbt-toaster-compare" role="alert" aria-atomic="true" aria-live="assertive"><i class="fa-regular fa-check mr--8"></i>Added in Compare</div>
-}
-@else {
-<div class="rbt-toaster rbt-toaster-wishlist" role="alert" aria-atomic="true" aria-live="assertive"><i class="fa-regular fa-check mr--8"></i>Added in Wishlist</div>
-}
+<!-- Comparison feedback is rendered once by the shared comparison tray. -->
 }
 @case ('rbt-progress-parent') {
 <div class="rbt-progress-parent">

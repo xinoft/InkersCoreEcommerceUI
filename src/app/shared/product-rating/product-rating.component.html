@@ -1,0 +1,8 @@
+<span class="rating-summary" aria-label="Product rating" [title]="description()" tabindex="0">
+  <span class="rating-stars" role="img" [attr.aria-label]="description()">
+    @for(star of stars; track star) {
+      <span class="rating-star" aria-hidden="true"><i class="fa-solid fa-star"></i><span class="star-fill" [style.width.%]="fill(star)"><i class="fa-solid fa-star"></i></span></span>
+    }
+  </span>
+  <span class="rating-count" aria-hidden="true">({{count()}})</span>
+</span>

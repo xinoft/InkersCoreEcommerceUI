@@ -11,13 +11,11 @@ import { TemplateRuntimeService } from '../services/template-runtime.service';
 export class ProductCardComponent {
   readonly quickView = inject(ProductQuickViewService);
   readonly item = input.required<StorefrontProduct>();
-  readonly compared = signal(false);
   private readonly failedImages = signal<ReadonlySet<string>>(new Set());
   private readonly images = computed(() => this.item().files.filter(file => file.contentType.startsWith('image/') && !this.failedImages().has(file.url)));
   private readonly fallback = 'assets/images/product-img/electronics/electronics-bg-trans-10-a-1.webp';
   readonly image = computed(() => this.images()[0]?.url || this.fallback);
   readonly hoverImage = computed(() => this.images()[1]?.url || this.image());
-  private toastTimer?: ReturnType<typeof setTimeout>;
 
   constructor() {
     const host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -28,10 +26,9 @@ export class ProductCardComponent {
     let slider: any;
     const tooltips: any[] = [];
     inject(DestroyRef).onDestroy(() => {
-      alive = false; abort.abort(); clearTimeout(this.toastTimer);
+      alive = false; abort.abort();
       if (slider && !slider.destroyed) slider.destroy(true, true);
       tooltips.forEach(tooltip => { if (tooltip._element) tooltip.dispose(); });
-      document.querySelector('.rbt-toaster-compare')?.classList.remove('is-visible');
     });
     afterNextRender(async () => {
       await runtime.load();
@@ -60,14 +57,6 @@ export class ProductCardComponent {
   imageFailed(event: Event): void {
     const url = (event.target as HTMLImageElement).getAttribute('src');
     if (url && url !== this.fallback) this.failedImages.update(current => new Set([...current, url]));
-  }
-  compare(event: Event): void {
-    event.preventDefault(); event.stopImmediatePropagation();
-    this.compared.set(true);
-    const toast = document.querySelector('.rbt-toaster-compare');
-    toast?.classList.add('is-visible');
-    clearTimeout(this.toastTimer);
-    this.toastTimer = setTimeout(() => toast?.classList.remove('is-visible'), 1500);
   }
 }
 

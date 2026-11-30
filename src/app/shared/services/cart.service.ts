@@ -64,7 +64,7 @@ export class CartService {
     this.state.set(response.items);
     this.csrf = response.csrfToken;
     this.message.set(
-      response.stockAdjusted ? 'Your cart was updated to match available stock.' : '',
+      response.stockAdjusted ? 'Your cart was updated to match availability or purchase limits.' : '',
     );
   }
   private error(error: unknown): void {
@@ -144,6 +144,11 @@ export class CartService {
     }
     return this.mutate('POST', '/items', { productId: product.id, quantity });
   }
+  /** Adds one unit of each selected bundle product in a single server-validated cart save. */
+  async addBundle(products: readonly StorefrontProduct[]): Promise<boolean> {
+    if (!products.length || products.length > 3) { this.message.set('Select between one and three products.'); return false; }
+    return this.mutate('POST', '/bundle', { productIds: products.map(product => product.id) });
+  }
   async setQuantity(id: number, value: number): Promise<void> {
     if (!Number.isSafeInteger(value) || value < 1 || value > 999999) {
       this.message.set('Enter a whole quantity between 1 and 999999.');
@@ -163,6 +168,10 @@ export class CartService {
   }
   async clear(): Promise<void> {
     await this.mutate('DELETE', '');
+  }
+  /** Persists server-derived stock and purchase-limit adjustments when a shopper refreshes the cart. */
+  async reconcile(): Promise<void> {
+    await this.mutate('POST', '/refresh', {});
   }
   async afterLogin(): Promise<void> {
     await this.refresh(true);

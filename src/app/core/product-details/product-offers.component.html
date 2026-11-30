@@ -1,0 +1,40 @@
+@if (coupons().length) {
+  <section class="product-offers" aria-label="Additional Offers">
+    <h2>Additional Offers</h2>
+    <div class="offer-cards" tabindex="0" aria-label="Available coupons">
+      @for (coupon of coupons(); track coupon.code) {
+        <article class="offer-ticket" [attr.aria-label]="coupon.code">
+          <div class="offer-code"><span>{{ coupon.code }}</span></div>
+          <div class="offer-details">
+            <h3>
+              @if (coupon.discountKind === 2) {
+                UP TO {{ coupon.discountValue }}% OFF
+              } @else {
+                {{ coupon.discountValue | currency: 'INR' }} OFF
+              }
+            </h3>
+            <ul>
+              <li>Minimum order spend <strong>{{ coupon.minimumOrderAmount | currency: 'INR' }}</strong></li>
+              @if (coupon.discountKind === 2 && coupon.maximumDiscount != null) {
+                <li>Maximum discount <strong>{{ coupon.maximumDiscount | currency: 'INR' }}</strong></li>
+              }
+              <li>
+                @if (coupon.expiresAt) {
+                  Valid until {{ coupon.expiresAt | date: 'medium' }}
+                } @else {
+                  No expiry
+                }
+              </li>
+            </ul>
+          </div>
+          <button type="button" class="copy-offer" [attr.aria-label]="'Copy coupon ' + coupon.code"
+            title="Copy coupon code" (click)="copy(coupon.code)">
+            <i class="fa-regular fa-copy" aria-hidden="true"></i>
+          </button>
+        </article>
+      }
+    </div>
+    <p class="offer-hint">Apply your code in the cart or at checkout. Minimum spend applies to the order.</p>
+    <p class="copy-message" role="status">{{ message() }}</p>
+  </section>
+}

@@ -3,13 +3,15 @@ import { WishlistService } from '../services/wishlist.service';
 
 /** Reusable wishlist control shared by catalog cards and product details. */
 @Component({ selector: 'app-wishlist-button', standalone: false, changeDetection: ChangeDetectionStrategy.OnPush,
-  template: `<button type="button" [class]="themeLink() ? 'rbt-quick-link' : compact() ? 'rbt-quick-btn' : 'rbt-btn rbt-btn-border rbt-btn-sm'" [disabled]="wishlist.busy()" [attr.data-bs-toggle]="wishlist.auth.customer() ? null : 'modal'" [attr.data-bs-target]="wishlist.auth.customer() ? null : '#signinModal'" [attr.aria-label]="wishlist.contains(productId()) ? 'Remove from wishlist' : 'Add to wishlist'" [attr.aria-pressed]="wishlist.contains(productId())" (click)="toggle($event)"><i class="fa-heart" [class.fa-solid]="wishlist.contains(productId())" [class.fa-regular]="!wishlist.contains(productId())"></i> @if (!compact()) { {{ wishlist.contains(productId()) ? 'Saved' : 'Wishlist' }} }</button>
+  template: `<button type="button" [class]="round() ? 'rbt-wishlisted-btn rbt-round-btn bg-light-one' : themeLink() ? 'rbt-quick-link' : compact() ? 'rbt-quick-btn' : 'rbt-btn rbt-btn-border rbt-btn-sm'" [disabled]="wishlist.busy()" [attr.data-bs-toggle]="wishlist.auth.customer() ? null : 'modal'" [attr.data-bs-target]="wishlist.auth.customer() ? null : '#signinModal'" [attr.aria-label]="wishlist.contains(productId()) ? 'Remove from wishlist' : 'Add to wishlist'" [attr.aria-pressed]="wishlist.contains(productId())" (click)="toggle($event)"><i class="fa-heart" [class.fa-solid]="wishlist.contains(productId())" [class.fa-regular]="!wishlist.contains(productId())"></i> @if (!compact()) { {{ wishlist.contains(productId()) ? 'Saved' : 'Wishlist' }} }</button>
 `,
 })
 export class WishlistButtonComponent {
   readonly productId = input.required<number>();
   readonly themeLink = input(false);
   readonly compact = input(false);
+  /** Uses the original fashion-card circular style without changing other wishlist controls. */
+  readonly round = input(false);
   readonly wishlist = inject(WishlistService);
 
   /** Uses the authenticated wishlist service and provides item-specific feedback. */

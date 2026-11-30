@@ -8,7 +8,7 @@ import { OrderHistoryComponent } from './order-history.component';
 import { CustomerAuthService } from '../../shared/services/customer-auth.service';
 import { TemplateRuntimeService } from '../../shared/services/template-runtime.service';
 const order = {orderNumber:'ORD-000001',createdAt:'2026-01-01T00:00:00Z',status:1,statusName:'Confirmed',totalAmount:20,quantity:2,
-  items:[{name:'Historical product',code:'CODE',quantity:2,unitPrice:10,totalAmount:20,imageUrl:'https://example.test/product.jpg'}]};
+  items:[{id:91,productId:8,name:'Historical product',code:'CODE',quantity:2,unitPrice:10,totalAmount:20,imageUrl:'https://example.test/product.jpg'}]};
 const response = (items = [order], total = items.length) => ({items,total,page:1,pageSize:10});
 
 describe('Customer order history screen', () => {
@@ -64,6 +64,7 @@ describe('Customer order history screen', () => {
     expect(element.querySelector('summary img')).toBeNull();
     const details = element.querySelector('details')!; expect(details.open).toBe(false); details.open = true;
     expect(details.querySelector('td img')?.getAttribute('src')).toBe(order.items[0].imageUrl);
+    expect(details.querySelector('.order-product a')?.getAttribute('href')).toBe('/product-details?productId=8');
   });
   it('resets to the first page and sends the selected status to the server', async () => {
     const fixture = await setup(true,21); const component = fixture.componentInstance;

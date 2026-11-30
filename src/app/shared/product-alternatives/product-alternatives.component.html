@@ -1,0 +1,25 @@
+@if(items().length) {
+  <section class="product-alternatives" aria-label="Alternative For This Product">
+    <h2>Alternative For This Product</h2>
+    <div class="alternative-list">
+      @for(item of items(); track item.product.id) {
+        @let product = item.product;
+        <article class="alternative-row" [attr.data-alternative-product]="product.id" [attr.aria-label]="product.name">
+          <a class="alternative-image" routerLink="/product-details" [queryParams]="{productId:product.id}" [attr.aria-label]="'View '+product.name">
+            @if(image(product); as url) {<img [src]="url" [alt]="product.name" loading="lazy" (error)="imageFailed(url)">}
+            @else {<i class="fa-regular fa-image" aria-hidden="true"></i>}
+          </a>
+          <div class="alternative-info">
+            @if(product.categories[0]; as category) {<a class="alternative-category" routerLink="/products" [queryParams]="{categoryId:category.id}">{{category.name}}</a>}
+            <h3><a routerLink="/product-details" [queryParams]="{productId:product.id}">{{product.name}}</a></h3>
+          </div>
+          <div class="alternative-pricing">
+            @if(data().reviewsEnabled) {<app-product-rating [average]="item.averageRating" [count]="item.reviewCount"></app-product-rating>}
+            <app-product-price [product]="product"></app-product-price>
+          </div>
+          <div class="alternative-action"><app-add-to-cart [product]="product" [compact]="true"></app-add-to-cart></div>
+        </article>
+      }
+    </div>
+  </section>
+}

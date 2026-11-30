@@ -1,1 +1,4 @@
 :host { display: contents; }
+
+/* Keep the lookbook zoom animation inside the page when adjacent feature sections scroll into view. */
+.rbt-lookbook-area{overflow-x:clip}

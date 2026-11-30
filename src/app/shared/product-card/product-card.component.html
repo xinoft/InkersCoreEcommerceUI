@@ -11,9 +11,12 @@
                         <div class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded">Best
                             Seller</div>
                     </div>
-                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                        <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
-                        <app-wishlist-button [productId]="product.id" [compact]="true"></app-wishlist-button>
+                    <div class="catalog-wishlist"><app-wishlist-button [productId]="product.id" [compact]="true" [round]="true" /></div>
+                    <div class="rbt-right-corner-portion bottom--position show-rbt-right-corner-portion listing-corner">
+                        <div class="rbt-corner-portion-wrapper"><div class="rbt-quick-btn-grp has-mixup-midlayer listing-quick-actions">
+                            <app-comparison-button [product]="product" variant="icon" />
+                            <button class="rbt-quick-btn listing-quick-action listing-quick-view" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" aria-label="Quick view" title="Quick view"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
+                        </div></div>
                     </div>
 
                     <div class="rbt-countdown-wrap rbt-content-bottom-center rbt-countdown-wrap rbt-content-bottom-center rbt-countdown-one bg-variation-black cd-border-style bg-variation-black cd-border-style">
@@ -82,7 +85,6 @@
                     </div>
                     <div class="prd-btn-grp">
                         <app-add-to-cart [product]="product"></app-add-to-cart>
-                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation" href="#" (click)="compare($event)" [class.added-compare]="compared()"><i class="fa-regular fa-file-plus-minus"></i>Add To Compare</a>
                     </div>
                 </div>
             </div>

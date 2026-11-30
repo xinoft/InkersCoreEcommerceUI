@@ -19,7 +19,7 @@ export class App {
     }
     const url = new URL(href, document.baseURI);
     if (url.origin !== location.origin) return;
-    const routes = ['/', '/index.html', '/home', '/home-fashion.html', '/products', '/shop.html', '/product-details', '/product-single-default.html', '/cart', '/cart.html', '/checkout', '/checkout-delivery-step-one.html'];
+    const routes = ['/compare', '/compare.html', '/compare-product.html', '/compare-empty-page.html', '/', '/index.html', '/home', '/home-fashion.html', '/products', '/shop.html', '/product-details', '/product-single-default.html', '/cart', '/cart.html', '/checkout', '/checkout-delivery-step-one.html'];
     if (routes.includes(url.pathname)) {
       event.preventDefault();
       void this.router.navigateByUrl((url.pathname === '/index.html' ? '/' : url.pathname) + url.search + url.hash);
