@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, ElementRef, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, inject, input, output, signal } from '@angular/core';
 import { EcommerceCategoriesService } from '../services/ecommerce-categories.service';
 
 @Component({
@@ -10,6 +10,7 @@ import { EcommerceCategoriesService } from '../services/ecommerce-categories.ser
 })
 export class CategoryNavigationComponent {
   readonly mobile = input(false);
+  readonly categorySelected = output<void>();
   readonly store = inject(EcommerceCategoriesService);
   private readonly element = inject(ElementRef<HTMLElement>);
   readonly expanded = signal<ReadonlySet<number>>(new Set());
@@ -39,5 +40,6 @@ export class CategoryNavigationComponent {
   select(): void {
     this.expanded.set(new Set());
     this.element.nativeElement.closest('.popup-mobile-menu')?.classList.remove('active');
+    this.categorySelected.emit();
   }
 }

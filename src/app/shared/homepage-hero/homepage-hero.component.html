@@ -1,0 +1,47 @@
+<section class="rbt-component-area rbt-products-banner-area rbt-bg-color-white homepage-hero" aria-label="Featured promotions">
+  <div class="wrapper plr--16 plr_lg--20 plr_md--20 plr_sm--16">
+    <div class="swiper rbt-hero-banner-activation-3 homepage-hero-carousel rbt-arrow-between rbt-arrow-show-dfl rbt-slideshow">
+      <div class="swiper-wrapper">
+        @for(slide of settings().slides;track slide.id){
+          <div class="swiper-slide">
+            <div class="rbt-product-banner rbt-product-banner-style-four rbt-hero-banner rbt-banner-four-var-two hero-slide">
+              <div class="rbt-banner-inner">
+                <div class="rbt-product-banner-content">
+                  <div class="rbt-content-section">
+                    @if(slide.smallHeading){<span class="rbt-banner-subtitle-two h4 mb-0">{{slide.smallHeading}}</span>}
+                    @if(slide.largeHeading||slide.subtitle){
+                      <h2 class="rbt-banner-title rbt-banner-title-lg mb-0">
+                        @if(slide.largeHeading){<span class="rbt-bold--text d-block">{{slide.largeHeading}}</span>}
+                        {{slide.subtitle}}
+                      </h2>
+                    }
+                    @if(slide.priceLabel||slide.priceText||slide.badge){
+                      <div class="rbt-pricing-part d-flex align-items-center flex-row flex-wrap">
+                        @if(slide.priceLabel){<p class="rbt-price-desc-text">{{slide.priceLabel}}</p>}
+                        @if(slide.priceText){<span class="rbt-price-text offer-price">{{slide.priceText}}</span>}
+                        @if(slide.badge){<span class="rbt-offer-badge">{{slide.badge}}</span>}
+                      </div>
+                    }
+                    @if(slide.url){<div class="rbt-banner-btn"><a class="rbt-btn" [href]="slide.url">{{slide.buttonText||'Shop Now'}}</a></div>}
+                  </div>
+                </div>
+                <div class="rbt-product-img rbt-banner-four-var-two">
+                  <img [src]="slide.imageUrl" [alt]="slide.largeHeading||slide.smallHeading||'Featured promotion'">
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+      @if(settings().slides.length>1){
+        <div class="rbt-swiper-arrow-wrapper-style-one rbt-bg-color-white">
+          <ul>
+            <li><button type="button" class="rbt-swiper-arrow rbt-arrow-left rbt-arrow-gray rbt-arrow-md rbt-arrow-brand" aria-label="Previous promotion"><div class="custom-overflow"><i class="rbt-icon fa-regular fa-arrow-left" aria-hidden="true"></i><i class="rbt-icon-top fa-regular fa-arrow-left" aria-hidden="true"></i></div></button></li>
+            <li><button type="button" class="rbt-swiper-arrow rbt-arrow-right rbt-arrow-gray rbt-arrow-md rbt-arrow-brand" aria-label="Next promotion"><div class="custom-overflow"><i class="rbt-icon fa-regular fa-arrow-right" aria-hidden="true"></i><i class="rbt-icon-top fa-regular fa-arrow-right" aria-hidden="true"></i></div></button></li>
+          </ul>
+        </div>
+        <div class="rbt-swiper-pagination rbt-swiper-pagination-var-one"></div>
+      }
+    </div>
+  </div>
+</section>

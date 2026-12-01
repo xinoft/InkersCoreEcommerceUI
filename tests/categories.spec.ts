@@ -53,5 +53,33 @@ test('failed category request offers retry and handles empty data',async({page})
  expect(attempts).toBe(2);
 });
 
+test('single-row header opens the full category list and keeps the live actions', async ({ page }) => {
+  await page.route('**/api/ecommerce/categories', route => route.fulfill({ json: categories }));
+  await page.route('**/api/ecommerce/homepage', route => route.fulfill({ json: { designId: 1, isCustomized: false, slides: [] } }));
+  await page.goto('/home');
+  await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
+  await expect(page.locator('.rbt-preloader')).toBeHidden();
+  const header = page.locator('header.rbt-header-9');
+  const trigger = header.getByRole('button', { name: 'Shop by Categories' });
+  await expect(header).toHaveCount(1);
+  for (const label of ['Search', 'Profile', 'Compare products', 'Wishlist', 'Cart']) {
+    await expect(header.locator('.rbt-quick-access').getByRole('link', { name: label, exact: true })).toBeVisible();
+  }
+  await trigger.click();
+  const panel = header.locator('#header-categories');
+  await expect(panel).toBeVisible();
+  await panel.getByRole('button', { name: 'Subcategories of Fashion' }).click();
+  await panel.getByRole('button', { name: 'Subcategories of Women' }).click();
+  await panel.getByRole('link', { name: 'Dresses' }).click();
+  await expect(page).toHaveURL(/\/products\?categoryId=3$/);
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator('header.rbt-header-9')).toHaveCount(1);
+  await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
+  await header.locator('.search-trigger-active').click();
+  await expect(header.locator('.rbt-search-dropdown')).toHaveClass(/active/);
+  await header.locator('.common-close_search_dropdown').click({ position: { x: 5, y: 5 } });
+  await expect(header.locator('.rbt-search-dropdown')).not.toHaveClass(/active/);
+});
+
 
 test.beforeEach(async ({page}) => { await mockCart(page, []); });

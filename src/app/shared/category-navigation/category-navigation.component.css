@@ -16,6 +16,8 @@
 .category-navigation .category-submenu .category-item > a { padding-right: 38px; overflow-wrap: anywhere; }
 .category-submenu .category-toggle { position: absolute; right: 8px; top: 4px; }
 .category-mobile .mainmenu { display: block; }
+.category-mobile .mainmenu > li { height: auto; line-height: normal; margin: 0; }
+.category-mobile .mainmenu > li > a { height: auto; line-height: 1.5; }
 .category-mobile .category-item > a { padding: 10px 36px 10px 0; display: block; }
 .category-mobile .category-toggle { position: absolute; right: 0; top: 8px; }
 .category-mobile .category-submenu { padding: 0 0 0 16px; margin: 0; }

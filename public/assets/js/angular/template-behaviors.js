@@ -2367,7 +2367,7 @@ if (document.querySelector('.rbt-progress-parent path')) {
                     }
                 });
 
-                $('.rbt-hero-banner-activation-3').each(function () {
+                $('.rbt-hero-banner-activation-3:not(.homepage-hero-carousel)').each(function () {
                     var $thisSlider = $(this);
                     if ($thisSlider.length > 0) {
                         new Swiper($thisSlider[0], {

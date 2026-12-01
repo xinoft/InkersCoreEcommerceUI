@@ -12,6 +12,9 @@ import { ECOMMERCE_API_URL } from './ecommerce-categories.service';
 
 /** Public slide metadata; URLs have already passed server-side destination validation. */
 export interface HomepageCarouselSlide {id:string;imageUrl:string;smallHeading:string|null;largeHeading:string|null;url:string|null;}
+/** Full-width promotional slides and independent autoplay timing. */
+export interface HomepageHeroSlide extends HomepageCarouselSlide {subtitle:string|null;priceLabel:string|null;priceText:string|null;badge:string|null;buttonText:string|null;}
+export interface HomepageHero {isEnabled:boolean;autoplaySeconds:number;slides:HomepageHeroSlide[];}
 /** Public presentation settings omit administrative editing and attribution details. */
 export interface HomepageBanners {isEnabled:boolean;isCustomized:boolean;items:{id:string;slot:number;imageUrl:string;smallHeading:string|null;largeHeading:string|null;description:string|null;buttonText:string|null;url:string|null}[];}
 /** Independent clearance deadline and live product cards. */
@@ -21,7 +24,7 @@ export interface HomepageWeeklyItem {isEnabled:boolean;isCustomized:boolean;head
 /** Product hotspots use percentages so image resizing preserves their positions. */
 export interface HomepageLookbookPoint {id:string;productId:number;x:number;y:number;}
 export interface HomepageLookbook {isEnabled:boolean;isCustomized:boolean;heading:string|null;imageUrl:string|null;points:HomepageLookbookPoint[];products:StorefrontProduct[];}
-export interface HomepageConfiguration {topSelling?:HomepageTopSelling;lookbook?:HomepageLookbook;weeklyItem?:HomepageWeeklyItem;clearance?:HomepageClearance;banners?:HomepageBanners;designId:number;isCustomized:boolean;collection?:HomepageCollection;recommendations?:HomepageRecommendations;carouselEnabled?:boolean;headingStripEnabled?:boolean;headingStripCustomized?:boolean;headingItems?:{id:string;heading:string;url:string|null}[];slides:HomepageCarouselSlide[];}
+export interface HomepageConfiguration {hero?:HomepageHero;topSelling?:HomepageTopSelling;lookbook?:HomepageLookbook;weeklyItem?:HomepageWeeklyItem;clearance?:HomepageClearance;banners?:HomepageBanners;designId:number;isCustomized:boolean;collection?:HomepageCollection;recommendations?:HomepageRecommendations;carouselEnabled?:boolean;headingStripEnabled?:boolean;headingStripCustomized?:boolean;headingItems?:{id:string;heading:string;url:string|null}[];slides:HomepageCarouselSlide[];}
 /** Reads public homepage configuration; unavailable or unconfigured installations keep their template layout. */
 @Injectable({providedIn:'root'})
 export class HomepageService {

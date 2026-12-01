@@ -10,6 +10,10 @@
 
 <h1 class="visually-hidden">Home Fashion</h1>
 
+@if(homepage()?.hero;as hero){
+  @if(hero.isEnabled&&hero.slides.length){<app-homepage-hero [settings]="hero" />}
+}
+
 @if(homepage()?.carouselEnabled === false){
   <!-- Disabled sections retain their saved slides for later use. -->
 } @else if(homepage()?.isCustomized && homepage()?.designId === 1){

@@ -1,6 +1,6 @@
 import { WishlistService } from '../services/wishlist.service';
 import { ProductComparisonService } from '../services/product-comparison.service';
-import { inject } from '@angular/core';
+import { ElementRef, inject, signal } from '@angular/core';
 import { CartService } from '../services/cart.service';
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { StorefrontPage } from '../models/storefront-page';
@@ -12,6 +12,7 @@ import { StorefrontPage } from '../models/storefront-page';
  styleUrl: './header-navigation.component.css',
  changeDetection: ChangeDetectionStrategy.OnPush,
  preserveWhitespaces: true,
+ host: { '(document:click)': 'onDocumentClick($event)' },
 })
 export class HeaderNavigationComponent {
  readonly comparison = inject(ProductComparisonService);
@@ -19,4 +20,27 @@ export class HeaderNavigationComponent {
  readonly cart = inject(CartService);
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
+ readonly categoriesOpen = signal(false);
+ private readonly element = inject(ElementRef<HTMLElement>);
+
+ toggleCategories(): void {
+   this.categoriesOpen.update(open => !open);
+ }
+
+ closeCategories(trigger?: HTMLButtonElement): void {
+   if (!this.categoriesOpen()) return;
+   this.categoriesOpen.set(false);
+   trigger?.focus();
+ }
+
+ onCategoryFocusOut(event: FocusEvent): void {
+   const menu = event.currentTarget as HTMLElement;
+   if (!menu.contains(event.relatedTarget as Node | null)) this.closeCategories();
+ }
+
+ onDocumentClick(event: MouseEvent): void {
+   if (!this.categoriesOpen()) return;
+   const menu = this.element.nativeElement.querySelector('.storefront-category-menu');
+   if (!menu?.contains(event.target as Node)) this.closeCategories();
+ }
 }

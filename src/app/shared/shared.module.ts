@@ -12,6 +12,7 @@ import { HomepageRecommendationsComponent } from './homepage-recommendations/hom
 import { HomepageRecommendedCardComponent } from './homepage-recommendations/homepage-recommended-card.component';
 import { HomepageCollectionComponent } from './homepage-collection/homepage-collection.component';
 import { HomepageCarouselComponent } from './homepage-carousel/homepage-carousel.component';
+import { HomepageHeroComponent } from './homepage-hero/homepage-hero.component';
 import { ProductQuickViewComponent } from './product-quick-view/product-quick-view.component';
 import { CartCouponComponent } from './cart-coupon/cart-coupon.component';
 import { AccountSidebarComponent } from './account-sidebar/account-sidebar.component';
@@ -36,6 +37,6 @@ import { ProductCatalogComponent } from './product-catalog/product-catalog.compo
 import { ProductCardComponent } from './product-card/product-card.component';
 
 const COMPONENTS = [HomepageTopSellingComponent, ProductCrossSellsComponent, ProductAlternativesComponent, HomepageLookbookComponent, HomepageWeeklyItemComponent, HomepageClearanceComponent, HomepageRecommendationsComponent, HomepageRecommendedCardComponent,HomepageCarouselComponent, ProductQuickViewComponent, AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
-@NgModule({ declarations: COMPONENTS, imports: [ComparisonButtonComponent, ComparisonImageComponent, ProductRatingComponent, HomepageBannersComponent, HomepageCollectionComponent, CommonModule, RouterModule, CartCouponComponent], exports: [ComparisonButtonComponent, ComparisonImageComponent, HomepageBannersComponent, HomepageCollectionComponent, ...COMPONENTS, CartCouponComponent] })
+@NgModule({ declarations: COMPONENTS, imports: [HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductRatingComponent, HomepageBannersComponent, HomepageCollectionComponent, CommonModule, RouterModule, CartCouponComponent], exports: [HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, HomepageBannersComponent, HomepageCollectionComponent, ...COMPONENTS, CartCouponComponent] })
 export class SharedModule {}
 

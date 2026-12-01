@@ -19,8 +19,8 @@ function errors(page:Page) {
  return result;
 }
 async function cart(page:Page,mobile=false) {
- if(mobile){await page.evaluate(()=>window.scrollTo(0,700));await expect(page.locator('.rbt-header-common-sticky-activation')).toHaveClass(/rbt-sticky/);}
- const trigger=mobile?'.rbt-header-common-sticky-activation.rbt-sticky .rbt-mini-cart > .rbt-cart-sidenav-activation':'header .rbt-mini-cart .rbt-cart-sidenav-activation:visible';
+ if(mobile){await page.evaluate(()=>window.scrollTo(0,700));await expect(page.locator('.rbt-header-sticky-activation')).toHaveClass(/rbt-sticky/);}
+ const trigger=mobile?'.rbt-header-sticky-activation.rbt-sticky .rbt-mini-cart > .rbt-cart-sidenav-activation':'header .rbt-mini-cart .rbt-cart-sidenav-activation:visible';
  await page.locator(trigger).first().click();
  const drawer=page.locator('.rbt-cart-side-menu');await expect(drawer).toHaveClass(/side-menu-active/);
  await expect(drawer).toContainText('Your cart is empty.');
