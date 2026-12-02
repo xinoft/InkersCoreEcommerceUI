@@ -4,6 +4,7 @@ export interface StorefrontProductFile {
 }
 export interface ProductVariant { customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
 export interface StorefrontProduct {
+  reviewsEnabled?: boolean; reviewCount?: number; averageRating?: number;
   isReturnEligible?: boolean; returnDays?:number|null;
   minimumOrderQuantity?: number|null; maximumOrderQuantity?: number|null; maximumCustomerQuantity?: number|null;
   previouslyPurchasedQuantity?: number;

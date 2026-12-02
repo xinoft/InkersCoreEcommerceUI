@@ -73,7 +73,7 @@
                     <div class="checkout-address-list">
                       @for(address of addresses(); track address.id){
                         <label class="checkout-address-card" [class.selected]="selectedAddress() === address.id">
-                          <input type="radio" name="deliveryAddress" [value]="address.id" [checked]="selectedAddress() === address.id" (change)="selectedAddress.set(address.id); addingAddress.set(false)">
+                          <input type="radio" name="deliveryAddress" [value]="address.id" [checked]="selectedAddress() === address.id" (change)="selectDeliveryAddress(address.id)">
                           <span><strong>{{address.name}}</strong><br>{{address.phone}}<br>{{address.line1}} {{address.line2}} {{address.line3}}<br>{{address.cityName}} {{address.stateName}} {{address.countryName}} {{address.pincode}}</span>
                         </label>
                       } @empty { @if(!loading()){<p>No saved addresses yet. Add one below.</p>} }
@@ -113,7 +113,6 @@
     }
   </div>
 </div>
-<app-customer-reviews kind="reviews" variant="checkout"></app-customer-reviews>
 
 <app-similar-products kind="products" variant="checkout"></app-similar-products>
 

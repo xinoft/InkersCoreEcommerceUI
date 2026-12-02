@@ -7,7 +7,7 @@ import { ProductQuickViewService } from '../services/product-quick-view.service'
  styleUrl:'./homepage-recommended-card.component.css',changeDetection:ChangeDetectionStrategy.OnPush})
 export class HomepageRecommendedCardComponent {
  readonly product=input.required<StorefrontProduct>();
- /** Hides template-only arrival and rating examples in data-driven merchandising sections. */
+ /** Controls the existing image fallback for merchandising sections. */
  readonly showSampleContent=input(true);
  readonly quickView=inject(ProductQuickViewService);
  readonly selected=signal(0);

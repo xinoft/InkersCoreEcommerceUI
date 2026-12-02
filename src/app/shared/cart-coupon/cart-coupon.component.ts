@@ -9,10 +9,12 @@ import { CartService } from '../services/cart.service';
   imports: [CommonModule],
   templateUrl: './cart-coupon.component.html',
   styleUrl: './cart-coupon.component.css',
+  host: { '[class.compact-coupon]': 'compact' },
 })
 export class CartCouponComponent {
   readonly cart = inject(CartService);
   @Input() disabled = false;
+  @Input() compact = false;
   @Output() changed = new EventEmitter<void>();
   readonly expanded = signal(true);
   readonly code = signal('');

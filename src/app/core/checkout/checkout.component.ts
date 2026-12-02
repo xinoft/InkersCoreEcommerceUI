@@ -4,6 +4,7 @@ import { TemplatePage } from '../template-page';
 import { CheckoutService } from '../../shared/services/checkout.service';
 import { CustomerAuthService } from '../../shared/services/customer-auth.service';
 import { CartService } from '../../shared/services/cart.service';
+import { DeliveryAddressSelectionService } from '../../shared/services/delivery-address-selection.service';
 import { CheckoutOrder, CheckoutQuote, CheckoutRequest, DeliveryAddress } from '../../shared/models/checkout';
 
 @Component({
@@ -15,6 +16,7 @@ export class CheckoutComponent extends TemplatePage {
   readonly auth = inject(CustomerAuthService);
   readonly cart = inject(CartService);
   private readonly api = inject(CheckoutService);
+  private readonly deliverySelection = inject(DeliveryAddressSelectionService);
   readonly addresses = signal<DeliveryAddress[]>([]);
   readonly selectedAddress = signal<number | null>(null);
   readonly quote = signal<CheckoutQuote | null>(null);
@@ -63,8 +65,7 @@ export class CheckoutComponent extends TemplatePage {
       const addresses = await this.api.addresses();
       if (sequence !== this.sequence) return;
       this.addresses.set(addresses);
-      const selected = this.selectedAddress();
-      this.selectedAddress.set(pending?.addressId ?? (addresses.some(a => a.id === selected) ? selected : (addresses.find(a => a.id === this.api.defaultAddressId)?.id ?? addresses[0]?.id ?? null)));
+      this.selectedAddress.set(pending?.addressId ?? this.deliverySelection.resolve(customerId, addresses, this.api.defaultAddressId, this.selectedAddress()));
       this.addingAddress.set(addresses.length === 0 && !pending);
       const quote = await this.api.quote();
       if (sequence !== this.sequence) return;
@@ -76,7 +77,15 @@ export class CheckoutComponent extends TemplatePage {
   }
   addressSaved(address: DeliveryAddress): void {
     this.addresses.update(rows => [address, ...rows]);
-    this.selectedAddress.set(address.id); this.addingAddress.set(false);
+    this.selectDeliveryAddress(address.id);
+  }
+  /** Keeps a validated checkout selection for further cart navigation without changing the saved default. */
+  selectDeliveryAddress(addressId: number): void {
+    const customerId = this.auth.customer()?.id;
+    if (!customerId || !this.addresses().some(row => row.id === addressId)) return;
+    this.selectedAddress.set(addressId);
+    this.deliverySelection.select(customerId, addressId);
+    this.addingAddress.set(false);
   }
   private expired(error: unknown): void {
     if (error instanceof HttpErrorResponse && error.status === 401) this.auth.customer.set(null);

@@ -15,16 +15,6 @@
                                         class="rbt-card rbt-product-card rbt-list-view-variation rbt-list-view-sm rbt-bg-color-gray-light">
                                         <div class="inner rbt-scroll-trigger fade_in animation-order-1">
                                             <div class="rbt-card-body">
-                                                <div class="rbt-card-rating">
-                                                    <ul class="rbt-rating-icon-list">
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star"></i></li>
-                                                    </ul>
-                                                    <p class="rating-digit">(42)</p>
-                                                </div>
                                                 <h2 class="rbt-card-title"><a
                                                         href="product-single-electronics.html">Beats Studio Pro Wireless
                                                         Earbuds –
@@ -62,16 +52,6 @@
                                         class="rbt-card rbt-product-card rbt-list-view-variation rbt-list-view-sm rbt-bg-color-gray-light">
                                         <div class="inner rbt-scroll-trigger fade_in animation-order-1">
                                             <div class="rbt-card-body">
-                                                <div class="rbt-card-rating">
-                                                    <ul class="rbt-rating-icon-list">
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star"></i></li>
-                                                    </ul>
-                                                    <p class="rating-digit">(42)</p>
-                                                </div>
                                                 <h2 class="rbt-card-title"><a
                                                         href="product-single-electronics.html">Xiaomi Pill - Portable
                                                         Bluetooth Wireless Speaker</a></h2>
@@ -103,7 +83,7 @@
   <div class="col-lg-1-5 col-lg-2 order-2 order-lg-1"><div class="detail-thumbnails rbt-thumb-slide-part" role="group" aria-label="Product gallery">
    @for (file of media(); track file.id) {<button type="button" class="thumbnail d-block position-relative" [class.selected]="selectedMedia()?.id === file.id" [attr.aria-pressed]="selectedMedia()?.id === file.id" [attr.aria-label]="'View ' + file.name" (click)="selectMedia(file)"><span class="rbt-thumb-img-sm">@if (file.contentType.startsWith('image/')) {<img class="w-100" [src]="file.url" [alt]="file.name" (error)="mediaFailed(file)">} @else {<i class="fa-solid fa-play"></i>}</span></button>}
   </div></div>
-  <div class="col-lg-4-5 col-lg-10 order-1 order-lg-2"><div class="rbt-medea-lg-img-area-md-wider detail-main-media"><div class="rbt-product-badge rbt-product-badge-bg-yellow rbt-badge-top-left--position">NEW</div><div class="rbt-product-badge rbt-product-badge-bg-green rbt-badge-top-left--position">HOT</div>@if (selectedMedia(); as file) { @if (file.contentType.startsWith('image/')) {<button type="button" class="rbt-enlarge-btn position-bottom-right" data-fancybox="product-single-image" [attr.data-src]="file.url"><span class="rbt-icon"><i class="fa-regular fa-arrows-maximize"></i></span><span class="rbt-enlarge-text">Enlarge View</span></button>} }<div class="thumbnail"><div class="rbt-product-single-img">
+  <div class="col-lg-4-5 col-lg-10 order-1 order-lg-2"><div class="rbt-medea-lg-img-area-md-wider detail-main-media"><app-product-badges [product]="product" />@if (selectedMedia(); as file) { @if (file.contentType.startsWith('image/')) {<button type="button" class="rbt-enlarge-btn position-bottom-right" data-fancybox="product-single-image" [attr.data-src]="file.url"><span class="rbt-icon"><i class="fa-regular fa-arrows-maximize"></i></span><span class="rbt-enlarge-text">Enlarge View</span></button>} }<div class="thumbnail"><div class="rbt-product-single-img">
    @if (selectedMedia(); as file) {@if (file.contentType.startsWith('video/')) {<video [src]="file.url" controls playsinline preload="metadata" [attr.aria-label]="file.name" (error)="mediaFailed(file)"></video>} @else {<img class="w-100" [src]="file.url" [alt]="product.name" (error)="mediaFailed(file)">}} @else {<div class="detail-no-image"><i class="fa-regular fa-image"></i><span>No image available</span></div>}
   </div></div></div></div>
  </div>
@@ -759,16 +739,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">GoPro HERO12 Black
                                         Action Camera</a></h2>
                                 <div class="pricing-part">
@@ -786,16 +756,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">Nespresso Vertuo Plus
                                         Coffee Machine</a></h2>
                                 <div class="pricing-part">
@@ -813,16 +773,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">Fitbit Sense 2 Advanced
                                         Smartwatch</a></h2>
                                 <div class="pricing-part">
@@ -840,16 +790,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">Bose QuietComfort Ultra
                                         Earbuds</a></h2>
                                 <div class="pricing-part">
@@ -873,16 +813,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">Bose QuietComfort Ultra
                                         Earbuds</a></h2>
 
@@ -902,16 +832,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">Breville Barista Pro
                                         Espresso Machine</a></h2>
 
@@ -931,16 +851,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">OnePlus Watch 2 AMOLED
                                         Display</a></h2>
 
@@ -960,16 +870,6 @@
                     <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
                         <div class="inner">
                             <div class="rbt-card-body">
-                                <div class="rbt-card-rating">
-                                    <ul class="rbt-rating-icon-list">
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    </ul>
-                                    <p class="rating-digit">(46)</p>
-                                </div>
                                 <h2 class="rbt-card-title"><a href="product-single-default.html">GoPro HERO12 Black
                                         Action Camera</a></h2>
 
@@ -1054,9 +954,6 @@
                                     alt="Card Image">
                             </a>
                             <div class="rbt-badge-wrapper rbt-content-top-left">
-                                <div class="rbt-product-badge rbt-product-badge-bg-green border-rounded">NEW</div>
-                                <div class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded">
-                                    Best Seller</div>
                             </div>
                             <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                 <button class="rbt-search-btn rbt-quick-btn tooltips" type="button"
@@ -1075,14 +972,6 @@
                             <h2 class="rbt-card-title"><a href="product-single-default.html">Ultra-Thin Modern Tech
                                     Quiet Noise Cancelling Laptop</a></h2>
                             <div class="rbt-card-rating">
-                                <ul class="rbt-rating-icon-list">
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                </ul>
-                                <p class="rating-digit">(46)</p>
                                 <div class="rbt-text-swiper-container rbt-arrow-vertical">
                                     <div class="swiper-wrapper">
                                         <div class="swiper-slide">
@@ -1212,14 +1101,6 @@
                             <h2 class="rbt-card-title"><a href="product-single-default.html">Keurig Polaroid 4K
                                     Waterproof Smart Action Camera</a></h2>
                             <div class="rbt-card-rating">
-                                <ul class="rbt-rating-icon-list">
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                </ul>
-                                <p class="rating-digit">(46)</p>
                                 <div class="rbt-text-group"> <span class="icon mr--4"><i
                                             class="fa-solid fa-truck"></i></span>
                                     Free shipping
@@ -1323,14 +1204,6 @@
                             <h2 class="rbt-card-title"><a href="product-single-default.html">Cubitt Smart Watch CTS
                                     Waterproof Fitness Tracker Watch PRO</a></h2>
                             <div class="rbt-card-rating">
-                                <ul class="rbt-rating-icon-list">
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                </ul>
-                                <p class="rating-digit">(46)</p>
                                 <div class="rbt-text-group"> <span class="icon mr--4"><i
                                             class="fa-solid fa-truck"></i></span>
                                     Free shipping
@@ -1478,12 +1351,6 @@
                                                             alt="Card Image">
                                                     </a>
                                                     <div
-                                                        class="rbt-product-badge rbt-product-badge-bg-danger border-rounded rbt-content-top-left">
-                                                        Hot</div>
-                                                    <div
-                                                        class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded rbt-content-top-left">
-                                                        Best Seller</div>
-                                                    <div
                                                         class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                                         <button class="rbt-search-btn rbt-quick-btn tooltips"
                                                             type="button" data-bs-toggle="modal"
@@ -1533,14 +1400,6 @@
                                                             href="product-single-default.html">Samsung Quiet Comfort
                                                             Noise Cancelling Earbuds - Black</a></h2>
                                                     <div class="rbt-card-rating">
-                                                        <ul class="rbt-rating-icon-list">
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        </ul>
-                                                        <p class="rating-digit">(30)</p>
                                                         <div class="rbt-text-swiper-container rbt-arrow-vertical">
                                                             <div class="swiper-wrapper">
                                                                 <div class="swiper-slide">
@@ -1617,9 +1476,6 @@
                                                             alt="Card Image">
                                                     </a>
                                                     <div
-                                                        class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded rbt-content-top-left">
-                                                        Best Seller</div>
-                                                    <div
                                                         class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                                         <button class="rbt-search-btn rbt-quick-btn tooltips"
                                                             type="button" data-bs-toggle="modal"
@@ -1669,14 +1525,6 @@
                                                             href="product-single-default.html">Keurig K-Duo Bose Noise
                                                             Cancelling Headphones 700 </a></h2>
                                                     <div class="rbt-card-rating">
-                                                        <ul class="rbt-rating-icon-list">
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        </ul>
-                                                        <p class="rating-digit">(10)</p>
                                                         <div class="rbt-text-group"> <span class="icon mr--4"><i
                                                                     class="fa-solid fa-bag-shopping"></i></span>
                                                             90+ Sold Recently
@@ -1725,9 +1573,6 @@
                                                             src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1-hover.webp"
                                                             alt="Card Image">
                                                     </a>
-                                                    <div
-                                                        class="rbt-product-badge rbt-product-badge-bg-green border-rounded rbt-content-top-left">
-                                                        New</div>
                                                     <div
                                                         class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                                         <button class="rbt-search-btn rbt-quick-btn tooltips"
@@ -1778,14 +1623,6 @@
                                                             href="product-single-default.html">GoPro HERO 11 4K Action
                                                             Camera with SD Card</a></h2>
                                                     <div class="rbt-card-rating">
-                                                        <ul class="rbt-rating-icon-list">
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        </ul>
-                                                        <p class="rating-digit">(16)</p>
                                                         <div class="rbt-text-swiper-container rbt-arrow-vertical">
                                                             <div class="swiper-wrapper">
                                                                 <div class="swiper-slide">
@@ -1862,9 +1699,6 @@
                                                             alt="Card Image">
                                                     </a>
                                                     <div
-                                                        class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded rbt-content-top-left">
-                                                        Trending</div>
-                                                    <div
                                                         class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                                         <button class="rbt-search-btn rbt-quick-btn tooltips"
                                                             type="button" data-bs-toggle="modal"
@@ -1914,14 +1748,6 @@
                                                             href="product-single-default.html">Samsung Galaxy N-569 Tab
                                                             S7 with Stylish – 8GB/128GB</a></h2>
                                                     <div class="rbt-card-rating">
-                                                        <ul class="rbt-rating-icon-list">
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        </ul>
-                                                        <p class="rating-digit">(25)</p>
                                                         <diV class="rbt-text-group"> <span class="icon mr--4"><i
                                                                     class="fa-solid fa-bag-shopping"></i></span>
                                                             90+ Sold Recently

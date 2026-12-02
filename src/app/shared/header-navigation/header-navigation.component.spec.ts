@@ -43,6 +43,7 @@ describe('Storefront header', () => {
     const element: HTMLElement = fixture.nativeElement;
 
     expect(element.querySelectorAll('.rbt-header-9')).toHaveLength(1);
+    expect(element.querySelector('app-category-navigation')).toBeNull();
     expect(element.querySelectorAll('.rbt-search-dropdown-activation')).toHaveLength(1);
     expect(element.querySelector('.hamberger-button')).not.toBeNull();
     expect(element.querySelector('.search-trigger-active')).not.toBeNull();
@@ -64,6 +65,7 @@ describe('Storefront header', () => {
     fixture.detectChanges();
     expect(trigger.getAttribute('aria-expanded')).toBe('true');
     expect(element.querySelector('#header-categories a[href="/products?categoryId=1"]')?.textContent).toBe('Sarees');
+    expect(element.querySelector('#header-categories .mainmenu > li:last-child a')?.getAttribute('href')).toBe('/products');
 
     trigger.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     fixture.detectChanges();
@@ -88,5 +90,16 @@ describe('Storefront header', () => {
     panel[0].componentInstance.select();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('#header-categories')).toBeNull();
+  });
+
+  it('keeps the category panel open when a focused status control is replaced', () => {
+    const fixture = TestBed.createComponent(HeaderNavigationComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.toggleCategories();
+    fixture.detectChanges();
+    const menu = fixture.nativeElement.querySelector('.storefront-category-menu');
+    menu.dispatchEvent(new FocusEvent('focusout', { bubbles: true, relatedTarget: null }));
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('#header-categories')).not.toBeNull();
   });
 });

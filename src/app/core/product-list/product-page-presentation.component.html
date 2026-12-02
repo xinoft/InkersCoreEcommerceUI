@@ -1,0 +1,31 @@
+@if(settings();as config){
+  @if(config.bannerEnabled&&config.banner;as banner){
+    <section class="container product-page-banner" aria-label="Promotional banner">
+      <a class="rbt-component-banner radius-8 listing-banner" [href]="banner.url" [attr.aria-label]="banner.heading||'View offer'">
+        <img class="listing-banner-image" [src]="banner.imageUrl" alt="">
+        <div class="listing-banner-inner">
+          <div class="listing-banner-copy">
+            @if(banner.heading){<h2 class="title">{{banner.heading}}</h2>}
+            @if(banner.description){<p class="b3 desc">{{banner.description}}</p>}
+          </div>
+          <div class="listing-banner-action">
+            @if(banner.priceText){<span class="rbt-price-text offer-price">{{banner.priceText}}</span>}
+            @if(banner.previousPriceText){<del class="rbt-dis-price-text">{{banner.previousPriceText}}</del>}
+          </div>
+        </div>
+      </a>
+    </section>
+  }
+  @if(config.tilesEnabled&&config.tiles.length===8){
+    <section class="container listing-category-section" aria-label="Shop by category">
+      <div class="listing-category-grid">
+        @for(tile of config.tiles;track tile.id){
+          <a class="rbt-cat-box rbt-cat-box-1 text-center listing-category" [href]="tile.url" [attr.aria-label]="tile.heading||'View products'">
+            <div class="inner"><div class="rbt-image-portion"><img [src]="tile.imageUrl" [alt]="tile.heading||''" width="390" height="390"></div>
+            <div class="content"><p class="title">{{tile.heading}}</p></div></div>
+          </a>
+        }
+      </div>
+    </section>
+  }
+}

@@ -1,1 +1,3 @@
 :host { display: contents; }
+.cart-address-heading { display:flex; align-items:center; gap:8px; }
+.cart-address-heading-icon { display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:8px; background:#e7edfc; color:var(--color-primary,#465ce0); font-size:17px; }

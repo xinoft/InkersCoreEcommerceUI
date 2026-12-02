@@ -167,3 +167,16 @@ button:disabled {
   overflow: hidden;
   text-overflow: ellipsis;
 }
+
+/* Compact the drawer only; the cart and checkout keep their existing coupon sizes. */
+:host(.compact-coupon) { margin: 0; }
+:host(.compact-coupon) .coupon-heading { font-size: 15px; line-height: 1.4; padding: 3px 0 5px; gap: 8px; }
+:host(.compact-coupon) .coupon-hint { font-size: 12px; line-height: 1.4; margin: 3px 0 6px; }
+:host(.compact-coupon) .coupon-input { gap: 6px; }
+:host(.compact-coupon) .coupon-input input { height: 34px; padding: 5px 9px; min-width: 80px; font-size: 13px; }
+:host(.compact-coupon) .coupon-input .rbt-btn { height: 34px; line-height: 34px; min-height: 34px; font-size: 13px; padding: 0 12px; }
+:host(.compact-coupon) .coupon-cards { padding: 4px 2px 6px; gap: 8px; }
+:host(.compact-coupon) .rbt-coupon .inner .coupon-details { padding: 6px 8px; }
+:host(.compact-coupon) .rbt-coupon .inner .coupon-details .rbt-coupon-info-title { font-size: 14px; }
+:host(.compact-coupon) .rbt-coupon .inner .coupon-details .rbt-coupon-info-list { font-size: 12px; margin: 4px 0 !important; }
+:host(.compact-coupon) .selection, :host(.compact-coupon) .coupon-error { margin-top: 5px; font-size: 12px; }

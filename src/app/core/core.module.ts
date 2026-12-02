@@ -16,8 +16,10 @@ import { RouterModule, Routes } from '@angular/router';
 import { SharedModule } from '../shared/shared.module';
 import { HomeComponent } from './home/home.component';
 import { ProductListComponent } from './product-list/product-list.component';
+import { ProductPagePresentationComponent } from './product-list/product-page-presentation.component';
 import { ProductDetailsComponent } from './product-details/product-details.component';
 import { CartComponent } from './cart/cart.component';
+import { CartDeliveryAddressComponent } from './cart/cart-delivery-address.component';
 import { CheckoutComponent } from './checkout/checkout.component';
 
 const routes: Routes = [
@@ -47,6 +49,6 @@ const routes: Routes = [
 ];
 @NgModule({
  declarations: [CompareComponent, AddressesComponent, AccountComponent, OrderHistoryComponent, WishlistComponent, LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],
- imports: [ComparisonSearchComponent, ProductRatingComponent, ProductReviewsComponent, ProductOffersComponent, CheckoutAddressComponent, ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
+ imports: [ProductPagePresentationComponent, CartDeliveryAddressComponent, ComparisonSearchComponent, ProductRatingComponent, ProductReviewsComponent, ProductOffersComponent, CheckoutAddressComponent, ReactiveFormsModule, CommonModule, SharedModule, RouterModule.forChild(routes)],
 })
 export class CoreModule {}

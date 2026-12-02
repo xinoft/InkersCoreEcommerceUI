@@ -26,66 +26,9 @@
             </div>
             <nav class="side-nav w-100">
                 <app-cart-items></app-cart-items>
-                <div class="minicart-quick-access-area mt--24">
-                    <a href="#" class="single-quick-access rbt-note-btn">
-                        <span class="icon"><i class="fa-regular fa-pen"></i></span>
-                        <span class="text">Note</span>
-                    </a>
-                    <span class="hr-sepator"></span>
-                    <a href="#" class="single-quick-access rbt-shipping-btn">
-                        <span class="icon"><i class="fa-regular fa-truck-fast"></i></span>
-                        <span class="text">Shipping</span>
-                    </a>
-                    <span class="hr-sepator"></span>
-                    
-                </div>
-                <div class="minicart-inc-items-area mt--12">
-                    <h3 class="title h6 positin-top">You May Also Like</h3>
-                    <div class="bottom-area">
-                        <div class="swiper rbt-dot-top-right inc-item-swiper-activation rbt-minicart-wrapper overflow-hidden">
-                            <div class="swiper-wrapper">
-                                <!-- single slide -->
-                                <div class="swiper-slide">
-                                    <div class="minicart-item">
-                                        <div class="thumbnail">
-                                            <a href="product-single-default.html">
-                                                <img src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1-hover.webp" alt="Product Image">
-                                            </a>
-                                        </div>
-                                        <div class="product-content">
-                                            <h3 class="title h6"><a href="product-single-default.html">Keurig K-Duo 4K
-                                                    Waterproof Action
-                                                    Video Camera </a></h3>
-                                            <span class="quantity"><span class="price">$345.00</span></span>
-                                        </div>
-                                        <a href="#!" class="add-itembtn tooltips" data-bs-toggle="modal" data-bs-target="#addedcartModal" data-tooltip="Add to Cart"><i class="fa-regular fa-cart-plus"></i></a>
-                                    </div>
-                                </div>
-                                <!-- single slide -->
-                                <div class="swiper-slide">
-                                    <div class="minicart-item">
-                                        <div class="thumbnail">
-                                            <a href="product-single-default.html">
-                                                <img src="assets/images/product-img/electronics/electronics-bg-trans-06-a-1-hover.webp" alt="Product Image">
-                                            </a>
-                                        </div>
-                                        <div class="product-content">
-                                            <h3 class="title h6"><a href="product-single-default.html">Full Amoled HD
-                                                    Streaming Webcam</a>
-                                            </h3>
-                                            <span class="quantity"><span class="price">$189.00</span></span>
-                                        </div>
-                                        <a href="#!" class="add-itembtn tooltips" data-bs-toggle="modal" data-bs-target="#addedcartModal" data-tooltip="Add to Cart"><i class="fa-regular fa-cart-plus"></i></a>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="rbt-swiper-pagination"></div>
-                        </div>
-                    </div>
-                </div>
             </nav>
         </div>
-        <div class="rbt-minicart-footer"><app-cart-coupon></app-cart-coupon>
+        <div class="rbt-minicart-footer"><app-cart-coupon [compact]="true"></app-cart-coupon>
             <hr class="mb--0 mt--16">
             <div class="rbt-cart-subttotal">
                 <p>Subtotal ({{ cart.count() }} items)</p>
@@ -114,75 +57,9 @@
                     </a>
                 </div>
                 <div class="share-btn-grp rbt-link-hover">
-                    <a routerLink="/cart" (click)="closeCart($event)" class="share-btn"><i class="fa-regular fa-pen mr--4"></i> View Cart</a>
-                    <button data-bs-toggle="modal" data-bs-target="#socialShareModal" type="button" class="share-btn"><i class="fa-sharp fa-solid fa-link mr--4"></i> Share Cart</button>
+                    <a routerLink="/cart" (click)="closeCart($event)" class="share-btn"><i class="fa-regular fa-cart-shopping mr--4" aria-hidden="true"></i> View Cart</a>
                 </div>
             </div>
         </div>
     </div>
-    <a href="#!" class="rbt-close-inner-popup rbt-popup-close-btn"></a>
-    <div class="rbt-offcanvas-inner-popup">
-    <div class="rbt-offcanvas-inner-popup-card note-popup">
-        <div class="rbt-offcanvas-card-inner">
-            <h3 class="rbt-title rbt-text-bold h6">
-                <span class="mr--4"><i class="fa-regular fa-pen"></i></span>
-                Add note for seller
-            </h3>
-            <form>
-                <div class="rbt-input-field-grp mb--12">
-                    <textarea class="rbt-text-field" name="message" placeholder="Notes about your order, e.g. special notes for delivery."></textarea>
-                </div>
-                <div class="rbt-btn-group mt--16">
-                    <button class="rbt-btn rbt-btn-md rbt-btn-primary d-block w-100">Apply</button>
-                    <button class="rbt-btn rbt-btn-md rbt-btn-naked d-block w-100 mt--8 mb--8 rbt-popup-close-btn">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-    <div class="rbt-offcanvas-inner-popup">
-    <div class="rbt-offcanvas-inner-popup-card shipping-popup">
-        <div class="rbt-offcanvas-card-inner">
-            <h3 class="rbt-title rbt-text-bold h6">
-                <span class="mr--4"><i class="fa-light fa-truck-fast"></i></span>
-                Estimate shipping rates
-            </h3>
-            <form>
-                <div class="rbt-input-field-grp mb--12">
-                    <div class="rbt-dropdown-select filter-select rbt-modern-select search-by-category">
-                        <select class="w-100 rbt-select-activation" data-live-search="true" data-live-search-placeholder="Search City">
-                            <option>Select your City</option>
-                            <option>New York</option>
-                            <option>London</option>
-                            <option>Paris</option>
-                            <option>Tokyo</option>
-                            <option>Dubai</option>
-                            <option>Singapore</option>
-                            <option>Sydney</option>
-                            <option>Berlin</option>
-                            <option>Toronto</option>
-                            <option>Los Angeles</option>
-                        </select>
-                    </div>
-                </div>
-                <div class="rbt-input-field-grp mb--12">
-                    <input type="text" placeholder="State / County">
-                </div>
-                <div class="rbt-input-field-grp mb--12">
-                    <input type="text" placeholder="City">
-                </div>
-                <div class="rbt-input-field-grp">
-                    <input type="text" placeholder="Postcode / ZIP">
-                </div>
-                <div class="rbt-btn-group mt--16">
-                    <button class="rbt-btn rbt-btn-md rbt-btn-primary d-block w-100">Calculate shipping rates</button>
-                    <button class="rbt-btn rbt-btn-md rbt-btn-naked d-block w-100 mt--8 mb--8 rbt-popup-close-btn">Cancel</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
-    <div class="rbt-offcanvas-inner-popup">
-    
-</div>
 </div>

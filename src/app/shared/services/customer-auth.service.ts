@@ -1,4 +1,5 @@
 import { CartService } from './cart.service';
+import { DeliveryAddressSelectionService } from './delivery-address-selection.service';
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -13,6 +14,7 @@ export interface GoogleLoginResult {
 export class CustomerAuthService {
   private readonly http = inject(HttpClient);
   private readonly cart = inject(CartService);
+  private readonly deliverySelection = inject(DeliveryAddressSelectionService);
   private readonly base = '/api/ecommerce/auth';
   private csrf = '';
   private checkedSession = false;
@@ -45,6 +47,7 @@ export class CustomerAuthService {
   async logout(): Promise<void> {
     await this.challenge();
     await firstValueFrom(this.http.post(this.base + '/logout', {}, { headers: { 'X-Storefront-CSRF': this.csrf } }));
+    this.deliverySelection.clear();
     this.customer.set(null);
     await this.cart.refresh(true);
   }

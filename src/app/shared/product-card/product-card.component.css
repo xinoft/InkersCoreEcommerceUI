@@ -13,3 +13,6 @@ summary { cursor: pointer; font-size: 14px; }
 
 .rbt-card-img .rbt-prd-img { aspect-ratio: 1246 / 976; width: 100%; object-fit: contain; }
 .catalog-wishlist { position:absolute; top:12px; right:12px; z-index:3; }
+@media(max-width:575px) {
+  .rbt-card-rating app-product-rating { --product-rating-star-size:14px; --product-rating-star-gap:3px; --product-rating-count-gap:6px; }
+}

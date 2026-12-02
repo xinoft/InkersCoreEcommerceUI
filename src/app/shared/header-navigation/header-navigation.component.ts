@@ -35,7 +35,8 @@ export class HeaderNavigationComponent {
 
  onCategoryFocusOut(event: FocusEvent): void {
    const menu = event.currentTarget as HTMLElement;
-   if (!menu.contains(event.relatedTarget as Node | null)) this.closeCategories();
+   // A retry replaces the focused button; that is not navigation outside the menu.
+   if (event.relatedTarget && !menu.contains(event.relatedTarget as Node)) this.closeCategories();
  }
 
  onDocumentClick(event: MouseEvent): void {

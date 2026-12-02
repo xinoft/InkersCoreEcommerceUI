@@ -4,7 +4,10 @@ const categories = [{ id: 1, name: 'Clothing', children: [{ id: 2, name: 'Shirts
 const product = (id:number, name:string, categoryId:number) => ({ id,name,code:'CODE-'+id,slug:'product-'+id,
  shortDescription:'Short description '+id,fullDescription:'<p>Full description '+id+'</p>',stockCount: id===1?5:0,
  createdTime:'2026-09-01T00:00:00Z',lastUpdatedTime:'2026-09-20T00:00:00Z',files:[],categories:[{id:categoryId,name:categoryId===1?'Clothing':'Shirts',uniqueKey:'category'}] });
-const products=[product(1,'Parent product',1),product(2,'Child product',2)];
+const products=[
+ {...product(1,'Parent product',1),tags:[{id:4,name:'New',icon:''},{id:2,name:'Best Sellers',icon:''}]},
+ {...product(2,'Child product',2),tags:[]}
+];
 
 for(const mobile of [false,true]) {
  test('live product component selection and fields: '+(mobile?'mobile':'desktop'),async({page})=>{
@@ -26,13 +29,17 @@ for(const mobile of [false,true]) {
   await expect(catalog).toContainText('Out of stock');
   const card=catalog.locator('[data-product-id="1"]');
   await expect(card.locator('.rbt-product-badge')).toHaveCount(2);
+  await expect(card.locator('.rbt-product-badge')).toHaveText(['New','Best Sellers']);
+  await expect(catalog.locator('[data-product-id="2"] .rbt-product-badge')).toHaveCount(0);
+  await expect(card.locator('.listing-overlay-actions .fa-magnifying-glass-plus')).toHaveCount(1);
+  await expect(card.locator('.listing-overlay-actions .fa-heart')).toHaveCount(1);
   await expect(card.locator('.price-text')).toBeVisible();
   await expect(card.locator('.rbt-card-rating')).toBeVisible();
   await card.hover();
   await card.locator('.rbt-show-more-btn').click();
   await expect(card.locator('.rbt-show-more-btn')).toHaveText('Show Less');
-  await card.locator('.rbt-compare-btn-activation').click();
-  await expect(card.locator('.rbt-compare-btn-activation')).toHaveClass(/added-compare/);
+  await card.locator('.listing-compare-link button').click();
+  await expect(card.locator('.listing-compare-link button')).toHaveClass(/added-compare/);
   await card.locator('.rbt-cart-sidenav-activation').click();
   await expect(page.locator('.rbt-cart-side-menu')).toHaveClass(/side-menu-active/);
   await page.locator('.rbt-cart-side-menu .minicart-close-button').click();
@@ -68,6 +75,21 @@ test('product listing has recoverable errors and rejects invalid categories',asy
  await page.goto('/products?categoryId=invalid');
  await expect(catalog).toContainText('This category link is invalid');
  expect(calls).toBe(2);
+});
+
+test('catalog cards show assigned tags and original template quick actions',async({page})=>{
+ await page.route('**/api/ecommerce/categories',route=>route.fulfill({json:categories}));
+ await page.route('**/api/ecommerce/products*',route=>route.fulfill({json:{categoryId:null,categoryName:null,totalCount:products.length,items:products}}));
+ await page.goto('/products');
+ const tagged=page.locator('[data-product-id="1"]');
+ const untagged=page.locator('[data-product-id="2"]');
+ await expect(tagged.locator('.assigned-product-badges .rbt-product-badge')).toHaveText(['New','Best Sellers']);
+ await expect(untagged.locator('.assigned-product-badges')).toHaveCount(0);
+ const actions=tagged.locator('.listing-overlay-actions');
+ await expect(actions.getByRole('button',{name:'Quick view',exact:true})).toBeVisible();
+ await expect(actions.getByRole('button',{name:'Add to wishlist',exact:true})).toBeVisible();
+ await expect(actions.locator('i').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+ await expect(tagged.locator('.listing-compare-link button')).toHaveText('Add To Compare');
 });
 
 test.beforeEach(async ({page}) => { await mockCart(page, products); });

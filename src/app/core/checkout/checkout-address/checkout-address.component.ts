@@ -9,10 +9,12 @@ import { StorefrontCustomer } from '../../../shared/services/customer-auth.servi
   selector: 'app-checkout-address', imports: [ReactiveFormsModule],
   templateUrl: './checkout-address.component.html', styleUrl: './checkout-address.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {'[class.compact-address]':'compact()'},
 })
 export class CheckoutAddressComponent implements OnInit {
   readonly initial = input<DeliveryAddress | null>(null);
   readonly accountMode = input(false);
+  readonly compact = input(false);
   private readonly addressBook = inject(AddressBookService);
   readonly customer = input.required<StorefrontCustomer>();
   readonly saved = output<DeliveryAddress>();

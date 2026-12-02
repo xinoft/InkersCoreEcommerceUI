@@ -6,17 +6,10 @@
                         <img class="rbt-prd-img" [src]="image()" [alt]="product.name" (error)="imageFailed($event)" loading="lazy">
                         <img class="rbt-hover-img" [src]="hoverImage()" [alt]="product.name" (error)="imageFailed($event)" loading="lazy">
                     </a>
-                    <div class="rbt-badge-wrapper rbt-content-top-left">
-                        <div class="rbt-product-badge rbt-product-badge-bg-green border-rounded">NEW</div>
-                        <div class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded">Best
-                            Seller</div>
-                    </div>
-                    <div class="catalog-wishlist"><app-wishlist-button [productId]="product.id" [compact]="true" [round]="true" /></div>
-                    <div class="rbt-right-corner-portion bottom--position show-rbt-right-corner-portion listing-corner">
-                        <div class="rbt-corner-portion-wrapper"><div class="rbt-quick-btn-grp has-mixup-midlayer listing-quick-actions">
-                            <app-comparison-button [product]="product" variant="icon" />
-                            <button class="rbt-quick-btn listing-quick-action listing-quick-view" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" aria-label="Quick view" title="Quick view"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
-                        </div></div>
+                    <app-product-badges [product]="product" />
+                    <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position listing-overlay-actions">
+                        <button class="rbt-quick-btn listing-overlay-action listing-quick-view" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" aria-label="Quick view" title="Quick view"><i class="fa-regular fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+                        <app-wishlist-button [productId]="product.id" [stacked]="true" />
                     </div>
 
                     <div class="rbt-countdown-wrap rbt-content-bottom-center rbt-countdown-wrap rbt-content-bottom-center rbt-countdown-one bg-variation-black cd-border-style bg-variation-black cd-border-style">
@@ -45,14 +38,7 @@
                     <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{ productId: product.id }">{{ product.name }}</a></h2><p class="catalog-code">Code: {{ product.code }}</p>
 @if (product.shortDescription) { <p class="catalog-summary">{{ product.shortDescription }}</p> }
                     <div class="rbt-card-rating">
-                        <ul class="rbt-rating-icon-list">
-                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                        </ul>
-                        <p class="rating-digit">(46)</p>
+                        @if(product.reviewsEnabled){<app-product-rating [average]="product.averageRating??0" [count]="product.reviewCount??0" />}
                         <div class="rbt-text-swiper-container rbt-arrow-vertical">
                             <div class="swiper-wrapper">
                                 <div class="swiper-slide">
@@ -85,6 +71,7 @@
                     </div>
                     <div class="prd-btn-grp">
                         <app-add-to-cart [product]="product"></app-add-to-cart>
+                        <div class="listing-compare-link"><app-comparison-button [product]="product" variant="link" /></div>
                     </div>
                 </div>
             </div>

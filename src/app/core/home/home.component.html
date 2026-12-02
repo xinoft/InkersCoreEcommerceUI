@@ -269,13 +269,14 @@
 } @else if(homepage()?.collection?.isCustomized){
 @if(homepage()!.collection!.items.length){<app-homepage-collection [configuration]="homepage()!.collection!" />}
 } @else {
-<div class="rbt-component-area rbt-catagories-area rbt-section-gap rbt-bg-color-white">
+<!-- Category content must remain readable even if the template's scroll observer has not initialized. -->
+<div class="rbt-component-area rbt-catagories-area rbt-section-gap rbt-bg-color-white" data-template-collection>
         <div class="container">
 
             <div class="row">
                 <div class="col-lg-12">
                     <div class="rbt-component-section-title text-center border-0 p-0">
-                        <h2 class="rbt-title rbt-scroll-trigger fade_in animation-order-1"><span class="rbt-bold--text">Categories</span> Your May Interested</h2>
+                        <h2 class="rbt-title"><span class="rbt-bold--text">Categories</span> Your May Interested</h2>
                     </div>
                 </div>
             </div>
@@ -283,9 +284,9 @@
             <!-- Start Card Area -->
 <div class="row row--12 mt_dec--24 rbt-mobile-row">
     <div class="col-lg-1-5 col-lg-4 col-md-4 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-1 text-center">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated text-center">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-1">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-01.webp" alt="Catagory Product Images">
                     </a>
@@ -301,9 +302,9 @@
         </div>
     </div>
     <div class="col-lg-1-5 col-lg-4 col-md-4 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-2 text-center">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated text-center">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-2">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-02.webp" alt="Catagory Product Images">
                     </a>
@@ -319,9 +320,9 @@
         </div>
     </div>
     <div class="col-lg-1-5 col-lg-4 col-md-4 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-3 text-center">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated text-center">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-3">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-11.webp" alt="Catagory Product Images">
                     </a>
@@ -337,9 +338,9 @@
         </div>
     </div>
     <div class="col-lg-2-5 col-lg-8 col-md-8 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-4 wider-coloumn">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated wider-coloumn">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-4">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-lg-01.webp" alt="Catagory Product Images">
                     </a>
@@ -364,9 +365,9 @@
         </div>
     </div>
     <div class="col-lg-1-5 col-lg-4 col-md-4 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-5 text-center">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated text-center">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-5">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-03.webp" alt="Catagory Product Images">
                     </a>
@@ -382,9 +383,9 @@
         </div>
     </div>
     <div class="col-lg-2-5 col-lg-8 col-md-8 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-6 wider-coloumn">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated wider-coloumn">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-6">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-lg-02.webp" alt="Catagory Product Images">
                     </a>
@@ -413,9 +414,9 @@
         </div>
     </div>
     <div class="col-lg-1-5 col-lg-4 col-md-4 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-7 text-center">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated text-center">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-7">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-04.webp" alt="Catagory Product Images">
                     </a>
@@ -431,9 +432,9 @@
         </div>
     </div>
     <div class="col-lg-1-5 col-lg-4 col-md-4 col-sm-12 col-6 mt--24">
-        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated rbt-scroll-trigger fade_in animation-order-8 text-center">
+        <div class="rbt-cat-box rbt-cat-box-5 rbt-card-has-animated text-center">
             <div class="inner">
-                <div class="rbt-image-portion rbt-scroll-trigger zoom_in animation-order-8">
+                <div class="rbt-image-portion">
                     <a href="shop.html">
                         <img src="assets/images/catagory-img/cat-bg-05.webp" alt="Catagory Product Images">
                     </a>
@@ -484,8 +485,6 @@
                                         <div class="rbt-card-img rounded--16">
                                             <a href="product-single-default.html"><img class="rbt-scroll-trigger fade_in animation-order-1 rbt-prd-img" src="assets/images/product-img/fashion/product-new-01-a-1.webp" alt="Card Image"></a>
                                             <div class="rbt-badge-wrapper rbt-content-top-left">
-                                                <div class="rbt-product-badge rbt-product-badge-bg-green">NEW ARRIVAL
-                                                </div>
                                             </div>
                                             <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
                                         </div>
@@ -532,16 +531,6 @@
                                                     Clothing</a>
                                                 <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Nirvana Graphic Oversized
                                                         Sweatshirt</a></h2>
-                                                <div class="rbt-card-rating">
-                                                    <ul class="rbt-rating-icon-list">
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                    </ul>
-                                                    <p class="rating-digit">(25)</p>
-                                                </div>
                                                 <div class="pricing-part">
                                                     <del class="price-text">$295.00</del>
                                                     <span class="price-text">$179.98</span>
@@ -603,16 +592,6 @@
                                                     Apparel</a>
                                                 <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Vibrant Tiger Cropped Graphic
                                                         Tee</a></h2>
-                                                <div class="rbt-card-rating">
-                                                    <ul class="rbt-rating-icon-list">
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                    </ul>
-                                                    <p class="rating-digit">(25)</p>
-                                                </div>
                                                 <div class="pricing-part">
                                                     <del class="price-text">$295.00</del>
                                                     <span class="price-text">$179.98</span>
@@ -657,16 +636,6 @@
                                                     Wear</a>
                                                 <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">The Great Lakes Cozy
                                                         Pullover</a></h2>
-                                                <div class="rbt-card-rating">
-                                                    <ul class="rbt-rating-icon-list">
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                    </ul>
-                                                    <p class="rating-digit">(25)</p>
-                                                </div>
                                                 <div class="pricing-part">
                                                     <del class="price-text">$295.00</del>
                                                     <span class="price-text">$179.98</span>
@@ -684,8 +653,6 @@
                                         <div class="rbt-card-img rounded--16">
                                             <a href="product-single-default.html"><img class="rbt-scroll-trigger fade_in animation-order-4 rbt-prd-img" src="assets/images/product-img/fashion/product-new-04-a-1.webp" alt="Card Image"></a>
                                             <div class="rbt-badge-wrapper rbt-content-top-left">
-                                                <div class="rbt-product-badge rbt-product-badge-bg-green">NEW ARRIVAL
-                                                </div>
                                             </div>
                                             <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
                                         </div>
@@ -715,16 +682,6 @@
                                                     Fashion</a>
                                                 <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Lightweight Sleeveless Knit
                                                         Crop Top</a></h2>
-                                                <div class="rbt-card-rating">
-                                                    <ul class="rbt-rating-icon-list">
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                        <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                    </ul>
-                                                    <p class="rating-digit">(25)</p>
-                                                </div>
                                                 <div class="pricing-part">
                                                     <del class="price-text">$295.00</del>
                                                     <span class="price-text">$179.98</span>
@@ -896,16 +853,6 @@
                                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
                                                         <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Classic Slim-Fit
                                                                 Denim Jacket</a></h2>
-                                                        <div class="rbt-card-rating">
-                                                            <ul class="rbt-rating-icon-list">
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            </ul>
-                                                            <p class="rating-digit">(25)</p>
-                                                        </div>
                                                         <div class="pricing-part">
                                                             <del class="price-text">$295.00</del>
                                                             <span class="price-text">$179.98</span>
@@ -950,16 +897,6 @@
                                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
                                                         <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Premium Wool Blend
                                                                 Blazer</a></h2>
-                                                        <div class="rbt-card-rating">
-                                                            <ul class="rbt-rating-icon-list">
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            </ul>
-                                                            <p class="rating-digit">(25)</p>
-                                                        </div>
                                                         <div class="pricing-part">
                                                             <del class="price-text">$295.00</del>
                                                             <span class="price-text">$179.98</span>
@@ -1004,16 +941,6 @@
                                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
                                                         <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Elegant Velvet
                                                                 Evening Gown</a></h2>
-                                                        <div class="rbt-card-rating">
-                                                            <ul class="rbt-rating-icon-list">
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            </ul>
-                                                            <p class="rating-digit">(25)</p>
-                                                        </div>
                                                         <div class="pricing-part">
                                                             <del class="price-text">$295.00</del>
                                                             <span class="price-text">$179.98</span>
@@ -1059,16 +986,6 @@
                                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
                                                         <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Casual Cotton
                                                                 Oversized Tee</a></h2>
-                                                        <div class="rbt-card-rating">
-                                                            <ul class="rbt-rating-icon-list">
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            </ul>
-                                                            <p class="rating-digit">(25)</p>
-                                                        </div>
                                                         <div class="pricing-part">
                                                             <del class="price-text">$295.00</del>
                                                             <span class="price-text">$179.98</span>
@@ -1113,16 +1030,6 @@
                                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
                                                         <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Premium Wool Blend
                                                                 Blazer</a></h2>
-                                                        <div class="rbt-card-rating">
-                                                            <ul class="rbt-rating-icon-list">
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            </ul>
-                                                            <p class="rating-digit">(25)</p>
-                                                        </div>
                                                         <div class="pricing-part">
                                                             <del class="price-text">$295.00</del>
                                                             <span class="price-text">$179.98</span>
@@ -1167,16 +1074,6 @@
                                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Fashion</a>
                                                         <h2 class="rbt-card-title mt--4"><a href="product-single-fashion.html">Vintage Floral Print
                                                                 Dress</a></h2>
-                                                        <div class="rbt-card-rating">
-                                                            <ul class="rbt-rating-icon-list">
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                            </ul>
-                                                            <p class="rating-digit">(25)</p>
-                                                        </div>
                                                         <div class="pricing-part">
                                                             <del class="price-text">$295.00</del>
                                                             <span class="price-text">$179.98</span>
@@ -1237,26 +1134,16 @@
                             <div class="swiper-slide">
                                 <div class="thumbnail rbt-scroll-trigger zoom_in animation-order-1">
                                     <img class="w-100 rbt-rounded--16 rbt-prd-img" src="assets/images/product-img/fashion/product-12.webp" alt="Product Images">
-                                    <div class="rbt-product-badge rbt-product-badge-bg-green rbt-badge-top-left--position">
-                                        NEW</div>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-danger rbt-badge-top-left--position">
-                                        HOt</div>
                                 </div>
                             </div>
                             <div class="swiper-slide">
                                 <div class="thumbnail rbt-scroll-trigger zoom_in animation-order-2">
                                     <img class="w-100 rbt-rounded--16 rbt-prd-img" src="assets/images/product-img/fashion/product-13.webp" alt="Product Images">
-                                    <div class="rbt-product-badge rbt-product-badge-bg-yellow rbt-badge-top-left--position">
-                                        Trending</div>
                                 </div>
                             </div>
                             <div class="swiper-slide">
                                 <div class="thumbnail rbt-scroll-trigger zoom_in animation-order-3">
                                     <img class="w-100 rbt-rounded--16 rbt-prd-img" src="assets/images/product-img/fashion/product-13.webp" alt="Product Images">
-                                    <div class="rbt-product-badge rbt-product-badge-bg-green rbt-badge-top-left--position">
-                                        NEW</div>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-danger rbt-badge-top-left--position">
-                                        HOt</div>
                                 </div>
                             </div>
                         </div>
@@ -1287,14 +1174,6 @@
                         </p>
                         <div class="rbt-info-wrapper d-flex flex-wrap">
                             <div class="rbt-card-rating mt--0">
-                                <ul class="rbt-rating-icon-list">
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                    <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                </ul>
-                                <p class="rating-digit">(46)</p>
                                 <span class="icon"><i class="fa-sharp fa-solid fa-truck-fast"></i></span>
                             </div>
                             <div class="prd-info-section has-left-separator">
@@ -1442,8 +1321,6 @@
                             <div class="rbt-card rbt-product-card rbt-product-card-style-2 rbt-card-has-animated rounded--16 rbt-scroll-trigger fade_in animation-order-1">
                                 <div class="rbt-card-img rounded--16">
                                     <a href="product-single-default.html"><img class=" rbt-scroll-trigger zoom_in animation-order-1" src="assets/images/product-img/fashion/product-01.webp" alt="Card Image"></a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-green rbt-badge-top-left--position">
-                                        NEW ARRIVAL</div>
                                     <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
                                 </div>
 
@@ -1470,16 +1347,6 @@
                                         </div>
                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Foundation</a>
                                         <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Glamourous Silk Evening Gown</a></h2>
-                                        <div class="rbt-card-rating">
-                                            <ul class="rbt-rating-icon-list">
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            </ul>
-                                            <p class="rating-digit">(25)</p>
-                                        </div>
                                         <div class="pricing-part">
                                             <del class="price-text">$295.00</del>
                                             <span class="price-text">$179.98</span>
@@ -1498,8 +1365,6 @@
                             <div class="rbt-card rbt-product-card rbt-product-card-style-2 rbt-card-has-animated rounded--16 rbt-scroll-trigger fade_in animation-order-2">
                                 <div class="rbt-card-img rounded--16">
                                     <a href="product-single-default.html"><img class=" rbt-scroll-trigger zoom_in animation-order-2" src="assets/images/product-img/fashion/product-02.webp" alt="Card Image"></a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-primary rbt-badge-top-left--position">
-                                        NEW ARRIVAL</div>
                                     <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
                                 </div>
 
@@ -1527,16 +1392,6 @@
                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Foundation</a>
                                         <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Elegant
                                                 Lace Cocktail Dress</a></h2>
-                                        <div class="rbt-card-rating">
-                                            <ul class="rbt-rating-icon-list">
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            </ul>
-                                            <p class="rating-digit">(25)</p>
-                                        </div>
                                         <div class="pricing-part">
                                             <del class="price-text">$295.00</del>
                                             <span class="price-text">$179.98</span>
@@ -1554,8 +1409,6 @@
                             <div class="rbt-card rbt-product-card rbt-product-card-style-2 rbt-card-has-animated rounded--16 rbt-scroll-trigger fade_in animation-order-3">
                                 <div class="rbt-card-img rounded--16">
                                     <a href="product-single-default.html"><img class=" rbt-scroll-trigger zoom_in animation-order-3" src="assets/images/product-img/fashion/product-03.webp" alt="Card Image"></a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-green rbt-badge-top-left--position">
-                                        NEW ARRIVAL</div>
                                     <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
                                 </div>
                                 <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
@@ -1581,16 +1434,6 @@
                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Foundation</a>
                                         <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Bohemian
                                                 Floral Maxi Dress</a></h2>
-                                        <div class="rbt-card-rating">
-                                            <ul class="rbt-rating-icon-list">
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            </ul>
-                                            <p class="rating-digit">(25)</p>
-                                        </div>
                                         <div class="pricing-part">
                                             <del class="price-text">$295.00</del>
                                             <span class="price-text">$179.98</span>
@@ -1609,8 +1452,6 @@
                             <div class="rbt-card rbt-product-card rbt-product-card-style-2 rbt-card-has-animated rounded--16 rbt-scroll-trigger fade_in animation-order-4">
                                 <div class="rbt-card-img rounded--16">
                                     <a href="product-single-default.html"><img class=" rbt-scroll-trigger zoom_in animation-order-4" src="assets/images/product-img/fashion/product-04.webp" alt="Card Image"></a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-primary rbt-badge-top-left--position">
-                                        NEW ARRIVAL</div>
                                     <button class="rbt-wishlisted-btn rbt-round-btn bg-light-one rbt-top-right--position tooltips" type="button" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
                                 </div>
                                 <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
@@ -1636,16 +1477,6 @@
                                         <a href="#" class="rbt-card-subtitle rbt-card-catagories-text mt--12">Foundation</a>
                                         <h2 class="rbt-card-title mt--4"><a href="product-single-default.html">Romantic
                                                 Ruffled Midi Dress</a></h2>
-                                        <div class="rbt-card-rating">
-                                            <ul class="rbt-rating-icon-list">
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                                <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            </ul>
-                                            <p class="rating-digit">(25)</p>
-                                        </div>
                                         <div class="pricing-part">
                                             <del class="price-text">$295.00</del>
                                             <span class="price-text">$179.98</span>

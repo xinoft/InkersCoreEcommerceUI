@@ -1,1 +1,10 @@
 :host{display:block}fieldset{min-width:0}label{display:block;margin-bottom:6px;font-size:14px}input,select{width:100%;min-width:0;height:46px;padding:8px 12px;border:1px solid var(--color-border,#ddd);border-radius:4px;background:#fff;font-size:14px}input.ng-invalid.ng-touched{border-color:#b42318}button:disabled{opacity:.6;cursor:wait}
+
+/* The cart sidebar is a narrow container even on wide desktop screens. */
+:host(.compact-address) .row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:0; }
+:host(.compact-address) .row > div { width:auto; max-width:none; min-width:0; padding:0; margin:0; }
+:host(.compact-address) .row > div:nth-child(n+3):nth-child(-n+5) { grid-column:1/-1; }
+:host(.compact-address) input, :host(.compact-address) select { height:38px; padding:6px 8px; font-size:13px; }
+:host(.compact-address) label { font-size:12px; margin-bottom:4px; }
+:host(.compact-address) .rbt-btn { min-height:36px; line-height:36px; padding:0 12px; font-size:13px; }
+@media(max-width:360px) { :host(.compact-address) .row { grid-template-columns:1fr; } }

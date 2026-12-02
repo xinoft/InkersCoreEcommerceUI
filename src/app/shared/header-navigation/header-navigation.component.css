@@ -2,17 +2,12 @@
 
 .storefront-header-row {
   gap: clamp(12px, 2vw, 32px);
+  justify-content: space-between;
 }
 
 .storefront-header-row > .header-left,
 .storefront-header-row > .header-right {
   flex-shrink: 0;
-}
-
-.storefront-primary-nav {
-  flex: 1;
-  min-width: 0;
-  justify-content: center;
 }
 
 /* The template also sets its search overlay flag while hovering a navigation submenu.
@@ -36,6 +31,7 @@
 
 .storefront-category-menu {
   position: relative;
+  --category-panel-width: 280px;
 }
 
 .storefront-category-trigger {
@@ -43,6 +39,18 @@
   border: 0;
   color: inherit;
   white-space: nowrap;
+  position: relative;
+  z-index: 21;
+  width: var(--category-panel-width);
+  padding: 16px;
+  text-align: left;
+}
+
+.storefront-category-open .storefront-category-trigger {
+  background: var(--color-white, #fff);
+  color: var(--color-primary);
+  border-radius: 10px 10px 0 0;
+  box-shadow: 0 -8px 24px rgb(0 0 0 / 5%);
 }
 
 .storefront-category-trigger:focus-visible {
@@ -55,13 +63,14 @@
   top: 100%;
   left: 0;
   z-index: 20;
-  width: 300px;
-  max-height: min(65vh, 480px);
+  width: var(--category-panel-width);
+  max-height: min(70vh, 560px);
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 12px 20px;
+  padding: 0;
   background: var(--color-white, #fff);
-  border-radius: 12px;
+  border: 1px solid var(--color-border, #eee);
+  border-radius: 0 0 10px 10px;
   box-shadow: 0 8px 32px rgb(0 0 0 / 12%);
 }
 

@@ -2,3 +2,60 @@
 .cart-empty, .cart-status { padding: 16px; }
 .thumbnail img, .product-thumbnail img { object-fit: contain; }
 button:disabled { opacity: .55; cursor: not-allowed; }
+
+/* The drawer lists compact rows without changing the full cart table. */
+.compact-cart-toolbar { display: flex; justify-content: flex-end; margin-bottom: 2px; }
+.compact-clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 28px;
+  line-height: 1.3;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #b94b4b;
+  background: #fff5f5;
+  border: 1px solid #f0d8d8;
+  border-radius: 6px;
+}
+.compact-clear:hover:not(:disabled) { background: #ffebeb; border-color: #eeb5b5; color: #a23737; }
+.compact-clear:focus-visible { outline: 2px solid var(--color-primary, #465ce0); outline-offset: 2px; }
+.compact-cart-list { padding: 8px 0 0; overflow-x: hidden; }
+.compact-cart-list .minicart-item {
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 8px 0;
+}
+.compact-cart-list .minicart-item + .minicart-item {
+  border-top: 1px solid var(--color-gray-100, #eee);
+  padding-top: 8px;
+}
+.compact-cart-list .thumbnail { width: 72px; height: 80px; max-width: none; }
+.compact-cart-list .thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.compact-cart-list .product-content { min-width: 0; padding-left: 0; }
+.compact-cart-list .product-content .title {
+  max-width: 100%;
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 0 0 4px;
+  overflow-wrap: anywhere;
+}
+.compact-cart-list .product-content .quantity { font-size: 14px; line-height: 1.4; }
+.compact-cart-list .product-content .bottom-part {
+  margin-top: 5px;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.compact-cart-list .product-content .edit-btn { padding: 3px 4px; font-size: 12px; line-height: 20px; }
+.compact-cart-list .minicart-item .close-btn { position: static; align-self: start; }
+.compact-cart-list .minicart-item .close-btn button { width: 28px; height: 28px; line-height: 28px; }
+
+@media (max-width: 575px) {
+  .compact-cart-list .minicart-item { grid-template-columns: 58px minmax(0, 1fr) 26px; gap: 7px; }
+  .compact-cart-list .thumbnail { width: 58px; height: 70px; }
+}

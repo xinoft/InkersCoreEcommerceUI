@@ -130,8 +130,9 @@ test('catalog comparison button uses the same selection and header count', async
   await setup(page); await page.goto('/products');
   const card = page.locator('app-product-card').first();
   await expect(card).toBeVisible(); await card.hover();
-  await expect(card.locator('.rbt-card-img .listing-compare .fa-scale-balanced')).toHaveCount(1);
-  await expect(card.locator('.prd-btn-grp .listing-compare')).toHaveCount(0);
+  await expect(card.locator('.rbt-card-img .listing-overlay-actions .fa-magnifying-glass-plus')).toHaveCount(1);
+  await expect(card.locator('.rbt-card-img .listing-overlay-actions .fa-heart')).toHaveCount(1);
+  await expect(card.locator('.prd-btn-grp .listing-compare-link .fa-scale-balanced')).toHaveCount(1);
   await card.getByRole('button', { name: 'Add To Compare', exact: true }).click();
   const tray = page.getByRole('region', { name: 'Comparison selection', exact: true });
   await expect(tray).toContainText('Comparison product 1');

@@ -22,6 +22,7 @@
               </div>
 
               <div class="header-info p-0 d-none d-xl-flex rbt-category-update rbt-category-update-var-modern storefront-category-menu"
+                   [class.storefront-category-open]="categoriesOpen()"
                    (focusout)="onCategoryFocusOut($event)" (keydown.escape)="closeCategories(categoryTrigger)">
                 <button #categoryTrigger type="button" class="rbt-btn-transparent has-bg-shape-hover storefront-category-trigger"
                         aria-controls="header-categories" [attr.aria-expanded]="categoriesOpen()"
@@ -31,15 +32,11 @@
                 </button>
                 @if (categoriesOpen()) {
                   <div class="storefront-category-panel" id="header-categories">
-                    <app-category-navigation [mobile]="true" (categorySelected)="closeCategories()"></app-category-navigation>
+                    <app-category-navigation [mobile]="true" [dropdown]="true" (categorySelected)="closeCategories()"></app-category-navigation>
                   </div>
                 }
               </div>
             </div>
-          </div>
-
-          <div class="storefront-primary-nav d-none d-xl-flex">
-            <app-category-navigation></app-category-navigation>
           </div>
 
           <div class="header-right rbt-gap--32">
@@ -183,11 +180,6 @@
                                         <img class="rbt-prd-img" src="assets/images/product-img/electronics/electronics-bg-trans-01-a-1.webp" alt="Card Image">
                                         <img class="rbt-hover-img" src="assets/images/product-img/electronics/electronics-bg-trans-01-a-1-hover.webp" alt="Card Image">
                                     </a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-danger border-rounded rbt-content-top-left">
-                                        Hot
-                                    </div>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded rbt-content-top-left">
-                                        Best Seller</div>
                                     <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                         <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
                                         <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#wishlistModal" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
@@ -215,14 +207,6 @@
                                             Cancelling
                                             Earbuds - Black</a></h3>
                                     <div class="rbt-card-rating">
-                                        <ul class="rbt-rating-icon-list">
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        </ul>
-                                        <p class="rating-digit">(30)</p>
                                         <div class="rbt-text-swiper-container rbt-arrow-vertical">
                                             <div class="swiper-wrapper">
                                                 <div class="swiper-slide">
@@ -283,8 +267,6 @@
                                         <img class="rbt-prd-img" src="assets/images/product-img/electronics/electronics-bg-trans-04-a-1.webp" alt="Card Image">
                                         <img class="rbt-hover-img" src="assets/images/product-img/electronics/electronics-bg-trans-04-a-1-hover.webp" alt="Card Image">
                                     </a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-secondary-gradient border-rounded rbt-content-top-left">
-                                        Best Seller</div>
                                     <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                         <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
                                         <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#wishlistModal" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
@@ -312,14 +294,6 @@
                                             Noise Cancelling
                                             Headphones 700 </a></h3>
                                     <div class="rbt-card-rating">
-                                        <ul class="rbt-rating-icon-list">
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        </ul>
-                                        <p class="rating-digit">(10)</p>
                                         <div class="rbt-text-group"> <span class="icon mr--4"><i class="fa-solid fa-bag-shopping"></i></span>
                                             90+ Sold Recently
                                         </div>
@@ -353,9 +327,6 @@
                                         <img class="rbt-prd-img" src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1.webp" alt="Card Image">
                                         <img class="rbt-hover-img" src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1-hover.webp" alt="Card Image">
                                     </a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-green border-rounded rbt-content-top-left">
-                                        New
-                                    </div>
                                     <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                         <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
                                         <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#wishlistModal" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
@@ -383,14 +354,6 @@
                                             SD
                                             Card</a></h3>
                                     <div class="rbt-card-rating">
-                                        <ul class="rbt-rating-icon-list">
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        </ul>
-                                        <p class="rating-digit">(16)</p>
                                         <div class="rbt-text-swiper-container rbt-arrow-vertical">
                                             <div class="swiper-wrapper">
                                                 <div class="swiper-slide">
@@ -451,9 +414,6 @@
                                         <img class="rbt-prd-img" src="assets/images/product-img/electronics/electronics-bg-trans-07-a-1.webp" alt="Card Image">
                                         <img class="rbt-hover-img" src="assets/images/product-img/electronics/electronics-bg-trans-07-a-1-hover.webp" alt="Card Image">
                                     </a>
-                                    <div class="rbt-product-badge rbt-product-badge-bg-yellow border-rounded rbt-content-top-left">
-                                        Trending
-                                    </div>
                                     <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
                                         <button class="rbt-search-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View" data-tooltip-position="left"><i class="fa-regular fa-magnifying-glass-plus"></i></button>
                                         <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button" data-bs-toggle="modal" data-bs-target="#wishlistModal" data-tooltip="Add to wishlist" data-tooltip-position="left"><i class="fa-regular fa-heart"></i></button>
@@ -480,14 +440,6 @@
                                             N-569 Tab S7 with
                                             Stylish – 8GB/128GB</a></h3>
                                     <div class="rbt-card-rating">
-                                        <ul class="rbt-rating-icon-list">
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                            <li><i class="fa-solid fa-star rbt-rated-icon"></i></li>
-                                        </ul>
-                                        <p class="rating-digit">(25)</p>
                                         <div class="rbt-text-group"> <span class="icon mr--4"><i class="fa-solid fa-bag-shopping"></i></span>
                                             90+ Sold Recently
                                         </div>

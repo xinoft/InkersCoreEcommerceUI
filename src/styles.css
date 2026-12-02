@@ -10,3 +10,14 @@
 .rbt-card .listing-quick-actions .listing-quick-action.added-compare i { background:var(--color-primary,#4059cf); color:#fff; }
 .rbt-card .listing-quick-actions .listing-quick-action:focus-visible { outline:2px solid var(--color-primary,#4059cf); outline-offset:2px; border-radius:50%; }
 @media(max-width:767px) { .rbt-card .listing-quick-actions .listing-quick-action i { width:34px; height:34px; font-size:15px; } }
+
+/* Original in-image magnifier and heart pair, kept visible and usable on touch screens. */
+.rbt-card .listing-overlay-actions.rbt-quick-btn-grp { position:absolute; right:12px; bottom:12px; display:flex; flex-direction:column; align-items:center; gap:6px; opacity:1; visibility:visible; transform:none; z-index:4; }
+.rbt-card .listing-overlay-actions app-wishlist-button { display:contents; }
+.rbt-card .listing-overlay-actions .listing-overlay-action { padding:0; margin:0; border:0; background:transparent; position:relative; display:block; }
+.rbt-card .listing-overlay-actions .listing-overlay-action i { width:36px; height:36px; border-radius:50%; display:grid; place-items:center; background:var(--color-white,#fff); color:var(--color-primary,#4059cf); font-size:16px; position:relative; z-index:2; }
+.rbt-card .listing-overlay-actions .listing-wishlist::before { content:""; position:absolute; left:50%; top:-15px; transform:translateX(-50%); width:15px; height:24px; background:url('/assets/images/icons/card-inner-svg/icon-layout-01.svg') bottom/cover no-repeat; pointer-events:none; }
+.rbt-card .listing-overlay-actions .listing-overlay-action:hover i,.rbt-card .listing-overlay-actions .added-wishlist i { background:var(--color-primary,#4059cf); color:#fff; }
+.rbt-card .listing-overlay-actions .listing-overlay-action:focus-visible { outline:2px solid var(--color-primary,#4059cf); outline-offset:2px; border-radius:50%; }
+.rbt-card .listing-compare-link { display:flex; justify-content:center; margin-top:10px; font-size:14px; }
+@media(max-width:767px) { .rbt-card .listing-overlay-actions.rbt-quick-btn-grp { right:8px;bottom:8px; } .rbt-card .listing-overlay-actions .listing-overlay-action i { width:32px;height:32px;font-size:14px; } }

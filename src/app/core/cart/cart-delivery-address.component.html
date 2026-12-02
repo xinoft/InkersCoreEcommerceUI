@@ -1,0 +1,60 @@
+<section class="cart-address" [attr.aria-busy]="loading()">
+  @if (!ready()) {
+    <p role="status">Loading delivery addresses…</p>
+  } @else if (!auth.customer()) {
+    <div class="address-empty">
+      <i class="fa-regular fa-location-dot" aria-hidden="true"></i>
+      <p>Sign in to select or manage your saved delivery addresses.</p>
+      <button type="button" class="address-add" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in</button>
+    </div>
+  } @else {
+    @if (error()) {
+      <p class="address-error" role="alert">{{error()}} <button type="button" class="address-link" (click)="load()">Retry</button></p>
+    }
+    @if (loading()) { <p role="status">Loading addresses…</p> }
+    @if (editing() !== undefined) {
+      <div class="address-editor">
+        <h4>{{ editing() ? 'Edit delivery address' : 'New delivery address' }}</h4>
+        <app-checkout-address [customer]="auth.customer()!" [initial]="editing() || null" [accountMode]="editing() !== null"
+                              [compact]="true" (saved)="saved($event)" (cancelled)="editing.set(undefined)"></app-checkout-address>
+      </div>
+    } @else {
+      @if (addresses().length) {
+        <label for="cart-delivery-address">Deliver to</label>
+        <div class="address-picker">
+          <select id="cart-delivery-address" [value]="selectedId()" (change)="selectAddress(+$any($event.target).value)" [disabled]="loading()">
+            @for (address of addresses(); track address.id) {
+              <option [value]="address.id" [selected]="selectedId() === address.id">{{address.name}} — {{address.line1}} · {{address.pincode}}</option>
+            }
+          </select>
+          <i class="fa-regular fa-chevron-down" aria-hidden="true"></i>
+        </div>
+        @if (selected(); as address) {
+          <article class="cart-selected-address">
+            <div class="address-heading">
+              <span class="address-location-icon" aria-hidden="true"><i class="fa-regular fa-location-dot"></i></span>
+              <strong>{{address.name}}</strong>
+              @if(defaultId() === address.id){<span class="address-default">Default</span>}
+            </div>
+            <div class="address-details">
+              <p class="address-phone"><i class="fa-regular fa-phone" aria-hidden="true"></i>{{address.phone}}</p>
+              <p>{{address.line1}} {{address.line2}} {{address.line3}}<br>{{address.cityName}} {{address.stateName}} {{address.countryName}} {{address.pincode}}</p>
+            </div>
+            <div class="address-actions address-card-actions">
+              <button class="address-link" type="button" [disabled]="loading()" (click)="editing.set(address)"><i class="fa-regular fa-pen" aria-hidden="true"></i> Edit</button>
+              <button class="address-link address-remove" type="button" [disabled]="loading()" (click)="change(address,true)"><i class="fa-regular fa-trash-can" aria-hidden="true"></i> Remove</button>
+              @if(defaultId() !== address.id){<button class="address-link" type="button" [disabled]="loading()" (click)="change(address)">Set as default</button>}
+            </div>
+          </article>
+        }
+        <p class="address-hint"><span class="address-selected-check" aria-hidden="true"><i class="fa-solid fa-check"></i></span> This address will be selected at checkout.</p>
+      } @else if (!loading() && !error()) {
+        <div class="address-empty"><i class="fa-regular fa-location-dot" aria-hidden="true"></i><p>No saved addresses yet.</p></div>
+      }
+      <div class="address-actions address-footer-actions">
+        <button type="button" class="address-add" [disabled]="loading()" (click)="editing.set(null)"><i class="fa-regular fa-plus" aria-hidden="true"></i> Add new address</button>
+        <a class="address-manage" routerLink="/addresses">Manage addresses <i class="fa-regular fa-chevron-right" aria-hidden="true"></i></a>
+      </div>
+    }
+  }
+</section>

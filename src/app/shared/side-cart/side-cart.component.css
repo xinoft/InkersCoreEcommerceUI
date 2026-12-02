@@ -1,1 +1,58 @@
 :host { display: contents; }
+
+/* Keep the checkout area accessible while the product list uses the remaining height. */
+.rbt-cart-side-menu .inner-wrapper { justify-content: flex-start; }
+.rbt-cart-side-menu .inner-top {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 140px;
+}
+.rbt-cart-side-menu .inner-wrapper .rbt-cart-header {
+  flex-shrink: 0;
+  padding: 12px 16px 10px;
+}
+.rbt-cart-header .title { font-size: 17px; line-height: 24px; }
+.rbt-cart-header .rbt-quick-info-tag {
+  padding: 6px 10px;
+  gap: 6px;
+  margin-top: 8px !important;
+  align-items: center;
+}
+.rbt-cart-header .rbt-quick-info-tag svg { width: 18px; height: 18px; flex-shrink: 0; }
+.rbt-cart-header .rbt-quick-info-tag p { font-size: 12px; line-height: 1.4; margin: 0; }
+.rbt-cart-side-menu .inner-wrapper .minicart-close-button { top: 8px; right: 12px; width: 32px; height: 32px; line-height: 32px; }
+.rbt-cart-side-menu .side-nav { flex: 1 1 auto; min-height: 0; padding: 8px 16px; overflow-y: auto; overscroll-behavior: contain; }
+.rbt-cart-side-menu .rbt-minicart-footer {
+  flex: 0 0 auto;
+  position: relative;
+  margin-top: 0;
+  padding: 10px 16px 12px;
+  border-top: 1px solid var(--color-gray-100, #eee);
+}
+.rbt-minicart-footer hr { margin: 6px 0 !important; }
+.rbt-minicart-footer .rbt-cart-subttotal { padding: 5px 0; gap: 8px; }
+.rbt-minicart-footer .rbt-cart-subttotal p { font-size: 13px; line-height: 1.4; }
+.rbt-minicart-footer .rbt-cart-subttotal .price { font-size: 15px; line-height: 1.4; }
+.rbt-minicart-footer .offer-progress-area { margin-top: 4px; }
+.rbt-minicart-footer .offer-text { margin-bottom: 5px; font-size: 12px; line-height: 1.4; }
+.rbt-minicart-footer .progress { height: 5px; }
+.rbt-minicart-bottom, .rbt-minicart-bottom .checkout-btn { margin-top: 8px !important; }
+.rbt-minicart-bottom .checkout-btn .rbt-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  min-height: 40px;
+  line-height: normal;
+  padding: 0 12px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+.rbt-minicart-bottom .checkout-btn .btn-text { display: block; line-height: 1.2; margin: 0; padding: 0; }
+.rbt-minicart-bottom .share-btn-grp { justify-content: center; margin-top: 5px; }
+.rbt-minicart-bottom .share-btn { font-size: 12px; line-height: 24px; }
+
+@media (max-width: 575px) {
+  .rbt-cart-side-menu .side-nav, .rbt-cart-side-menu .rbt-minicart-footer { padding-left: 12px; padding-right: 12px; }
+}

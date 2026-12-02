@@ -1,15 +1,12 @@
 @let item=product();
 <article class="rbt-card rbt-product-card rbt-product-card-style-2 rounded--16 homepage-product-card" [class.live-merchandising]="!showSampleContent()" [attr.data-recommended-product]="item.id">
  <div class="rbt-card-img rounded--16 recommendation-image">
-  @if(showSampleContent()){<span class="recommended-arrival">NEW ARRIVAL</span>}
+  <app-product-badges [product]="item" />
   <a routerLink="/product-details" [queryParams]="{productId:item.id}">@if(image();as url){<img class="rbt-prd-img" [src]="url" [alt]="item.name" (error)="imageFailed($event)" loading="lazy">}@else{<span class="recommended-placeholder" role="img" aria-label="No product image"><i class="fa-regular fa-image" aria-hidden="true"></i></span>}</a>
-  <div class="rbt-top-right--position"><app-wishlist-button [productId]="item.id" [compact]="true" [round]="true" /></div>
   @if(images().length>1){<button type="button" class="image-arrow image-prev" aria-label="Previous product image" (click)="changeImage(-1,$event)">‹</button><button type="button" class="image-arrow image-next" aria-label="Next product image" (click)="changeImage(1,$event)">›</button>}
-  <div class="rbt-right-corner-portion bottom--position show-rbt-right-corner-portion listing-corner">
-    <div class="rbt-corner-portion-wrapper"><div class="rbt-quick-btn-grp has-mixup-midlayer listing-quick-actions">
-      <app-comparison-button [product]="item" variant="icon" label="Compare" selectedLabel="Compared" />
-      <button type="button" class="rbt-quick-btn listing-quick-action listing-quick-view" data-bs-toggle="modal" data-bs-target="#quickviewModal" aria-label="Quick view" title="Quick view" (click)="quickView.open(item)"><i class="fa-regular fa-eye" aria-hidden="true"></i></button>
-    </div></div>
+  <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position listing-overlay-actions">
+    <button type="button" class="rbt-quick-btn listing-overlay-action listing-quick-view" data-bs-toggle="modal" data-bs-target="#quickviewModal" aria-label="Quick view" title="Quick view" (click)="quickView.open(item)"><i class="fa-regular fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+    <app-wishlist-button [productId]="item.id" [stacked]="true" />
   </div>
  </div>
  <div class="rbt-card-body rbt-card-body-top-botttom-space">
@@ -17,8 +14,7 @@
   <div class="recommended-category">@if(item.categories[0];as category){<a class="rbt-card-subtitle rbt-card-catagories-text" routerLink="/products" [queryParams]="{categoryId:category.id}" [title]="category.name">{{category.name}}</a>}</div>
   <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{productId:item.id}" [title]="item.name">{{item.name}}</a></h2>
   <div class="pricing-part recommended-pricing"><app-product-price [product]="item" />@if(discount()>0){<span class="recommended-saving">-{{discount()}}%</span>}</div>
-  <!-- Template sample rating, retained until product review data is available. -->
-  @if(showSampleContent()){<div class="recommended-rating" aria-label="Sample rating: 5 out of 5, 46 reviews"><span aria-hidden="true">★★★★★</span><small>(46)</small></div>}
-  <div class="recommended-actions"><app-add-to-cart class="homepage-card-action" [product]="item" /></div>
+  @if(item.reviewsEnabled){<app-product-rating class="recommended-rating" [average]="item.averageRating??0" [count]="item.reviewCount??0" />}
+  <div class="recommended-actions"><app-add-to-cart class="homepage-card-action" [product]="item" /><div class="listing-compare-link"><app-comparison-button [product]="item" variant="link" label="Compare" selectedLabel="Compared" /></div></div>
  </div>
 </article>

@@ -1,4 +1,14 @@
-@if (cart.items().length) { <button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm mb--16" [disabled]="cart.loading()" (click)="cart.clear()">Clear cart</button> }
+@if (cart.items().length) {
+  @if (layout() === 'side') {
+    <div class="compact-cart-toolbar">
+      <button type="button" class="compact-clear" [disabled]="cart.loading()" (click)="cart.clear()">
+        <i class="fa-regular fa-trash-can" aria-hidden="true"></i> Clear cart
+      </button>
+    </div>
+  } @else {
+    <button type="button" class="rbt-btn rbt-btn-border rbt-btn-sm mb--16" [disabled]="cart.loading()" (click)="cart.clear()">Clear cart</button>
+  }
+}
 @if (cart.message()) {
   <div class="cart-status" role="status">
     <p>{{ cart.message() }}</p>
@@ -10,7 +20,7 @@
   <div class="cart-empty"><p>Your cart is empty.</p><a routerLink="/products" class="rbt-btn rbt-btn-border rbt-btn-sm">Continue shopping</a></div>
 }
 @if (layout() === 'side') {
-  <ul class="rbt-minicart-wrapper">
+  <ul class="rbt-minicart-wrapper compact-cart-list">
     @for (line of cart.items(); track line.product.id) {
       <li class="minicart-item" [attr.data-cart-product-id]="line.product.id">
         <div class="thumbnail"><img [src]="cart.image(line.product)" [alt]="line.product.name" (error)="imageFailed($event)"></div>

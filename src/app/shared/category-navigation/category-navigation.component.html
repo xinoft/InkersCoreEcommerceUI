@@ -1,7 +1,7 @@
-<nav class="rbt-mainmenu-nav category-navigation" [class.category-mobile]="mobile()"
+<nav class="rbt-mainmenu-nav category-navigation" [class.category-mobile]="mobile()" [class.category-dropdown]="dropdown()"
      aria-label="Product categories" [attr.aria-busy]="store.status() === 'loading'">
-  <ul class="mainmenu has-nav-bg-shape-hover">
-    <li><a routerLink="/products" (click)="select()">All Products</a></li>
+  <ul class="mainmenu" [class.has-nav-bg-shape-hover]="!dropdown()">
+    @if (!dropdown()) { <li><a routerLink="/products" (click)="select()">All Products</a></li> }
     <ng-container *ngTemplateOutlet="branches; context: { $implicit: store.categories() }"></ng-container>
     @if (store.status() === 'loading') {
       <li class="category-status" role="status">Loading categories…</li>
@@ -12,6 +12,7 @@
     } @else if (store.status() === 'ready' && store.categories().length === 0) {
       <li class="category-status" role="status">No categories available.</li>
     }
+    @if (dropdown()) { <li class="category-all"><a routerLink="/products" (click)="select()">All Products <i class="fa-regular fa-chevron-right" aria-hidden="true"></i></a></li> }
   </ul>
 </nav>
 
@@ -29,7 +30,7 @@
                 [attr.aria-expanded]="expanded().has(category.id)"
                 (click)="setExpanded(category.id, !expanded().has(category.id))"
                 (keydown.escape)="escape($event, category.id, toggle)">
-          <i class="fa-regular fa-chevron-down" aria-hidden="true"></i>
+          <i class="fa-regular" [class.fa-chevron-down]="!dropdown()" [class.fa-chevron-right]="dropdown()" aria-hidden="true"></i>
         </button>
         <ul class="category-submenu" [class.submenu]="!mobile()"
             [attr.inert]="expanded().has(category.id) ? null : ''"

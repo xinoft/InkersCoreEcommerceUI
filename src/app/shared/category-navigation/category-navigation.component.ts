@@ -10,12 +10,13 @@ import { EcommerceCategoriesService } from '../services/ecommerce-categories.ser
 })
 export class CategoryNavigationComponent {
   readonly mobile = input(false);
+  readonly dropdown = input(false);
   readonly categorySelected = output<void>();
   readonly store = inject(EcommerceCategoriesService);
   private readonly element = inject(ElementRef<HTMLElement>);
   readonly expanded = signal<ReadonlySet<number>>(new Set());
 
-  constructor() { this.store.load(); }
+  constructor() { if (this.store.status() === 'idle') this.store.load(); }
 
   setExpanded(id: number, open: boolean): void {
     this.expanded.update(current => {

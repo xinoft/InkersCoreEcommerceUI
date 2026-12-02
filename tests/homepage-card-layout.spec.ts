@@ -4,6 +4,8 @@ import { mockCart } from './mock-cart';
 const products = Array.from({ length: 4 }, (_, index) => ({
   id: 700 + index, name: index === 1 ? 'S SET HANDLOOM COTTON EXTRA LONG PRODUCT NAME 2X2.80 Mtr' : `Cotton product ${index + 1}`,
   code: `SKU${index}`, slug: `cotton-${index}`, shortDescription: null, fullDescription: null,
+  reviewsEnabled:true, reviewCount:index===0?2:0, averageRating:index===0?4.5:0,
+  tags:index===0?[{id:4,name:'New',icon:''}]:[],
   price: index === 1 ? 10800 : 1500, currentPrice: index === 1 ? 8640 : 1500,
   stockCount: index === 3 ? 0 : 5, createdTime: '', lastUpdatedTime: '',
   categories: index % 2 ? [{ id: 7, name: 'Kerala Sarees', uniqueKey: 'kerala-sarees' }] : [],
@@ -38,14 +40,14 @@ async function assertCardLayout(section: Locator) {
     const title = card.querySelector('.rbt-card-title')!.getBoundingClientRect();
     const bounds = card.getBoundingClientRect();
     const actions = card.querySelector('.recommended-actions')!;
-    const buttons = Array.from(actions.querySelectorAll('button')).map(button => {
+    const buttons = Array.from(actions.querySelectorAll('app-add-to-cart button')).map(button => {
       const rect = button.getBoundingClientRect();
       return { top: rect.top, bottom: rect.bottom, left: rect.left, right: rect.right, height: rect.height,
         radius: parseFloat(getComputedStyle(button).borderRadius) };
     });
     const track = card.closest('.recommendation-track, .lookbook-track')?.getBoundingClientRect();
     const image = card.querySelector('.recommendation-image')!.getBoundingClientRect();
-    const quickActions = Array.from(card.querySelectorAll('.listing-quick-action i')).map(icon => {
+    const quickActions = Array.from(card.querySelectorAll('.listing-overlay-action i')).map(icon => {
       const rect = icon.getBoundingClientRect();
       return { top:rect.top, bottom:rect.bottom, left:rect.left, right:rect.right, width:rect.width, height:rect.height };
     });
@@ -85,6 +87,10 @@ for (const width of [1440, 768, 390]) test(`homepage card actions stay aligned a
     const section = page.locator(`[data-homepage-${name}]`);
     await expect(section).toBeVisible();
     await assertCardLayout(section);
+    await expect(section.locator('article').first().locator('.rating-summary')).toHaveAttribute('title','4.5 out of 5 stars · 2 reviews');
+    await expect(section.locator('article').nth(1).locator('.rating-summary')).toHaveAttribute('title','No reviews yet');
+    await expect(section.locator('article').first().locator('.assigned-product-badges')).toHaveText('New');
+    await expect(section.locator('article').nth(1).locator('.assigned-product-badges')).toHaveCount(0);
   }
   const first = page.locator('[data-homepage-recommendations] article').first();
   const titleOffset = () => first.evaluate(card => card.querySelector('.rbt-card-title')!.getBoundingClientRect().top - card.getBoundingClientRect().top);
@@ -92,8 +98,9 @@ for (const width of [1440, 768, 390]) test(`homepage card actions stay aligned a
   await first.locator('.recommendation-image').hover();
   expect(Math.abs(await titleOffset() - before)).toBeLessThan(1);
   await expect(first.getByRole('button', { name: 'Compare', exact: true })).toBeVisible();
-  await expect(first.locator('.recommendation-image .listing-compare .fa-scale-balanced')).toHaveCount(1);
-  await expect(first.locator('.recommended-actions .listing-compare')).toHaveCount(0);
+  await expect(first.locator('.recommendation-image .listing-overlay-actions .fa-magnifying-glass-plus')).toHaveCount(1);
+  await expect(first.locator('.recommendation-image .listing-overlay-actions .fa-heart')).toHaveCount(1);
+  await expect(first.locator('.recommended-actions .listing-compare-link .fa-scale-balanced')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   await page.locator('[data-homepage-recommendations]').screenshot({path:`test-results/homepage-card-layout-${width}.png`,animations:'disabled'});
   if (width === 1440) await page.locator('[data-homepage-lookbook]').screenshot({path:'test-results/homepage-lookbook-card-layout.png',animations:'disabled'});
