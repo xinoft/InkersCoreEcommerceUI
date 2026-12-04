@@ -1,8 +1,11 @@
 import { afterRenderEffect, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { catchError, distinctUntilChanged, map, of, startWith, switchMap } from 'rxjs';
+import { catchError, distinctUntilChanged, map, Observable, of, startWith, switchMap } from 'rxjs';
+import { StorefrontSimilarProducts } from '../models/storefront-product';
 import { EcommerceProductsService } from '../services/ecommerce-products.service';
 import { ProductQuickViewService } from '../services/product-quick-view.service';
+
+type SimilarKind = 'similar' | 'frequently-bought' | 'cart';
 
 /** Displays related catalogue cards as a similar-product grid or a purchased-together carousel. */
 @Component({
@@ -11,37 +14,58 @@ import { ProductQuickViewService } from '../services/product-quick-view.service'
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ProductSimilarItemsComponent {
-  readonly productId = input.required<number>();
-  readonly kind = input<'similar' | 'frequently-bought'>('similar');
+  readonly productId = input<number | null>(null);
+  readonly cartProductIds = input<readonly number[]>([]);
+  readonly kind = input<SimilarKind>('similar');
   readonly carousel = computed(() => this.kind() === 'frequently-bought');
   readonly heading = computed(() => this.carousel() ? 'Frequently Bought Together' : 'Similar items');
   readonly quickView = inject(ProductQuickViewService);
   private readonly products = inject(EcommerceProductsService);
-  private readonly request = computed(() => ({ id: this.productId(), kind: this.kind() }));
+  private readonly request = computed(() => ({ id: this.productId(), kind: this.kind(), cartIds: this.cartProductIds().join(',') }));
   readonly result = toSignal(toObservable(this.request).pipe(
-    distinctUntilChanged((a, b) => a.id === b.id && a.kind === b.kind),
-    switchMap(request => this.load(request.id, request.kind).pipe(catchError(() => of(null)), startWith(null)))), { initialValue: null });
+    distinctUntilChanged((a, b) => a.id === b.id && a.kind === b.kind && a.cartIds === b.cartIds),
+    switchMap(request => this.load(request.id, request.kind, request.cartIds).pipe(catchError(() => of(null)), startWith(null)))), { initialValue: null });
   private readonly track = viewChild<ElementRef<HTMLDivElement>>('carouselTrack');
   readonly canPrevious = signal(false);
   readonly canNext = signal(false);
 
   /** Recalculates navigation after products render and when the responsive viewport changes. */
   constructor() {
-    afterRenderEffect(onCleanup => {
-      const track = this.track()?.nativeElement;
-      if (!this.carousel() || !track) return;
-      this.updateNavigation(track);
-      if (typeof ResizeObserver === 'undefined') return;
-      const observer = new ResizeObserver(() => this.updateNavigation(track));
-      observer.observe(track);
-      onCleanup(() => observer.disconnect());
-    });
+    afterRenderEffect(onCleanup => this.observeNavigation(onCleanup));
+  }
+
+  /** Registers one responsive carousel observer and cleans it up when the track changes. */
+  private observeNavigation(onCleanup: (cleanup: () => void) => void): void {
+    const track = this.navigationTrack();
+    if (!track) return;
+    this.updateNavigation(track);
+    if (typeof ResizeObserver === 'undefined') return;
+    onCleanup(this.watchTrack(track));
+  }
+
+  /** Only carousel layouts require scroll navigation. */
+  private navigationTrack(): HTMLElement | undefined {
+    return this.carousel() ? this.track()?.nativeElement : undefined;
+  }
+
+  /** Watches carousel dimensions without polling. */
+  private watchTrack(track: HTMLElement): () => void {
+    const observer = new ResizeObserver(() => this.updateNavigation(track));
+    observer.observe(track);
+    return () => observer.disconnect();
   }
 
   /** Retrieves the correct server-owned product selection without background polling. */
-  private load(id: number, kind: 'similar' | 'frequently-bought') {
+  private load(id: number | null, kind: SimilarKind, cartIds: string): Observable<StorefrontSimilarProducts | null> {
+    if (kind === 'cart') return this.loadCart(cartIds);
+    if (id === null) return of(null);
     return kind === 'similar' ? this.products.similar(id) : this.products.frequentlyBoughtTogether(id).pipe(
       map(products => ({ viewerWindowMinutes: 0, items: products.map(product => ({ product, viewerCount: 0 })) })));
+  }
+
+  /** Avoids catalogue requests when the cart is empty. */
+  private loadCart(cartIds: string) {
+    return cartIds ? this.products.cartRecommendations(cartIds.split(',').map(Number)) : of(null);
   }
 
   /** Moves one visible page in the requested direction, respecting reduced-motion preferences. */

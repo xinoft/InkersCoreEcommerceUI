@@ -53,6 +53,24 @@ describe('Similar product snapshot', () => {
     expect(fixture.nativeElement.querySelector('section')).toBeNull();
   });
 
+  it('requests eight cart recommendations for the complete set of cart products', async () => {
+    const fixture = TestBed.createComponent(ProductSimilarItemsComponent);
+    fixture.componentRef.setInput('kind', 'cart');
+    fixture.componentRef.setInput('cartProductIds', [1, 2]);
+    fixture.detectChanges(); TestBed.tick();
+    const http = TestBed.inject(HttpTestingController);
+    const request = http.expectOne('/api/ecommerce/products/cart-recommendations?productIds=1&productIds=2');
+    request.flush({ viewerWindowMinutes: 5, items: Array.from({ length: 8 }, (_, index) => product(index + 3, 0)) });
+    await fixture.whenStable(); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('.similar-product-card')).toHaveLength(8);
+    fixture.componentRef.setInput('cartProductIds', [1, 2]);
+    fixture.detectChanges(); TestBed.tick();
+    http.expectNone(request.request.urlWithParams);
+    fixture.componentRef.setInput('cartProductIds', []);
+    fixture.detectChanges(); TestBed.tick();
+    expect(fixture.nativeElement.querySelector('section')).toBeNull();
+  });
+
   it('loads twelve co-purchases and keeps responsive carousel navigation outside the cards', async () => {
     const fixture = TestBed.createComponent(ProductSimilarItemsComponent);
     fixture.componentRef.setInput('productId', 1);
