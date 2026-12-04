@@ -7,6 +7,13 @@ describe('Public catalog HTTP adapter', () => {
   beforeEach(() => TestBed.configureTestingModule({providers:[provideHttpClient(),provideHttpClientTesting()]}));
   afterEach(() => TestBed.inject(HttpTestingController).verify());
 
+  it('defaults to twenty products for a listing request', () => {
+    TestBed.inject(EcommerceProductsService).list(null).subscribe();
+    const request=TestBed.inject(HttpTestingController).expectOne(value=>value.url==='/api/ecommerce/products');
+    expect(request.request.params.get('pageSize')).toBe('20');
+    request.flush({items:[],totalCount:0,page:1,pageSize:20});
+  });
+
   it('sends combined filters, sort order and pagination to the server', () => {
     TestBed.inject(EcommerceProductsService).list(7,2,3,'Red',{minPrice:'0',maxPrice:'100',tags:'1,3',sort:'price-desc'}).subscribe();
     const request = TestBed.inject(HttpTestingController).expectOne(value => value.url === '/api/ecommerce/products');

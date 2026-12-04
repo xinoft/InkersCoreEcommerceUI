@@ -1,0 +1,4 @@
+:host { display: block; }
+.recent-status { padding: 16px; margin: 0; color: var(--color-body, #777); }
+.recent-product-row + .recent-product-row { border-top: 1px solid #eee; padding-top: 24px; margin-top: 24px; }
+.recent-image { display: block; aspect-ratio: 1184 / 928; overflow: hidden; border-radius: inherit; }

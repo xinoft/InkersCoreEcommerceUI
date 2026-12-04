@@ -1,11 +1,12 @@
 import { ComparisonItem, ComparisonRow } from '../../shared/models/product-comparison';
 import { StorefrontProduct } from '../../shared/models/storefront-product';
+import { stockWarning } from '../../shared/models/stock-warning';
 
 /** Builds comparable rows from saved catalogue fields, leaving unknown values explicitly blank. */
-export function comparisonRows(items: ComparisonItem[]): ComparisonRow[] {
+export function comparisonRows(items: ComparisonItem[], showWarnings = false): ComparisonRow[] {
   const fields: [string, string, (product: StorefrontProduct) => string][] = [
     ['sku', 'SKU', product => product.code],
-    ['stock', 'Availability', product => product.stockCount > 0 ? product.stockCount + ' in stock' : 'Out of stock'],
+    ['stock', 'Availability', product => stockWarning(product.stockCount, showWarnings)?.label ?? ''],
     ['category', 'Category', product => product.categories.map(category => category.name).join(', ')],
     ['colour', 'Colour', product => product.colour ?? ''],
     ['size', 'Size', product => product.size ?? ''],

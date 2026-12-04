@@ -14,5 +14,7 @@
 <div class="address-grid">@for (row of rows(); track row.id) { <article class="address-card" [class.address-card-default]="defaultId() === row.id"><div class="address-card-heading"><h2 class="h6">{{row.name}}</h2>@if (defaultId() === row.id) { <span class="address-default-badge"><i class="fa-solid fa-check"></i> Default</span> }</div><p>{{row.phone}}</p><p>{{row.line1}} {{row.line2}} {{row.line3}}<br>{{row.cityName}} {{row.stateName}} {{row.countryName}} {{row.pincode}}</p><div class="address-actions"><button class="rbt-btn rbt-btn-border rbt-btn-sm" [disabled]="busy()" (click)="editing.set(row)">Edit</button><button class="rbt-btn rbt-btn-border rbt-btn-sm" [disabled]="busy()" (click)="change(row,true)">Remove</button>@if (defaultId() !== row.id) { <button class="rbt-btn rbt-btn-sm" [disabled]="busy()" (click)="change(row)">Set as default</button> }</div></article> }</div>
 }
 }
-</div></section></div></div></main><app-login></app-login>
+</div></section></div></div></main>
+<app-footer></app-footer>
+<app-login></app-login>
 

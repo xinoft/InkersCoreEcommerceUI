@@ -13,7 +13,16 @@
 .detail-no-image i { font-size:48px; }
 .detail-colour { display:inline-block; width:24px; height:24px; border:1px solid var(--color-gray-200); border-radius:50%; vertical-align:middle; margin:0 8px; }
 .detail-live-attributes strong { margin-right:8px; }
-.detail-description { overflow-wrap:anywhere; margin-bottom:24px; }
+.detail-short-description { overflow-wrap:anywhere; white-space:pre-line; margin:0; }
+.detail-short-description + .detail-full-description { margin-top:24px; }
+.detail-description { overflow-wrap:anywhere; }
+.detail-specifications { margin:0; }
+.detail-specifications .rbt-single-specification { display:grid; grid-template-columns:minmax(0, 30%) minmax(0, 1fr); gap:12px; align-items:center; padding-bottom:12px; margin-bottom:12px; }
+.detail-specifications .rbt-single-specification:last-child { padding-bottom:0; margin-bottom:0; }
+.detail-specifications dt,.detail-specifications dd { margin:0; overflow-wrap:anywhere; }
+.detail-specifications dd { display:flex; align-items:center; gap:8px; }
+.specification-swatch { width:18px; height:18px; border-radius:50%; border:1px solid var(--color-gray-200,#ddd); flex-shrink:0; }
+@media(max-width:575px) { .detail-specifications .rbt-single-specification { grid-template-columns:minmax(0, 40%) minmax(0, 1fr); } }
 .product-btn-grp app-add-to-cart { width:100%; }
 @media(max-width:991px) { .detail-thumbnails { flex-direction:row; margin-top:16px; } .detail-thumbnails button { width:80px; flex-shrink:0; } }
 /* Use the same folder silhouettes as the supplied theme, without a second slider owning Angular media state. */
@@ -29,7 +38,7 @@
 .detail-gallery .rbt-product-single-img { margin:0; padding:0; align-items:start; }
 .detail-gallery .detail-main-media img,.detail-gallery .detail-main-media video { display:block; max-width:100%; }
 .rbt-single-product-content { min-width:0; }
-.rbt-single-product-content .detail-product-title { font-size:var(--h2); line-height:1.25; overflow-wrap:anywhere; }
+.rbt-single-product-content .detail-product-title { font-size:var(--h2); line-height:1.25; overflow-wrap:anywhere; margin-bottom:0; }
 @media(max-width:991px) {
   .detail-gallery.rbt-single-product-media-area { grid-template-columns:minmax(0,1fr); gap:16px!important; }
   .detail-gallery > div:first-child { order:1!important; }
@@ -51,9 +60,9 @@
 .detail-gallery .detail-main-media { aspect-ratio:536 / 412; }
 .detail-gallery .detail-thumbnails .rbt-thumb-img-sm { aspect-ratio:88 / 68; }
 /* Live family controls remain independent of the demo variation plugin. */
-.variant-field { margin-top:20px; }
-.variant-swatches,.variant-sizes { display:flex;flex-wrap:wrap;gap:10px;margin-top:10px; }
-.variant-swatches a { display:grid;place-items:center;width:42px;height:42px;border:2px solid #e5e5e5;border-radius:50%;padding:5px; }
+.variant-field { display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; margin-top:12px; }
+.variant-swatches,.variant-sizes { display:flex;flex-wrap:wrap;gap:8px;margin:0; }
+.variant-swatches a { display:grid;place-items:center;width:32px;height:32px;border:2px solid #e5e5e5;border-radius:50%;padding:3px; }
 .variant-swatches span { width:100%;height:100%;border-radius:50%;border:1px solid #ddd; }
 .variant-sizes a { min-width:44px;text-align:center;padding:6px 14px;border:2px solid #e5e5e5;border-radius:24px; }
 .variant-swatches a.selected,.variant-sizes a.selected { border-color:var(--color-primary,#435cda);background:#eef1ff; }
@@ -61,9 +70,19 @@
 /* Keep custom attribute groups compact while preserving comfortable mobile targets. */
 .variant-custom-field { margin-top:12px; }
 .variant-custom-field strong { font-size:15px;line-height:1.3; }
-.variant-custom-field .variant-sizes { margin-top:5px;gap:7px; }
+.variant-custom-field .variant-sizes { gap:7px; }
 .variant-custom-field .variant-sizes a { display:inline-flex;align-items:center;justify-content:center;min-height:32px;min-width:38px;padding:2px 11px;font-size:14px;line-height:1.4; }
 @media(max-width:600px) { .variant-custom-field .variant-sizes a { min-height:36px; } }
 
 /* Keep actual ratings and the saved return window visible without the demo vertical ticker. */
-.product-rating-policy{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px}.product-return-policy{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--color-body,#666)}
+.product-rating-policy{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px}.product-return-policy{display:inline-flex;align-items:center;gap:8px;font-size:14px;line-height:1.5;color:var(--color-body,#666)}
+.product-sku-row .prd-id-text p { line-height:1.4; }
+.detail-stock-warning { margin-top:12px; }
+
+/* Both panels share the same scroll boundary. The taller panel determines the row height,
+   leaving only the shorter one room to stick, even when tabs or recent items change height. */
+@media(min-width:1200px) {
+  .detail-tab-panels { align-items:flex-start; }
+  .detail-tab-panel { position:sticky; top:96px; align-self:flex-start; min-width:0; }
+  .detail-tab-panel > .rbt-tab { width:100%; min-width:0; }
+}

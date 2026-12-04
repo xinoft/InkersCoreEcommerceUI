@@ -1,13 +1,15 @@
 import { ProductActivityService } from '../../shared/services/product-activity.service';
 import { variantChoices } from './variant-selection';
+import { productSpecifications } from './product-specifications';
 import { Component, ChangeDetectionStrategy, computed, inject, signal, afterRenderEffect, DestroyRef, ElementRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpErrorResponse } from '@angular/common/http';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { offerCountdown } from './offer-countdown';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { concat, timer, catchError, combineLatest, distinctUntilChanged, map, Observable, of, interval, startWith, Subject, switchMap } from 'rxjs';
+import { concat, timer, catchError, combineLatest, distinctUntilChanged, map, Observable, of, interval, startWith, Subject, switchMap, tap } from 'rxjs';
 import { EcommerceProductsService } from '../../shared/services/ecommerce-products.service';
+import { RecentlyViewedService } from '../../shared/services/recently-viewed.service';
 import { StorefrontProduct, StorefrontProductFile, ProductVariant } from '../../shared/models/storefront-product';
 import { TemplateRuntimeService } from '../../shared/services/template-runtime.service';
 import { TemplatePage } from '../template-page';
@@ -20,6 +22,8 @@ type DetailState = {product:StorefrontProduct|null;message:string;loading:boolea
 export class ProductDetailsComponent extends TemplatePage {
   readonly reviewSummary = signal<{enabled:boolean|null;count:number;average:number}>({enabled:null,count:0,average:0});
   private readonly products = inject(EcommerceProductsService);
+  private readonly recentViews = inject(RecentlyViewedService);
+  private lastViewedProductId: number | null = null;
   private readonly refresh = new Subject<void>();
   private readonly now = signal(Date.now());
   private refreshedDeadline = '';
@@ -37,6 +41,7 @@ export class ProductDetailsComponent extends TemplatePage {
   readonly media = computed(() => (this.state().product?.files || []).filter(file => this.supported(file) && !this.failedUrls().has(file.url))
     .sort((a,b) => Number(b.isDefault)-Number(a.isDefault) || a.id-b.id));
   readonly selectedMedia = computed(() => this.media().find(file => file.url === this.selectedUrl()) || this.media()[0] || null);
+  readonly specifications = computed(() => productSpecifications(this.state().product));
   /** Calculates savings from the effective offer price, including active dated offers. */
   readonly discountLabel = computed(() => {
     const product = this.state().product;
@@ -120,10 +125,17 @@ export class ProductDetailsComponent extends TemplatePage {
     if (!value || !/^\d+$/.test(value) || !Number.isSafeInteger(id) || id <= 0)
       return of({product:null,message:'Select a product from the product listing.',loading:false});
     return this.products.get(id).pipe(
+      tap(product => this.recordView(product.id)),
       map(product => ({product,message:'',loading:false})),
       catchError((error:HttpErrorResponse) => of({product:null,message:this.errorMessage(error),loading:false})),
       startWith({product:null,message:'Loading product…',loading:true}),
     );
+  }
+  /** Records only successful navigations, never automatic offer-price refreshes. */
+  private recordView(id: number): void {
+    if (this.lastViewedProductId === id) return;
+    this.lastViewedProductId = id;
+    this.recentViews.record(id);
   }
   /** Distinguishes unavailable products from transient loading failures. */
   private errorMessage(error:HttpErrorResponse): string {

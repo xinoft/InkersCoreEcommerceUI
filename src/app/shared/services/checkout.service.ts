@@ -13,8 +13,9 @@ export class CheckoutService {
     const result = await firstValueFrom(this.http.get<{ addresses: DeliveryAddress[]; defaultId?: number | null; csrfToken: string }>(this.base + '/addresses').pipe(timeout(15000)));
     this.csrf = result.csrfToken; this.defaultAddressId = result.defaultId ?? null; return result.addresses;
   }
-  async quote(): Promise<CheckoutQuote> {
-    const result = await firstValueFrom(this.http.get<{ quote: CheckoutQuote; csrfToken: string }>(this.base).pipe(timeout(15000)));
+  async quote(addressId?: number | null): Promise<CheckoutQuote> {
+    const params: Record<string, string> = addressId == null ? {} : { addressId: String(addressId) };
+    const result = await firstValueFrom(this.http.get<{ quote: CheckoutQuote; csrfToken: string }>(this.base, { params }).pipe(timeout(15000)));
     this.csrf = result.csrfToken; return result.quote;
   }
   async addAddress(address: NewDeliveryAddress): Promise<DeliveryAddress> {

@@ -1,7 +1,9 @@
 @if (product(); as item) {
 <div class="quick-layout" [attr.aria-busy]="quick.state().loading">
   <div class="quick-gallery">
-    <div class="quick-main rbt-bg-color-default radius-16" tabindex="0" role="group" aria-label="Product image gallery" (keydown.arrowleft)="moveImage(-1); $event.preventDefault()" (keydown.arrowright)="moveImage(1); $event.preventDefault()"><img [src]="image()" [alt]="item.name" (error)="imageFailed($event)">
+    <div class="quick-main rbt-bg-color-default radius-16" tabindex="0" role="group" aria-label="Product image gallery" (keydown.arrowleft)="moveImage(-1); $event.preventDefault()" (keydown.arrowright)="moveImage(1); $event.preventDefault()">
+      @if (image(); as url) {<img [src]="url" [alt]="item.name" (error)="imageFailed($event)">}
+      @else {<div class="quick-no-image"><i class="fa-regular fa-image" aria-hidden="true"></i><span>No image available</span></div>}
       @if (images().length > 1) {
         <button type="button" class="quick-image-arrow quick-image-prev rbt-round-btn" aria-label="Previous product image" (click)="moveImage(-1)"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
         <button type="button" class="quick-image-arrow quick-image-next rbt-round-btn" aria-label="Next product image" (click)="moveImage(1)"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
@@ -14,27 +16,27 @@
   </div>
   <div class="quick-details">
     @if (quick.state().error) {<p class="quick-notice" role="status">{{ quick.state().error }}</p>}
-    <div class="rbt-card-subtitle rbt-card-catagories-text">@for (category of item.categories; track category.id; let last = $last) {<a routerLink="/products" [queryParams]="{categoryId:category.id}" data-bs-dismiss="modal">{{ category.name }}</a>{{ last ? '' : ', ' }}}</div>
+    @if (item.categories.length) {<div class="rbt-card-subtitle rbt-card-catagories-text">@for (category of item.categories; track category.id; let last = $last) {<a routerLink="/products" [queryParams]="{categoryId:category.id}" data-bs-dismiss="modal">{{ category.name }}</a>{{ last ? '' : ', ' }}}</div>}
     <h2 class="quick-title"><a routerLink="/product-details" [queryParams]="{productId:item.id}" data-bs-dismiss="modal">{{ item.name }}</a></h2>
-    <p class="quick-description">{{ item.shortDescription || 'Discover quality, comfort and style for everyday use.' }}</p>
+    @if (item.shortDescription?.trim()) {<p class="quick-description">{{ item.shortDescription }}</p>}
     <div class="quick-price-row"><app-product-price [product]="item" />@if (saving() > 0) {<span class="quick-save">SAVE {{ saving() }}%</span>}<span class="quick-sku"><strong>SKU:</strong> {{ item.code }}</span></div>
-    <div class="quick-rating">@if(item.reviewsEnabled){<app-product-rating [average]="item.averageRating??0" [count]="item.reviewCount??0" />}<span class="quick-stock">{{ item.stockCount > 0 ? item.stockCount + ' IN STOCK' : 'OUT OF STOCK' }}</span></div>
-    <div class="quick-demo"><strong>Brand:</strong><img src="assets/images/icons/small-brand/sm-brand-b-01.webp" alt="Demo brand" (error)="$any($event.target).style.display='none'"><span>All Europe</span><i class="fa-solid fa-badge-check"></i><span>Verified</span></div>
-    <div class="quick-viewers"><i class="fa-regular fa-eye"></i> 20 people are viewing this</div>
-    @if (choices('colour').length) {<div class="quick-option"><strong>Colour: {{ item.colour || 'No selection' }}</strong><div class="quick-choices">@for (variant of choices('colour'); track variant.id) {<a routerLink="/product-details" [queryParams]="{productId:variant.id}" data-bs-dismiss="modal" class="quick-swatch" [class.selected]="variant.colour === item.colour" [style.background-color]="variant.colour" [attr.aria-label]="'Colour ' + variant.colour" [title]="variant.name"></a>}</div></div>}
+    <div class="quick-rating">@if(item.reviewsEnabled){<app-product-rating [average]="item.averageRating??0" [count]="item.reviewCount??0" />}<app-stock-warning [stockCount]="item.stockCount" /></div>
+    @if (viewers(); as activity) {<div class="quick-viewers"><i class="fa-regular fa-eye" aria-hidden="true"></i> {{ activity.viewerCount }} {{ activity.viewerCount === 1 ? 'person viewed' : 'people viewed' }} this in the last {{ activity.viewerWindowMinutes }} minutes</div>}
+    @if (choices('colour').length) {<div class="quick-option"><strong>Colour:</strong><div class="quick-choices">@for (variant of choices('colour'); track variant.id) {<a routerLink="/product-details" [queryParams]="{productId:variant.id}" data-bs-dismiss="modal" class="quick-swatch" [class.selected]="variant.colour === item.colour" [style.background-color]="variant.colour" [attr.aria-label]="'Colour option: ' + variant.name" [title]="variant.name"></a>}</div></div>}
     @if (choices('size').length) {<div class="quick-option"><strong>Size: {{ item.size || 'No selection' }}</strong><div class="quick-choices">@for (variant of choices('size'); track variant.id) {<a routerLink="/product-details" [queryParams]="{productId:variant.id}" data-bs-dismiss="modal" class="quick-chip" [class.selected]="variant.size === item.size">{{ variant.size }}</a>}</div></div>}
     @for (attribute of item.customAttributes || []; track attribute.attributeId) {<div class="quick-option"><strong>{{ attribute.name }}: {{ attribute.value }}</strong><div class="quick-choices">@for (variant of choices('attribute:' + attribute.attributeId); track variant.id) {<a routerLink="/product-details" [queryParams]="{productId:variant.id}" data-bs-dismiss="modal" class="quick-chip" [class.selected]="variant.id === item.id">@for (value of variant.customAttributes || []; track value.attributeId) {@if (value.attributeId === attribute.attributeId) {{{ value.value }}}}</a>}</div></div>}
     @if (item.unit) {<p><strong>Unit:</strong> {{ item.unit }}</p>}
     @for (dimension of item.dimensions || []; track $index) {<p>{{ dimension.dimensionType }}: {{ dimension.measurementValue }} {{ dimension.dimensionUnit }}</p>}
     @if (item.tags?.length) {<div class="quick-choices">@for (tag of item.tags; track tag.id) {<span class="quick-chip"><i [class]="tag.icon"></i> {{ tag.name }}</span>}</div>}
-    <div class="quick-option quick-demo"><strong>Style:</strong><span class="quick-chip selected">Classic</span><span class="quick-chip">Everyday</span></div>
-    @if (item.isReturnEligible && item.returnDays) {<p><i class="fa-regular fa-rotate-left"></i> {{ item.returnDays }} Days Return Policy</p>}
+    @if (item.isReturnEligible && item.returnDays) {<p><i class="fa-regular fa-rotate-left" aria-hidden="true"></i> {{ item.returnDays }} {{item.returnDays === 1 ? 'Day' : 'Days'}} Return Policy</p>}
+    @if (item.isFreeDeliveryEnabled) {<p class="quick-delivery"><i class="fa-solid fa-truck" aria-hidden="true"></i> Free delivery</p>}
     @if (item.scheduledOfferEndsAt) {<p><strong>Offer ends:</strong> {{ item.scheduledOfferEndsAt | date:'medium' }}</p>}
-    @if (item.fullDescription) {<details><summary>Description</summary><div [innerHTML]="item.fullDescription"></div></details>}
-    <div class="quick-purchase"><app-add-to-cart [product]="item" [detailStyle]="true" /></div>
-    <app-comparison-button [product]="item" variant="link" label="Compare Product" />
-    <a class="quick-full" routerLink="/product-details" [queryParams]="{productId:item.id}" data-bs-dismiss="modal">View full product details <i class="fa-regular fa-arrow-right"></i></a>
-    <p class="quick-footnote">Free shipping · Quality support · Secure shopping</p>
+    @if (item.fullDescription?.trim()) {<details class="quick-full-description"><summary>Description</summary><div [innerHTML]="item.fullDescription"></div></details>}
+    <div class="quick-purchase"><app-add-to-cart class="quick-view-action" [product]="item" [detailStyle]="true" /></div>
+    <div class="quick-links">
+      <app-comparison-button [product]="item" variant="link" label="Compare Product" />
+      <a class="quick-full" routerLink="/product-details" [queryParams]="{productId:item.id}" data-bs-dismiss="modal">View full product details <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
   </div>
 </div>
 }

@@ -13,6 +13,7 @@ for(const mobile of [false,true]) {
  test('live product component selection and fields: '+(mobile?'mobile':'desktop'),async({page})=>{
   if(mobile) await page.setViewportSize({width:390,height:844});
   await page.route('**/api/ecommerce/categories',route=>route.fulfill({json:categories}));
+  await page.route('**/api/ecommerce/stock-warning',route=>route.fulfill({json:{isEnabled:true}}));
   await page.route('**/api/ecommerce/products*',route=>{
    expect(route.request().headers()['authorization']).toBeUndefined();
    const categoryId=Number(new URL(route.request().url()).searchParams.get('categoryId'))||null;
@@ -25,9 +26,11 @@ for(const mobile of [false,true]) {
   await expect(catalog.locator('[data-product-id]')).toHaveCount(2);
   await expect(catalog).toContainText('including subcategories');
   await expect(catalog).toContainText('CODE-1');
-  await expect(catalog).toContainText('5 in Stock');
+  await expect(catalog.locator('.stock-warning-badge.low')).toHaveText('5 stocks left');
   await expect(catalog).toContainText('Out of stock');
   const card=catalog.locator('[data-product-id="1"]');
+  await expect(card.locator('.catalog-title a')).toHaveAttribute('title','Parent product');
+  expect(await card.locator('.catalog-title a').evaluate(element => getComputedStyle(element).textOverflow)).toBe('ellipsis');
   await expect(card.locator('.rbt-product-badge')).toHaveCount(2);
   await expect(card.locator('.rbt-product-badge')).toHaveText(['New','Best Sellers']);
   await expect(catalog.locator('[data-product-id="2"] .rbt-product-badge')).toHaveCount(0);
@@ -93,3 +96,46 @@ test('catalog cards show assigned tags and original template quick actions',asyn
 });
 
 test.beforeEach(async ({page}) => { await mockCart(page, products); });
+
+for (const viewportHeight of [700, 1800]) {
+  test(`desktop catalogue keeps the sidebar visible while products scroll (${viewportHeight}px high)`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: viewportHeight });
+    await page.route('**/api/ecommerce/categories', route => route.fulfill({ json: categories }));
+    const items = Array.from({ length: 20 }, (_, index) => product(index + 1, `Product ${index + 1}`, 1));
+    await page.route('**/api/ecommerce/products*', route => route.fulfill({ json: { items, totalCount: items.length, page: 1, pageSize: 20 } }));
+    await page.goto('/products');
+    await expect(page.locator('app-product-catalog [data-product-id]')).toHaveCount(20);
+    const sidebar = page.locator('.catalog-sticky-sidebar');
+    await expect(sidebar).toBeVisible();
+    await expect.poll(() => sidebar.evaluate(element => element.style.getPropertyValue('--catalog-sidebar-height'))).not.toBe('');
+
+    const initial = await sidebar.evaluate(element => {
+      const bounds = element.getBoundingClientRect();
+      return { start: bounds.top + window.scrollY, height: bounds.height, offset: Math.min(96, window.innerHeight - bounds.height - 16) };
+    });
+    const firstProduct = page.locator('app-product-catalog [data-product-id]').first();
+    const scrollAndMeasure = async (distance: number) => {
+      await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), initial.start - initial.offset + distance);
+      return { sidebar: (await sidebar.boundingBox())!.y, product: (await firstProduct.boundingBox())!.y };
+    };
+    const first = await scrollAndMeasure(30);
+    const later = await scrollAndMeasure(150);
+    expect(Math.abs(first.sidebar - initial.offset)).toBeLessThan(3);
+    expect(Math.abs(later.sidebar - first.sidebar)).toBeLessThan(3);
+    expect(first.product - later.product).toBeGreaterThan(100);
+
+    const row = page.locator('.catalog-scroll-layout');
+    const footerBoundary = await row.evaluate(element => element.getBoundingClientRect().bottom + window.scrollY);
+    await page.evaluate(y => window.scrollTo({ top: y, behavior: 'instant' }), footerBoundary - 30);
+    expect((await sidebar.boundingBox())!.y + initial.height).toBeLessThanOrEqual((await row.boundingBox())!.y + (await row.boundingBox())!.height + 2);
+  });
+}
+
+test('mobile catalogue keeps the desktop sticky sidebar hidden', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.route('**/api/ecommerce/categories', route => route.fulfill({ json: categories }));
+  await page.route('**/api/ecommerce/products*', route => route.fulfill({ json: { items: products, totalCount: products.length } }));
+  await page.goto('/products');
+  await expect(page.locator('.catalog-sticky-sidebar')).toBeHidden();
+  await expect(page.getByRole('link', { name: 'Show Filter', exact: true })).toBeVisible();
+});

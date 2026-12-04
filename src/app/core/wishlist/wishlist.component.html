@@ -40,7 +40,7 @@
                       @if (line.priceChanged) { <p class="wishlist-price-alert" role="status">Price changed · Saved price: {{ line.savedPrice == null ? 'Unavailable' : (line.savedPrice | currency:'INR') }}</p> }
                     </td>
                     <td class="rbt-product-stock-status">
-                      <div class="rbt-product-badge border-rounded" [class.rbt-product-badge-bg-light-green]="line.product && line.product.stockCount > 0">{{ !line.product ? 'UNAVAILABLE' : line.product.stockCount > 0 ? 'IN STOCK' : 'OUT OF STOCK' }}</div>
+                      @if(line.product; as product){<app-stock-warning [stockCount]="product.stockCount" />}@else{<span>Unavailable</span>}
                     </td>
                     <td><div class="rbt-button-group">@if (line.product; as product) { <app-add-to-cart [product]="product"></app-add-to-cart> }</div></td>
                   </tr>
@@ -53,4 +53,5 @@
     </div>
   </div></div>
 </main>
+<app-footer></app-footer>
 <app-login></app-login>

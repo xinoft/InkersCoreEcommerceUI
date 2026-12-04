@@ -1,0 +1,75 @@
+@if (result(); as sample) {
+  @if (sample.items.length) {
+    <section class="rbt-component-area rbt-section-gap pt--0" [class.rbt-bg-color-gray-light]="!carousel()" [class.rbt-bg-color-white]="carousel()" [attr.aria-label]="heading()">
+      <div class="container">
+        <div class="rbt-fshape-box-outline-style rbt-fshape-box-outline-style-extend-width rbt-product-fshape-box-outline-style" [class.rbt-fshape-box-outline-style-primary-stroke]="carousel()">
+          <div class="row rbt-section-gap2Top pt_sm--100 pt_md--80 pt--0">
+            <div class="col-lg-12 rbt-fshape-row position-relative" [class.fbt-heading-row]="carousel()">
+              <div class="rbt-component-section-title rbt-bg-color-white">
+                <h2 class="rbt-title text-start h4"><span class="rbt-bold--text">{{ heading() }}</span></h2>
+                <span class="rbt-fshape-right-portion">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="52" height="50" viewBox="0 0 52 50" fill="none">
+                    <path d="M51.5337 49.984C-64.8544 49.9977 116.427 49.9764 0.0390625 49.9901C0.0390625 31.262 0.0390625 20.7619 0.0390625 2.03378C11.2391 1.63419 16.5034 4.56468 19.5034 10.5602L30.0034 38.5311C34.0374 47.934 45.4209 49.4481 51.5337 49.984Z" fill="var(--color-white)" />
+                    <path fill-rule="evenodd" clip-rule="evenodd" d="M13.246 1.97519C16.582 3.50685 18.8114 5.90944 20.3979 9.07997L20.4213 9.12681L30.9315 37.1248C33.053 42.053 36.807 44.7979 40.7367 46.3047C44.6934 47.8219 48.798 48.068 51.4731 47.987C51.4731 47.987 51.51 49.2041 51.5337 49.984C48.7087 50.0695 44.3134 49.8162 40.02 48.17C35.7052 46.5155 31.4643 43.4388 29.0842 37.891L29.0751 37.8698C29.0751 37.8698 19.997 12.7279 18.5857 9.92689C17.1743 7.12591 15.2591 5.09828 12.4108 3.79055C8.49554 1.49902 0.0390625 2.03378 0.0390625 2.03378C0.0390625 20.7619 0.0390625 31.262 0.0390625 49.9901L0.0408325 0.0348727C5.70805 -0.16568 9.9493 0.461575 13.246 1.97519Z" [attr.fill]="carousel() ? 'var(--color-primary)' : 'var(--color-brand-100)'"></path>
+                  </svg>
+                </span>
+              </div>
+              @if (carousel()) {
+                <div class="fbt-carousel-navigation" aria-label="Frequently bought together navigation">
+                  <button type="button" class="fbt-carousel-arrow" aria-label="Previous products" [disabled]="!canPrevious()" (click)="move(-1)"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
+                  <button type="button" class="fbt-carousel-arrow" aria-label="Next products" [disabled]="!canNext()" (click)="move(1)"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
+                </div>
+              } @else {
+              <a class="rbt-link position-absolute d-inline-block rbt-text-color-primary rbt-text-medium rbt-gap--8 justify-content-center rbt-btn-link" routerLink="/products">
+                View All Products <i class="fa-sharp fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+              </a>
+              }
+            </div>
+          </div>
+          <div class="rbt-component-area rbt-fshape-box rbt-bg-color-white">
+            <div #carouselTrack [class]="carousel() ? 'fbt-carousel-track' : 'row row--12 mt_dec--24'" (scroll)="carousel() && updateNavigation(carouselTrack)">
+              @for (item of sample.items; track item.product.id) {
+                @let product = item.product;
+                <div [class]="carousel() ? 'fbt-carousel-card' : 'col-xxl-3 col-xl-3 col-lg-4 col-md-6 col-sm-6 col-6 mt--24 similar-product-column'">
+                  <article class="rbt-card rbt-product-card has-hover-box-shadow similar-product-card" [attr.data-product-id]="product.id">
+                    <div class="inner">
+                      <div class="rbt-card-img rbt-bg-color-default similar-product-media">
+                        <a class="similar-product-image" routerLink="/product-details" [queryParams]="{productId: product.id}"><app-comparison-image [product]="product"></app-comparison-image></a>
+                        <app-product-badges [product]="product" />
+                        @if (item.viewerCount > 0) {
+                          <div class="rbt-discount-badge right--corner-style similar-viewer-badge" tabindex="0" [title]="viewerLabel(item.viewerCount, sample.viewerWindowMinutes)" [attr.aria-label]="viewerLabel(item.viewerCount, sample.viewerWindowMinutes)">
+                            <span><i class="fa-regular fa-eye" aria-hidden="true"></i>{{ item.viewerCount }}</span>
+                          </div>
+                        }
+                        <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position listing-overlay-actions">
+                          <button class="rbt-quick-btn listing-overlay-action listing-quick-view" type="button" data-bs-toggle="modal" data-bs-target="#quickviewModal" (click)="quickView.open(product)" aria-label="Quick view" title="Quick view"><i class="fa-regular fa-magnifying-glass-plus" aria-hidden="true"></i></button>
+                          <app-wishlist-button [productId]="product.id" [stacked]="true" />
+                        </div>
+                      </div>
+                      <div class="rbt-card-body">
+                        <div class="rbt-card-subtitle rbt-card-catagories-text">@for (category of product.categories; track category.id; let last = $last) { <a routerLink="/products" [queryParams]="{categoryId: category.id}">{{ category.name }}</a>{{ last ? '' : ', ' }} }</div>
+                        <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{productId: product.id}" [title]="product.name">{{ product.name }}</a></h2>
+                        @if (product.reviewsEnabled || product.isFreeDeliveryEnabled || (product.isReturnEligible && product.returnDays)) {
+                          <div class="rbt-card-rating similar-product-meta">
+                            @if (product.reviewsEnabled) {<app-product-rating [average]="product.averageRating ?? 0" [count]="product.reviewCount ?? 0" />}
+                            @if (product.isFreeDeliveryEnabled) {<span><i class="fa-solid fa-truck" aria-hidden="true"></i> Free delivery</span>}
+                            @if (product.isReturnEligible && product.returnDays) {<span><i class="fa-solid fa-rotate-left" aria-hidden="true"></i> {{ product.returnDays }} {{ product.returnDays === 1 ? 'Day' : 'Days' }} Return Policy</span>}
+                          </div>
+                        }
+                        <div class="pricing-part">
+                          <app-product-price [product]="product" />
+                          <app-stock-warning [stockCount]="product.stockCount" />
+                        </div>
+                        <div class="prd-btn-grp"><app-add-to-cart [product]="product" /><app-comparison-button [product]="product" variant="link" /></div>
+                      </div>
+                    </div>
+                  </article>
+                </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  }
+}

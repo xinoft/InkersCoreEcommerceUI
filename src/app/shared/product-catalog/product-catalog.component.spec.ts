@@ -11,7 +11,7 @@ describe('Listing colour filters', () => {
   const navigate = vi.fn(); const list = vi.fn();
   beforeEach(() => {
     params = new BehaviorSubject(convertToParamMap({categoryId:'7'})); navigate.mockReset(); list.mockReset();
-    list.mockReturnValue(of({items:[],totalCount:0,page:1,pageSize:3,colourCounts:{Red:12,Blue:4},priceCounts:{under25:9}}));
+    list.mockReturnValue(of({items:[],totalCount:0,page:1,pageSize:20,colourCounts:{Red:12,Blue:4},priceCounts:{under25:9}}));
     TestBed.configureTestingModule({declarations:[ProductCatalogComponent],providers:[
       {provide:ActivatedRoute,useValue:{queryParamMap:params}}, {provide:Router,useValue:{navigate}},
       {provide:EcommerceProductsService,useValue:{list,tags:()=>of([{id:1,name:"Featured",icon:"fa-regular fa-truck-fast"}])}},
@@ -24,7 +24,7 @@ describe('Listing colour filters', () => {
     component.chooseTag(1,new Event('click'));
     expect(navigate).toHaveBeenCalledWith([],expect.objectContaining({queryParams:{tags:'1'},queryParamsHandling:'merge'}));
     params.next(convertToParamMap({categoryId:'7',tags:'1'}));
-    expect(list).toHaveBeenLastCalledWith(7,1,3,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:'1',sort:'latest'});
+    expect(list).toHaveBeenLastCalledWith(7,1,20,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:'1',sort:'latest'});
     expect(component.selectedTagOptions().length).toBe(1);
     component.clearTags(new Event('click'));
     expect(navigate).toHaveBeenLastCalledWith([],expect.objectContaining({queryParams:{tags:null},queryParamsHandling:'merge'}));
@@ -33,23 +33,25 @@ describe('Listing colour filters', () => {
     const component = setup(); component.chooseSort('price-desc');
     expect(navigate).toHaveBeenCalledWith([],expect.objectContaining({queryParams:{sort:'price-desc'},queryParamsHandling:'merge'}));
     params.next(convertToParamMap({categoryId:'7',sort:'price-desc'}));
-    expect(list).toHaveBeenLastCalledWith(7,1,3,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'price-desc'});
+    expect(list).toHaveBeenLastCalledWith(7,1,20,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'price-desc'});
     expect(component.selectedSort()).toBe('price-desc');
   });
   it('sends exactly one coherent request for a combined URL filter change', () => {
     setup(); list.mockClear();
     params.next(convertToParamMap({categoryId:'8',colours:'Red',tags:'1',sort:'price-asc',minPrice:'25'}));
     expect(list).toHaveBeenCalledTimes(1);
-    expect(list).toHaveBeenLastCalledWith(8,1,3,'Red',{minPrice:'25',maxPrice:null,priceRanges:null,tags:'1',sort:'price-asc'});
+    expect(list).toHaveBeenLastCalledWith(8,1,20,'Red',{minPrice:'25',maxPrice:null,priceRanges:null,tags:'1',sort:'price-asc'});
     params.next(convertToParamMap({categoryId:'8',colours:'Red',tags:'1',sort:'price-asc',minPrice:'25'}));
     expect(list).toHaveBeenCalledTimes(1);
   });
   it('keeps edited price bounds when changing pages or retrying', () => {
-    list.mockReturnValue(of({items:[],totalCount:9,page:1,pageSize:3}));
+    list.mockReturnValue(of({items:[],totalCount:90,page:1,pageSize:20}));
     const component = setup(); component.minimumPrice.set('123');
     component.goToPage(2,new Event('click')); component.retry();
     expect(component.minimumPrice()).toBe('123');
-    expect(list).toHaveBeenLastCalledWith(7,2,3,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
+    expect(list).toHaveBeenLastCalledWith(7,2,20,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
+    component.changePageSize('30');
+    expect(list).toHaveBeenLastCalledWith(7,1,30,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
   });
   it('shows counts from the full response rather than visible page rows', () => {
     const component = setup(); expect(component.colourCount('Red')).toBe(12); expect(component.colourCount('Blue')).toBe(4); expect(component.colourCount('Green')).toBe(0);
@@ -60,8 +62,8 @@ describe('Listing colour filters', () => {
   });
   it('sends colour selections to server pagination and resets the page', () => {
     const component = setup(); params.next(convertToParamMap({categoryId:'7',colours:'Red,Blue'}));
-    expect(list).toHaveBeenLastCalledWith(7,1,3,'Red,Blue',{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
-    component.changePageSize('2'); expect(list).toHaveBeenLastCalledWith(7,1,2,'Red,Blue',{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
+    expect(list).toHaveBeenLastCalledWith(7,1,20,'Red,Blue',{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
+    component.changePageSize('30'); expect(list).toHaveBeenLastCalledWith(7,1,30,'Red,Blue',{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
   });
   it('keeps the minimum and maximum slider handles in order', () => {
     const component = setup();
@@ -77,7 +79,7 @@ describe('Listing colour filters', () => {
   });
   it('passes URL price selections into server paging and displays counts', () => {
     const component = setup(); params.next(convertToParamMap({categoryId:'7',minPrice:'25',maxPrice:'50'}));
-    expect(list).toHaveBeenLastCalledWith(7,1,3,null,{minPrice:'25',maxPrice:'50',priceRanges:null,tags:null,sort:'latest'});
+    expect(list).toHaveBeenLastCalledWith(7,1,20,null,{minPrice:'25',maxPrice:'50',priceRanges:null,tags:null,sort:'latest'});
     expect(component.minimumPrice()).toBe('25'); expect(component.maximumPrice()).toBe('50'); expect(component.priceCount('under25')).toBe(9);
   });
   it('uses predefined bucket selections and clears manual ranges', () => {
@@ -101,14 +103,17 @@ describe('Catalog pagination requests', () => {
     ]});
     const component = TestBed.runInInjectionContext(() => new ProductCatalogComponent());
     expect(list).toHaveBeenCalledTimes(1);
-    component.changePageSize('1');
-    component.changePageSize('1');
+    expect(component.pageSize()).toBe(20);
+    expect(component.pageSizes).toEqual([20,30]);
+    component.changePageSize('30');
+    component.changePageSize('30');
     expect(list).toHaveBeenCalledTimes(2);
-    expect(list).toHaveBeenLastCalledWith(null,1,1,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
-    component.changePageSize('2');
-    component.changePageSize('2');
+    expect(list).toHaveBeenLastCalledWith(null,1,30,null,{minPrice:null,maxPrice:null,priceRanges:null,tags:null,sort:'latest'});
+    component.changePageSize('20');
+    component.changePageSize('20');
     expect(list).toHaveBeenCalledTimes(3);
     component.changePageSize('99');
+    component.changePageSize('3');
     expect(list).toHaveBeenCalledTimes(3);
   });
 });

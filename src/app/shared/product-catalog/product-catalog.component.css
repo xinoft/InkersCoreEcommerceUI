@@ -1,6 +1,18 @@
 :host { display: contents; }
 .rbt-check-group label { overflow-wrap: anywhere; }
 
+.catalog-scroll-layout { overflow: hidden; }
+
+/* Keep a short sidebar under the header; a tall sidebar scrolls until its bottom
+   is visible. Its column limits the sticky range to the catalogue, above the footer. */
+@media (min-width: 992px) {
+  .catalog-scroll-layout { overflow: clip; align-items: stretch; }
+  .catalog-sticky-sidebar {
+    position: sticky;
+    top: min(96px, calc(100dvh - var(--catalog-sidebar-height, 0px) - 16px));
+  }
+}
+
 .rbt-pagination .disabled{opacity:.4}.rbt-pagination .disabled a{cursor:default}
 .colour-filter-heading{display:flex;align-items:center;justify-content:space-between;width:100%;border:0;background:none;padding:0;text-align:left;color:inherit;font:inherit}.colour-filter-option{display:flex;align-items:center;gap:9px;width:100%;border:0;background:none;padding:7px 0;font-size:15px;text-align:left;color:inherit}.colour-filter-option:disabled{opacity:.45}.colour-filter-dot{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border:1px solid #ddd;border-radius:50%;color:#fff;text-shadow:0 1px 3px #000}.colour-filter-count{margin-left:auto}.colour-filter-more{border:0;border-radius:18px;padding:6px 14px;background:#edf1ff;color:#405bd7;font-size:13px;margin:10px 6px 0 0}.colour-filter-option:focus-visible{outline:2px solid #405bd7;outline-offset:2px}
 .price-filter-option{display:flex;align-items:center;gap:9px;padding:7px 0;font-size:14px;cursor:pointer}.price-filter-option input{position:static!important;opacity:1!important;width:16px;height:16px;appearance:auto}.price-filter-count{margin-left:auto}.price-filter-inputs{display:flex;gap:7px;margin-top:18px}.price-filter-inputs input{min-width:0;width:38%;height:40px;padding:6px 9px}.price-filter-inputs .rbt-btn{height:40px;line-height:40px;padding:0 12px}

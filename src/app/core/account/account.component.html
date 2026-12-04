@@ -8,5 +8,7 @@
 <div class="col-12 col-md-12 col-lg-8 col-xl-9 mt--24"><div class="rbt-profile-content-area"><h1 class="h3">Personal info</h1>
 @if (auth.customer(); as customer) { <dl class="personal-info-grid"><div><dt>First name</dt><dd>{{customer.firstName}}</dd></div><div><dt>Last name</dt><dd>{{customer.lastName}}</dd></div><div><dt>Phone</dt><dd>{{customer.phone || 'Not provided'}}</dd></div><div class="personal-info-email"><dt>Email</dt><dd>{{customer.email}}</dd></div></dl> }
 @else { <button class="rbt-btn" data-bs-toggle="modal" data-bs-target="#signinModal">Sign in</button> }
-</div></div></div></div></main><app-login></app-login>
+</div></div></div></div></main>
+<app-footer></app-footer>
+<app-login></app-login>
 

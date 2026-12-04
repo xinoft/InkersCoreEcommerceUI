@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 import { mockCart } from './mock-cart';
 
 for (const mobile of [false, true]) {
-  test('quick view uses selected product and preserves theme content: ' + (mobile ? 'mobile' : 'desktop'), async ({ page }) => {
+  test('quick view uses real product data and compact purchase controls: ' + (mobile ? 'mobile' : 'desktop'), async ({ page }) => {
     if (mobile) await page.setViewportSize({ width: 390, height: 844 });
     await mockCart(page);
     const product = (id: number) => ({ id, name: 'Saved product ' + id, code: 'SKU-' + id, slug: 'saved-' + id,
@@ -15,8 +15,13 @@ for (const mobile of [false, true]) {
         {id:2,name:'Back',contentType:'image/webp',isDefault:false,url:'/assets/images/product-img/electronics/electronics-bg-trans-01-a-2.webp'}] });
     await page.route('**/api/ecommerce/categories', r => r.fulfill({json:[{id:1,name:'Cotton',children:[]}]}));
     await page.route('**/api/ecommerce/product-tags', r => r.fulfill({json:[]}));
+    await page.route('**/api/ecommerce/stock-warning', r => r.fulfill({json:{isEnabled:true}}));
     await page.route('**/api/ecommerce/products*', r => r.fulfill({json:{items:[product(1),product(2)],totalCount:2}}));
     await page.route('**/api/ecommerce/products/*', r => r.fulfill({json:product(Number(r.request().url().split('/').pop()))}));
+    await page.route('**/api/ecommerce/products/*/activity', r => {
+      const id = Number(new URL(r.request().url()).pathname.split('/').at(-2));
+      return r.fulfill({json:{viewerCount:id===1?7:1,showViewers:id===1,soldQuantity:0,showSales:false,viewerWindowMinutes:5,salesWindowHours:10}});
+    });
     await page.goto('/products');
     const open = async (id: number) => {
       const trigger = page.locator(`app-product-card [data-product-id="${id}"] [data-bs-target="#quickviewModal"]`);
@@ -38,10 +43,14 @@ for (const mobile of [false, true]) {
     await expect(modal).toContainText('SKU-1');
     await expect(modal).toContainText('₹80.00');
     await expect(modal).toContainText('SAVE 20%');
-    await expect(modal).toContainText('7 IN STOCK');
+    await expect(modal.locator('.stock-warning-badge.low')).toHaveText('7 stocks left');
     await expect(modal.getByLabel('Product rating',{exact:true})).toHaveAttribute('title','3.5 out of 5 stars · 2 reviews');
     await expect(modal).toContainText('RAM: 6 GB');
-    await expect(modal).toContainText('20 people are viewing this');
+    await expect(modal).toContainText('7 people viewed this in the last 5 minutes');
+    await expect(modal.locator('.quick-demo')).toHaveCount(0);
+    const quantity = await modal.locator('.quick-view-action .rbt-qty-area').boundingBox();
+    const add = await modal.locator('.quick-view-action > button').boundingBox();
+    expect(quantity && add && Math.abs(quantity.y - add.y)).toBeLessThan(3);
     await expect(modal.locator('.quick-swatch')).toHaveCount(2);
     await expect(modal.locator('.quick-thumbnails button')).toHaveCount(2);
     await modal.getByRole('button',{name:'Next product image',exact:true}).click();
@@ -61,7 +70,8 @@ for (const mobile of [false, true]) {
     await expect(modal).toBeHidden();
     await open(2);
     await expect(modal.locator('.quick-title')).toHaveText('Saved product 2');
-    await expect(modal).toContainText('OUT OF STOCK');
+    await expect(modal.locator('.stock-warning-badge.unavailable')).toHaveText('Out of stock');
+    await expect(modal.locator('.quick-viewers')).toHaveCount(0);
     await expect(modal.getByLabel('Product rating',{exact:true})).toHaveAttribute('title','No reviews yet');
     await expect(modal.locator('.rating-count')).toHaveText('(0)');
     await expect(modal.getByRole('button',{name:'Out of stock'})).toBeDisabled();

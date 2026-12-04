@@ -111,66 +111,38 @@
                                 <i class="fa-solid fa-xmark"></i>
                             </a>
                         </div>
-                        <div class="mt--16">@for (category of product.categories; track category.id) {<a routerLink="/products" [queryParams]="{categoryId:category.id}" class="rbt-card-subtitle rbt-card-catagories-text">{{category.name}}</a> }</div>
-                        <h1 class="rbt-card-title h2 mt--12 detail-product-title">{{product.name}}</h1>
-                        <p class="description-text b2 mt--16">{{product.shortDescription || "At vero eos et accusamus et iusto dignissimos ducimus blanditiis praesentium voluptatu atque..."}}</p>
-                        <div class="rbt-info-wrapper d-flex justify-content-between mt--16">
+                        @if (product.categories.length) {
+                            <div class="mt--8">@for (category of product.categories; track category.id) {<a routerLink="/products" [queryParams]="{categoryId:category.id}" class="rbt-card-subtitle rbt-card-catagories-text">{{category.name}}</a> }</div>
+                        }
+                        <h1 class="rbt-card-title h2 mt--8 detail-product-title">{{product.name}}</h1>
+                        @if (product.shortDescription?.trim()) {
+                            <p class="description-text b2 mt--8">{{ product.shortDescription }}</p>
+                        }
+                        <div class="rbt-info-wrapper d-flex mt--12 detail-price-row">
                             <div class="rbt-store-price-1">
                                 <div class="pricing-part mt--0 detail-live-price"><app-product-price [product]="product"></app-product-price>@if (discountLabel(); as label) {<span class="rbt-offer-badge rbt-offer-badge-md">{{label}}</span>}</div>
                             </div>
-                            <div class="rbt-quick-access-banner-action-btn d-flex align-items-center">
-                                <button class="rbt-btn rbt-btn-xs rbt-btn-secondary d-flex align-items-center"
-                                    data-bs-toggle="modal" data-bs-target="#findstoreModal">
-                                    <i class="fa-regular fa-location-dot mr--4"></i> Find A Near Store
-                                </button>
-                            </div>
                         </div>
-                        @if(reviewSummary().enabled || (product.isReturnEligible && product.returnDays && product.returnDays > 0)) {
-                          <div class="product-rating-policy rbt-info-wrapper mt--24">
+                        @if(reviewSummary().enabled || product.isFreeDeliveryEnabled || (product.isReturnEligible && product.returnDays && product.returnDays > 0)) {
+                          <div class="product-rating-policy rbt-info-wrapper mt--12">
                             @if(reviewSummary().enabled) {<app-product-rating [average]="reviewSummary().average" [count]="reviewSummary().count"></app-product-rating>}
+                            @if(product.isFreeDeliveryEnabled){<span class="product-return-policy"><i class="fa-solid fa-truck" aria-hidden="true"></i> Free delivery</span>}
                             @if(product.isReturnEligible && product.returnDays && product.returnDays > 0) {
                               <span class="product-return-policy"><i class="fa-solid fa-rotate-left" aria-hidden="true"></i>{{product.returnDays}} {{product.returnDays === 1 ? 'Day' : 'Days'}} Return Policy</span>
                             }
                           </div>
                         }
-                        <div class="rbt-info-wrapper d-flex mt--12">
+                        <div class="rbt-info-wrapper d-flex mt--12 product-sku-row">
                             <div class="prd-info-section">
                                 <div class="prd-id-text">
                                     <p class="text-bold">SKU:</p>
                                     <p>{{product.code}}</p>
                                 </div>
                             </div>
-                            <div class="prd-info-section has-left-separator">
-                                <div class="prd-id-text">
-                                    <p class="text-bold">All Europe</p>
-                                    <a href="#" class="rbt-brand-img tooltips" data-tooltip="All Europe Delivary"
-                                        data-tooltip-position="top"><img
-                                            src="assets/images/icons/small-brand/sm-brand-b-02.webp"
-                                            alt="Small icon Brand"></a>
-                                </div>
-                            </div>
-                            <div class="prd-info-section has-left-separator">
-                                <div class="prd-id-text">
-                                    <p class="text-bold">Verified:</p>
-                                    <span class="rbt-brand-img tooltips" data-tooltip="Verified Product"
-                                        data-tooltip-position="top"><img
-                                            src="assets/images/icons/small-brand/sm-brand-b-03.webp"
-                                            alt="Small icon Brand"></span>
-                                </div>
-                            </div>
-                            <div class="prd-info-section has-left-separator">
-                                <div class="prd-id-text">
-                                    <p class="text-bold">Brand:</p>
-                                    <a href="#" class="rbt-brand-img tooltips" data-tooltip="Product Brand"
-                                        data-tooltip-position="top"><img
-                                            src="assets/images/icons/small-brand/sm-brand-b-01.webp"
-                                            alt="Small icon Brand"></a>
-                                </div>
-                            </div>
                         </div>
                         @if(activity(); as stats) {
 @if(stats.showSales || stats.showViewers) {
-<div class="product-activity rbt-info-wrapper d-flex mt--24 rbt-gap--12 flex-wrap">
+<div class="product-activity rbt-info-wrapper d-flex mt--12 rbt-gap--8 flex-wrap">
 @if(stats.showSales) {<div class="prd-info-section"><span class="rbt-quick-info-tag d-flex align-items-center rbt-gap--8 rbt-flash-animation"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
                                         fill="none">
                                         <path fill-rule="evenodd" clip-rule="evenodd"
@@ -200,8 +172,8 @@
                         <!-- Start Dynamic Color Swatches Area -->
                         <div class="rbt-store-variation-controls detail-live-attributes">
  @if (variantOptions('colour').length) {
- <div class="variant-field"><strong>Colour: {{product.colour || 'Choose a colour'}}</strong><div class="variant-swatches">
- @for (choice of variantOptions('colour'); track choice.id) {<a routerLink="/product-details" [queryParams]="{productId:choice.id}" [title]="choice.colour + (choice.size ? ' / ' + choice.size : '')" [attr.aria-label]="'Colour ' + choice.colour" [attr.aria-current]="choice.colour === product.colour ? 'true' : null" [class.selected]="choice.colour === product.colour"><span [style.backgroundColor]="choice.colour"></span></a>}
+ <div class="variant-field"><strong>Colour:</strong><div class="variant-swatches">
+ @for (choice of variantOptions('colour'); track choice.id) {<a routerLink="/product-details" [queryParams]="{productId:choice.id}" [title]="choice.name" [attr.aria-label]="'Colour option: ' + choice.name" [attr.aria-current]="choice.colour === product.colour ? 'true' : null" [class.selected]="choice.colour === product.colour"><span [style.backgroundColor]="choice.colour"></span></a>}
  </div></div>}
  @if (variantOptions('size').length) {<div class="variant-field"><strong>Size: {{product.size || 'Choose a size'}}</strong><div class="variant-sizes">
  @for (choice of variantOptions('size'); track choice.id) {<a routerLink="/product-details" [queryParams]="{productId:choice.id}" [class.selected]="choice.size === product.size" [attr.aria-current]="choice.size === product.size ? 'true' : null">{{choice.size}}</a>}
@@ -211,8 +183,8 @@
  @for(choice of customAttributeOptions(attribute.attributeId);track choice.id) {
  <a routerLink="/product-details" [queryParams]="{productId:choice.id}" [class.selected]="customAttributeSelected(choice,attribute.attributeId)" [attr.aria-current]="customAttributeSelected(choice,attribute.attributeId) ? 'true' : null" [attr.aria-label]="attribute.name + ': ' + customAttributeValue(choice,attribute.attributeId)">{{customAttributeValue(choice,attribute.attributeId)}}</a>
  }</div></div>}
- @if (product.unit) {<div class="rbt-info-wrapper mt--16"><strong>Unit:</strong> {{product.unit}}</div>}
- @if (product.tags?.length) {<div class="rbt-tag-list rbt-tag-list-rounded mt--16">@for (tag of product.tags; track tag.id) {<a routerLink="/products" [queryParams]="{tags:tag.id}"><i [class]="tag.icon"></i>{{tag.name}}</a>}</div>}
+ @if (product.unit) {<div class="rbt-info-wrapper mt--12"><strong>Unit:</strong> {{product.unit}}</div>}
+ @if (product.tags?.length) {<div class="rbt-tag-list rbt-tag-list-rounded mt--12">@for (tag of product.tags; track tag.id) {<a routerLink="/products" [queryParams]="{tags:tag.id}"><i [class]="tag.icon"></i>{{tag.name}}</a>}</div>}
 </div>
                         <!-- End Dynamic Color Swatches Area -->
 
@@ -247,15 +219,7 @@
                         </div>
 
 }
-                        <div class="rbt-info-wrapper d-block mt--24">
-                            <div class="rbt-prd-qty-area">
-                                <p class="prd-qty-txt"><strong>{{product.stockCount > 0 ? product.stockCount + ' in stock' : 'Out of stock'}}</strong></p>
-                                <div class="progress" role="progressbar" aria-label="Shipping-progress"
-                                    aria-valuenow="50" aria-valuemin="0" aria-valuemax="100">
-                                    <div class="progress-bar w-50"></div>
-                                </div>
-                            </div>
-                        </div>
+                        <app-stock-warning class="detail-stock-warning" [stockCount]="product.stockCount" />
 
                         <div class="product-btn-grp"><app-add-to-cart [product]="product" [detailStyle]="true"></app-add-to-cart></div><div class="prd-btn-grp">
                             <a class="rbt-btn d-block text-center" href="#">Buy Now</a>
@@ -297,8 +261,8 @@
     <!-- Start Single Product Tab Area -->
     <div class="rbt-component-area rbt-section-gap rbt-bg-color-gray-light pt--0">
         <div class="container">
-            <div class="row row--12 mt_dec--24">
-                <div class="col-xl-8 mt--24">
+            <div class="row row--12 mt_dec--24 detail-tab-panels">
+                <div class="col-xl-8 mt--24 detail-tab-panel">
                     <div class="rbt-tab rbt-product-single-details-tab rbt-fshape-tab">
     <div class="rbt-tab-nav-wrapper">
         <ul class="nav nav-tabs" id="rbt-single-productTab" role="tablist">
@@ -407,172 +371,46 @@
     <div class="tab-content">
         <div class="tab-pane fade show active" id="rbt-description" role="tabpanel"
             aria-labelledby="rbt-description-tab">
-            <div class="rbt-product-single-description">@if (product.fullDescription) {<div class="detail-description" [innerHTML]="product.fullDescription"></div>}
-                <h2 class="rbt-block-title h6 mb--0">Immersive visuals</h2>
-                <p class="rbt-block-desc b1 mb--0 mt--12">Quisque varius diam vel metus mattis, id aliquam diam rhoncus.
-                    Proin vitae
-                    magna in dui finibus malesuada et at nulla. Morbi elit ex, viverra vitae ante vel, blandit feugiat
-                    ligula. Fusce
-                    fermentum iaculis nibh, at sodales leo maximus a. Nullam ultricies sodales nunc, in pellentesque
-                    lorem mattis quis.
-                    Cras imperdiet est in nunc tristique lacinia. Nullam aliquam mauris eu accumsan tincidunt.
-                    Suspendisse velit ex,
-                    aliquet vel ornare vel, dignissim a tortor. Morbi ut sapien vitae odio accumsan gravida. Morbi vitae
-                    erat auctor,
-                    eleifend nunc a, lobortis neque. Praesent aliquam dignissim viverra. Maecenas lacus odio, feugiat eu
-                    nunc sit amet,
-                    maximus sagittis dolor. </p>
-                <div class="rbt-block-banner-img mt--32">
-                    <img src="assets/images/product-single/single-prd-banner/single-prd-banner-01.webp"
-                        alt="Ecommerce Product Banner">
-                </div>
-                <p class="rbt-block-desc b1 mb--0 mt--12">Quisque varius diam vel metus mattis, id aliquam diam rhoncus.
-                    Proin vitae magna in dui finibus malesuada et at nulla. Morbi elit ex, viverra vitae ante vel,
-                    blandit feugiat ligula. Fusce fermentum iaculis nibh, at sodales leo maximus a. Nullam ultricies
-                    sodales nunc, in pellentesque lorem mattis quis. Cras imperdiet est in nunc tristique lacinia.
-                    Nullam aliquam mauris eu accumsan tincidunt. Suspendisse velit ex, aliquet vel ornare vel, dignissim
-                    a tortor. Morbi ut sapien vitae odio accumsan gravida. Morbi vitae erat auctor, eleifend nunc a,
-                    lobortis neque. Praesent aliquam dignissim viverra. Maecenas lacus odio, feugiat eu nunc sit amet,
-                    maximus sagittis dolor. </p>
-                <p class="rbt-block-desc b1 mb--0 mt--12">sunt in culpa qui officia deserunt mollit anim id est
-                    laborum.nunc, in pellentesque lorem mattis quis. Cras imperdiet
-                    est in nunc tristique lacinia. Nullam aliquam mauris eu accumsan tincidunt. Suspendisse velit ex,
-                    aliquet vel ornare
-                    vel, dignissim a tortor. Morbi ut sapien vitae odio accumsan gravida. Morbi vitae erat auctor,
-                    eleifend nunc a, lobortis
-                    neque. Praesent aliquam dignissim viverra. Maecenas lacus odio, feugiat eu nunc sit</p>
-                <div class="rbt-block-banner-video mt--32">
-                    <video src="assets/videos/prd-single-dtls-video-01.mp4" muted loop autoplay></video>
-                </div>
-                <div class="rbt-prd-feature-area mt--32">
-                    <div class="row row--12 mt_dec--24 rbt-mobile-row">
-                        <div class="col-lg-4 col-md-4 col-sm-6 col-12 mt--24">
-                            <div class="rbt-prd-feature-card rbt-bg-color-brand-50 rbt-curved-style-box">
-                                <div class="rbt-inner text-center">
-                                    <span class="icon"><i class="fa-regular fa-microphone-lines"></i></span>
-                                    <p class="title b1">Microphone built-in</p>
-                                    <p class="desc b2">Lorem ipsum simply dummy
-                                        text printing typesetting.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4 col-sm-6 col-12 mt--24">
-                            <div class="rbt-prd-feature-card rbt-bg-color-brand-50 rbt-curved-style-box">
-                                <div class="rbt-inner text-center">
-                                    <span class="icon"><i class="fa-regular fa-droplet-slash"></i></span>
-                                    <p class="title b1">Water resistant</p>
-                                    <p class="desc b2">Lorem ipsum simply dummy
-                                        text printing typesetting.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="col-lg-4 col-md-4 col-sm-6 col-12 mt--24">
-                            <div class="rbt-prd-feature-card rbt-bg-color-brand-50 rbt-curved-style-box">
-                                <div class="rbt-inner text-center">
-                                    <span class="icon"><i class="fa-regular fa-battery-bolt"></i></span>
-                                    <p class="title b1">Long lasting battery</p>
-                                    <p class="desc b2">Lorem ipsum simply dummy
-                                        text printing typesetting.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
+            <div class="rbt-product-single-description">
+                @if (product.shortDescription?.trim()) {
+                    <p class="detail-short-description rbt-block-desc b1">{{ product.shortDescription }}</p>
+                }
+                @if (product.fullDescription?.trim()) {
+                    <div class="detail-full-description">
+                        <h2 class="rbt-block-title h6">Full description</h2>
+                        <div class="detail-description" [innerHTML]="product.fullDescription"></div>
                     </div>
-                </div>
-                <p class="rbt-block-desc b1 mb--0 mt--12">Egestas purus a luctus ridiculus ac malesuada arcu a. Euismod
-                    dapibus commodo metus phasellus blandit suspendisse
-                    euismod orci tellus. Habitasse hendrerit dolor euismod varius nisi. Platea praesent nisi ultrices
-                    rhoncus volutpat
-                    nostra. Efficitur dui nec massa nulla nostra nunc massa ornare fermentum. Parturient turpis per
-                    adipiscing vestibulum
-                    donec tincidunt ligula. Purus tristique ut dolor mollis ut cras scelerisque nec. Massa dis mus
-                    senectus tortor ligula.
-                    Ullamcorper molestie placerat bibendum hac aptent volutpat ad laoreet</p>
-                <p class="rbt-block-desc b1 mb--0 mt--12">Scelerisque sociosqu sagittis bibendum quam id;
-                    ultrices placerat adipiscing. Imperdiet egestas ullamcorper cras blandit himenaeos auctor lacus
-                    commodo. Feugiat quisque
-                    nascetur tincidunt duis phasellus, sagittis euismod. Donec nisl senectus risus nullam quisque
-                    vivamus. Dapibus pulvinar
-                    lobortis auctor quam neque. Nibh at maximus taciti mattis rutrum viverra. Dictum ipsum tortor nibh
-                    parturient laoreet
-                    ullamcorper rhoncus tincidunt. At risus aliquam ligula ut vivamus mi sodales volutpat. Cursus
-                    sodales hendrerit donec
-                    efficitur penatibus.</p>
-                <div class="rbt-block-banner-img mt--32">
-                    <img src="assets/images/product-single/single-prd-banner/single-prd-banner-02.webp"
-                        alt="Ecommerce Product Banner">
-                </div>
+                }
+                @if (!product.shortDescription?.trim() && !product.fullDescription?.trim()) {
+                    <p class="rbt-block-desc b1 mb--0">No description available.</p>
+                }
             </div>
         </div>
         <div class="tab-pane fade" id="rbt-specification" role="tabpanel" aria-labelledby="rbt-specification-tab">
-            <div class="rbt-prd-single-specification-info">@if (product.dimensions?.length) {<div class="rbt-single-specification"><label class="b1 title">Dimensions</label><ul class="rbt-specification-list">@for (row of product.dimensions; track row.dimensionType) {<li>{{row.dimensionType | titlecase}}: {{row.measurementValue | number:'1.0-4'}} {{row.dimensionUnit}}</li>}</ul></div>}
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Brand :</label>
-                    <ul class="rbt-specification-list">
-                        <li>Custom acoustic platform delivers powerful, immersive sound</li>
-                        <li>Active Noise Cancelling (ANC) adapts to your personal fit to keep you immersed in the</li>
-                        <li>Transparency mode blends your listening experience with the world around you</li>
-                        <li>Spatial audio for Dolby Atmos surrounds you with sound?</li>
-                        <li>Three new acoustic vents to improve audio precision and gently pressure for a more </li>
-                        <li>IPX4-rated sweat and water resistant earbuds*</li>
-                    </ul>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Design :</label>
-                    <ul class="rbt-specification-list">
-                        <li>One-touch pairing instantly connects with every device in your iCloud accounts</li>
-                        <li>Receive software updates and new features automatically</li>
-                        <li>Industry-leading Class 1 Bluetooth® for extended range and fewer dropouts</li>
-                        <li>Spatial audio for Dolby Atmos surrounds you with sound?</li>
-                        <li>High-quality call performance from upgraded voice-targeting microphones</li>
-                        <li>Spatial audio for Dolby Atmos surrounds you with sound?</li>
-                    </ul>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Alternate names</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">iPad 5</span>
+            @if (specifications().length) {
+            <dl class="rbt-prd-single-specification-info detail-specifications">
+                @for (row of specifications(); track row.id) {
+                    <div class="rbt-single-specification">
+                        <dt class="b1 title">{{ row.label }}</dt>
+                        <dd class="rbt-specification-content">
+                            @if (row.swatch) {
+                                <span class="specification-swatch" [style.backgroundColor]="row.swatch" role="img" aria-label="Product colour"></span>
+                            } @else {
+                              <span class="desc">
+                                @if (row.unit) {
+                                    {{ row.value | number:'1.0-4' }} {{ row.unit }}
+                                } @else {
+                                    {{ row.value }}
+                                }
+                              </span>
+                            }
+                        </dd>
                     </div>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Brand</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">Apple</span>
-                    </div>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Model</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">IPad Air Wi-Fi + Cellular</span>
-                    </div>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Release date</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">September 2013</span>
-                    </div>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Dimensions (mm)</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">240.00 x 169.50 x 7.50</span>
-                    </div>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Weight (g)</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">478.00</span>
-                    </div>
-                </div>
-                <div class="rbt-single-specification">
-                    <label class="b1 title">Battery capacity (mAh)</label>
-                    <div class="rbt-specification-content">
-                        <span class="desc">8820</span>
-                    </div>
-                </div>
-            </div>
+                }
+            </dl>
+            } @else {
+                <p class="rbt-block-desc b1 mb--0">No specifications available.</p>
+            }
         </div>
         <div class="tab-pane fade" id="rbt-reviews" role="tabpanel" aria-labelledby="rbt-reviews-tab">
           <app-product-reviews [productId]="product.id" (summary)="reviewSummary.set($event)"></app-product-reviews>
@@ -678,7 +516,7 @@
     </div>
 </div>
                 </div>
-                <div class="col-xl-4 mt--24 rbt-single-mobile-view-sidebar">
+                <div class="col-xl-4 mt--24 rbt-single-mobile-view-sidebar detail-tab-panel">
                     <div class="rbt-tab rbt-product-single-details-tab rbt-fshape-tab">
     <div class="rbt-tab-nav-wrapper">
         <ul class="nav nav-tabs" id="rbt-product-recomTab" role="tablist">
@@ -735,76 +573,7 @@
     <div class="tab-content">
         <div class="tab-pane fade show active" id="rbt-viewd-prd" role="tabpanel" aria-labelledby="rbt-viewd-prd-tab">
             <div class="rbt-single-prd-viewed-prd-area">
-                <div class="rbt-list-card-box rbt-list-card-box border-0 p-0">
-                    <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
-                        <div class="inner">
-                            <div class="rbt-card-body">
-                                <h2 class="rbt-card-title"><a href="product-single-default.html">GoPro HERO12 Black
-                                        Action Camera</a></h2>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-img rbt-bg-color-default rbt-curved-style-box">
-                                <a href="product-single-default.html"><img
-                                        src="assets/images/product-img/electronics/electronics-bg-trans-04.webp"
-                                        alt="Card Image"></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
-                        <div class="inner">
-                            <div class="rbt-card-body">
-                                <h2 class="rbt-card-title"><a href="product-single-default.html">Nespresso Vertuo Plus
-                                        Coffee Machine</a></h2>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-img rbt-bg-color-default rbt-curved-style-box">
-                                <a href="product-single-default.html"><img
-                                        src="assets/images/product-img/electronics/electronics-bg-trans-02.webp"
-                                        alt="Card Image"></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
-                        <div class="inner">
-                            <div class="rbt-card-body">
-                                <h2 class="rbt-card-title"><a href="product-single-default.html">Fitbit Sense 2 Advanced
-                                        Smartwatch</a></h2>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-img rbt-bg-color-default rbt-curved-style-box">
-                                <a href="product-single-default.html"><img
-                                        src="assets/images/product-img/electronics/electronics-bg-trans-03.webp"
-                                        alt="Card Image"></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="rbt-card rbt-product-card rbt-list-view-variation list-view-md">
-                        <div class="inner">
-                            <div class="rbt-card-body">
-                                <h2 class="rbt-card-title"><a href="product-single-default.html">Bose QuietComfort Ultra
-                                        Earbuds</a></h2>
-                                <div class="pricing-part">
-                                    <del class="price-text">$295.00</del>
-                                    <span class="price-text">$179.98</span>
-                                </div>
-                            </div>
-                            <div class="rbt-card-img rbt-bg-color-default rbt-curved-style-box">
-                                <a href="product-single-default.html"><img
-                                        src="assets/images/product-img/electronics/electronics-bg-trans-01.webp"
-                                        alt="Card Image"></a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <app-recently-viewed [excludeProductId]="product.id"></app-recently-viewed>
             </div>
         </div>
         <div class="tab-pane fade" id="rbt-recom-prd" role="tabpanel" aria-labelledby="rbt-recom-prd-tab">
@@ -890,10 +659,6 @@
         </div>
     </div>
 </div>
-                    <div class="rbt-block-banner-img mt--32">
-                        <img src="assets/images/product-single/single-prd-banner/single-prd-banner-a-01.webp"
-                            alt="Ecommerce Product Banner">
-                    </div>
                 </div>
             </div>
         </div>
@@ -905,902 +670,9 @@
 
 
 
-    <!-- Start Component Area -->
-    <div class="rbt-component-area rbt-section-gap rbt-bg-color-gray-light pt--0">
-        <div class="container">
+    <app-product-similar-items [productId]="product.id"></app-product-similar-items>
 
-            <!-- Start Product Single Component -->
-<div
-    class="rbt-fshape-box-outline-style rbt-fshape-box-outline-style-extend-width rbt-product-fshape-box-outline-style">
-    <div class="row rbt-section-gap2Top pt_sm--100 pt_md--80 pt--0">
-        <div class="col-lg-12 rbt-fshape-row position-relative">
-            <div class="rbt-component-section-title rbt-bg-color-white">
-                <h2 class="rbt-title text-start h4"><span class="rbt-bold--text">Similar items</span></h2>
-                <span class="rbt-fshape-right-portion">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="52" height="50" viewBox="0 0 52 50" fill="none">
-                        <path
-                            d="M51.5337 49.984C-64.8544 49.9977 116.427 49.9764 0.0390625 49.9901C0.0390625 31.262 0.0390625 20.7619 0.0390625 2.03378C11.2391 1.63419 16.5034 4.56468 19.5034 10.5602L30.0034 38.5311C34.0374 47.934 45.4209 49.4481 51.5337 49.984Z"
-                            fill="var(--color-white)" />
-                        <path fill-rule="evenodd" clip-rule="evenodd"
-                            d="M13.246 1.97519C16.582 3.50685 18.8114 5.90944 20.3979 9.07997L20.4213 9.12681L30.9315 37.1248C33.053 42.053 36.807 44.7979 40.7367 46.3047C44.6934 47.8219 48.798 48.068 51.4731 47.987C51.4731 47.987 51.51 49.2041 51.5337 49.984C48.7087 50.0695 44.3134 49.8162 40.02 48.17C35.7052 46.5155 31.4643 43.4388 29.0842 37.891L29.0751 37.8698C29.0751 37.8698 19.997 12.7279 18.5857 9.92689C17.1743 7.12591 15.2591 5.09828 12.4108 3.79055C8.49554 1.49902 0.0390625 2.03378 0.0390625 2.03378C0.0390625 20.7619 0.0390625 31.262 0.0390625 49.9901L0.0408325 0.0348727C5.70805 -0.16568 9.9493 0.461575 13.246 1.97519Z"
-                            fill="var(--color-brand-100)" />
-                    </svg>
-                </span>
-            </div>
-
-            <a class="rbt-link position-absolute d-inline-block rbt-text-color-primary rbt-text-medium rbt-gap--8 justify-content-center rbt-btn-link"
-                href="shop.html">
-                <span class="btn-text">View All Products</span>
-                <span class="btn-icon"><i
-                        class="fa-sharp fa-solid fa-arrow-up-right-from-square rbt-color-primary"></i></span>
-            </a>
-        </div>
-    </div>
-
-    <div class="rbt-component-area rbt-fshape-box rbt-bg-color-white">
-        <!-- Start Card Area -->
-        <div class="row row--12 mt_dec--24">
-            <!-- Start Single Card  -->
-            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-6 col-sm-6 col-6 mt--24">
-                <div class="rbt-card rbt-product-card has-hover-box-shadow">
-                    <div class="inner rbt-scroll-trigger fade_in animation-order-2">
-                        <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                            <a href="product-single-default.html">
-                                <img class="rbt-prd-img"
-                                    src="assets/images/product-img/electronics/electronics-bg-trans-10-a-1.webp"
-                                    alt="Card Image">
-                                <img class="rbt-hover-img"
-                                    src="assets/images/product-img/electronics/electronics-bg-trans-10-a-1-hover.webp"
-                                    alt="Card Image">
-                            </a>
-                            <div class="rbt-badge-wrapper rbt-content-top-left">
-                            </div>
-                            <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                <button class="rbt-search-btn rbt-quick-btn tooltips" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                    data-tooltip-position="left"><i
-                                        class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#wishlistModal"
-                                    data-tooltip="Add to wishlist" data-tooltip-position="left"><i
-                                        class="fa-regular fa-heart"></i></button>
-                            </div>
-                        </div>
-                        <div class="rbt-card-body">
-                            <a href="shop-by-categories.html"
-                                class="rbt-card-subtitle rbt-card-catagories-text">Electronics & Gadgets</a>
-                            <h2 class="rbt-card-title"><a href="product-single-default.html">Ultra-Thin Modern Tech
-                                    Quiet Noise Cancelling Laptop</a></h2>
-                            <div class="rbt-card-rating">
-                                <div class="rbt-text-swiper-container rbt-arrow-vertical">
-                                    <div class="swiper-wrapper">
-                                        <div class="swiper-slide">
-                                            <div class="rbt-text-group"> <span class="icon mr--4"><i
-                                                        class="fa-solid fa-bag-shopping"></i></span>
-                                                90+ Sold Recently
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="rbt-text-group"> <span class="icon mr--4"><i
-                                                        class="fa-solid fa-truck"></i></span>
-                                                Free shipping
-                                            </div>
-                                        </div>
-                                        <div class="swiper-slide">
-                                            <div class="rbt-text-group"> <span class="icon mr--4"><i
-                                                        class="fa-solid fa-rotate-left"></i></span>
-                                                7 Days Return Plicy
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="rbt-verticle-arrow rbt-arrow-prev">
-                                        <i class="fa-regular fa-chevron-up"></i>
-                                    </div>
-                                    <div class="rbt-verticle-arrow rbt-arrow-next">
-                                        <i class="fa-regular fa-chevron-down"></i>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="pricing-part">
-                                <span class="price-text">$50.00 - $179.98</span>
-                                <div
-                                    class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
-                                    9 in Stock</div>
-                            </div>
-                            <div class="prd-btn-grp">
-                                <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon rbt-cart-sidenav-activation"
-                                    href="#"><i class="fa-regular fa-cart-shopping"></i> Add To Cart</a>
-                                <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation"
-                                    href="#"><i class="fa-regular fa-file-plus-minus"></i>Add To Compare</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="prd-details-area rbt-has-show-more">
-                        <div class="wrapper rbt-has-show-more-inner-content">
-                            <ul class="product-details-list">
-                                <li>
-                                    <span class="rbt-bold--text">Brand :</span>
-                                    <span class="text">Sony Corporation Ltd</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Resolution :</span>
-                                    <span class="text">3840×2160</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Release years :</span>
-                                    <span class="text"> Jan 2022</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Motherboard :</span>
-                                    <span class="text"> Samsung</span>
-                                    <span class="text d-block"> ATX, ITX, microATX, Mini-ITX</span>
-                                </li>
-                            </ul>
-                            <ul class="product-details-list shipment-details-list">
-                                <li>
-                                    <span class="icon"><i class="fa-sharp fa-regular fa-truck"></i></span>
-                                    <div class="right-content">
-                                        <span class="rbt-bold--text">Ships :</span>
-                                        <span class="text">2–3 weeks Free Shipping</span>
-                                        <br>
-                                        <a href="#" class="shipment-quick-link rbt-btn-link">Get delivery dates</a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span class="icon"><i class="fa-regular fa-bag-shopping"></i></span>
-                                    <div class="right-content">
-                                        <span class="rbt-bold--text">Pickup :</span>
-                                        <a href="#" class="shipment-quick-link rbt-btn-link">Check Availability</a>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="rbt-show-more-btn-area">
-                            <button class="rbt-show-more-btn">Show More</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Single Card  -->
-
-
-            <!-- Start Single Card  -->
-            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-6 col-sm-6 col-6 mt--24">
-                <div class="rbt-card rbt-product-card has-hover-box-shadow">
-                    <div class="inner rbt-scroll-trigger fade_in animation-order-1">
-                        <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                            <a href="product-single-default.html">
-                                <img class="rbt-prd-img"
-                                    src="assets/images/product-img/electronics/electronics-bg-trans-12-a-1.webp"
-                                    alt="Card Image">
-                                <img class="rbt-hover-img"
-                                    src="assets/images/product-img/electronics/electronics-bg-trans-12-a-1-hover.webp"
-                                    alt="Card Image">
-                            </a>
-                            <div class="rbt-badge-wrapper rbt-content-top-left">
-                                <div class="rbt-product-badge rbt-product-badge-bg-secondary border-rounded">Sale</div>
-                            </div>
-                            <div class="rbt-discount-badge right--corner-style tooltips"
-                                data-tooltip="👁️ 16 People are Watching This Item" data-tooltip-position="bottom">
-                                <span><i class="fa-regular fa-eye"></i>16</span>
-                            </div>
-                            <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                <button class="rbt-search-btn rbt-quick-btn tooltips" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                    data-tooltip-position="left"><i
-                                        class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#wishlistModal"
-                                    data-tooltip="Add to wishlist" data-tooltip-position="left"><i
-                                        class="fa-regular fa-heart"></i></button>
-                            </div>
-                        </div>
-                        <div class="rbt-card-body">
-                            <a href="shop-by-categories.html"
-                                class="rbt-card-subtitle rbt-card-catagories-text">Photography & Outdoor</a>
-                            <h2 class="rbt-card-title"><a href="product-single-default.html">Keurig Polaroid 4K
-                                    Waterproof Smart Action Camera</a></h2>
-                            <div class="rbt-card-rating">
-                                <div class="rbt-text-group"> <span class="icon mr--4"><i
-                                            class="fa-solid fa-truck"></i></span>
-                                    Free shipping
-                                </div>
-                            </div>
-                            <div class="pricing-part">
-                                <del class="price-text">$295.00</del>
-                                <span class="price-text">$179.98</span>
-                                <span class="rbt-offer-badge">-30%</span>
-                                <div
-                                    class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
-                                    12 in Stock</div>
-                            </div>
-                            <div class="prd-btn-grp">
-                                <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon rbt-cart-sidenav-activation"
-                                    href="#"><i class="fa-regular fa-cart-shopping"></i> Add To Cart</a>
-                                <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation"
-                                    href="#"><i class="fa-regular fa-file-plus-minus"></i>Add To Compare</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="prd-details-area rbt-has-show-more">
-                        <div class="wrapper rbt-has-show-more-inner-content">
-                            <ul class="product-details-list">
-                                <li>
-                                    <span class="rbt-bold--text">Brand :</span>
-                                    <span class="text">Sony Corporation Ltd</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Resolution :</span>
-                                    <span class="text">3840×2160</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Release years :</span>
-                                    <span class="text"> Jan 2022</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Motherboard :</span>
-                                    <span class="text"> Samsung</span>
-                                    <span class="text d-block"> ATX, ITX, microATX, Mini-ITX</span>
-                                </li>
-                            </ul>
-                            <ul class="product-details-list shipment-details-list">
-                                <li>
-                                    <span class="icon"><i class="fa-sharp fa-regular fa-truck"></i></span>
-                                    <div class="right-content">
-                                        <span class="rbt-bold--text">Ships :</span>
-                                        <span class="text">2–3 weeks Free Shipping</span>
-                                        <br>
-                                        <a href="#" class="shipment-quick-link rbt-btn-link">Get delivery dates</a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span class="icon"><i class="fa-regular fa-bag-shopping"></i></span>
-                                    <div class="right-content">
-                                        <span class="rbt-bold--text">Pickup :</span>
-                                        <a href="#" class="shipment-quick-link rbt-btn-link">Check Availability</a>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="rbt-show-more-btn-area">
-                            <button class="rbt-show-more-btn">Show More</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Single Card  -->
-
-            <!-- Start Single Card  -->
-            <div class="col-xxl-3 col-xl-3 col-lg-4 col-md-6 col-sm-6 col-6 mt--24">
-                <div class="rbt-card rbt-product-card has-hover-box-shadow">
-                    <div class="inner rbt-scroll-trigger fade_in animation-order-3">
-                        <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                            <a href="product-single-default.html">
-                                <img class="rbt-prd-img"
-                                    src="assets/images/product-img/electronics/electronics-bg-trans-03-a-1.webp"
-                                    alt="Card Image">
-                                <img class="rbt-hover-img"
-                                    src="assets/images/product-img/electronics/electronics-bg-trans-03-a-1-hover.webp"
-                                    alt="Card Image">
-                            </a>
-                            <div class="rbt-discount-badge right--corner-style tooltips"
-                                data-tooltip="👁️ 16 People are Watching This Item" data-tooltip-position="bottom">
-                                <span><i class="fa-regular fa-eye"></i>16</span>
-                            </div>
-                            <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                <button class="rbt-search-btn rbt-quick-btn tooltips" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                    data-tooltip-position="left"><i
-                                        class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                <button class="rbt-wishlisted-btn rbt-quick-btn tooltips" type="button"
-                                    data-bs-toggle="modal" data-bs-target="#wishlistModal"
-                                    data-tooltip="Add to wishlist" data-tooltip-position="left"><i
-                                        class="fa-regular fa-heart"></i></button>
-                            </div>
-                        </div>
-                        <div class="rbt-card-body">
-                            <a href="shop-by-categories.html" class="rbt-card-subtitle rbt-card-catagories-text">Watch &
-                                Music</a>
-                            <h2 class="rbt-card-title"><a href="product-single-default.html">Cubitt Smart Watch CTS
-                                    Waterproof Fitness Tracker Watch PRO</a></h2>
-                            <div class="rbt-card-rating">
-                                <div class="rbt-text-group"> <span class="icon mr--4"><i
-                                            class="fa-solid fa-truck"></i></span>
-                                    Free shipping
-                                </div>
-                            </div>
-                            <div class="pricing-part">
-                                <span class="price-text">$99.98</span>
-                                <div
-                                    class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
-                                    4 in Stock</div>
-                            </div>
-                            <div class="prd-btn-grp">
-                                <button class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon"
-                                    type="button" data-bs-toggle="modal" data-bs-target="#popup-cartModal"><i
-                                        class="fa-regular fa-cart-shopping"></i> Add To Cart</button>
-                                <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation"
-                                    href="#"><i class="fa-regular fa-file-plus-minus"></i>Add To Compare</a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="prd-details-area rbt-has-show-more">
-                        <div class="wrapper rbt-has-show-more-inner-content">
-                            <ul class="product-details-list">
-                                <li>
-                                    <span class="rbt-bold--text">Brand :</span>
-                                    <span class="text">Sony Corporation Ltd</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Resolution :</span>
-                                    <span class="text">3840×2160</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Release years :</span>
-                                    <span class="text"> Jan 2022</span>
-                                </li>
-                                <li>
-                                    <span class="rbt-bold--text">Motherboard :</span>
-                                    <span class="text"> Samsung</span>
-                                    <span class="text d-block"> ATX, ITX, microATX, Mini-ITX</span>
-                                </li>
-                            </ul>
-                            <ul class="product-details-list shipment-details-list">
-                                <li>
-                                    <span class="icon"><i class="fa-sharp fa-regular fa-truck"></i></span>
-                                    <div class="right-content">
-                                        <span class="rbt-bold--text">Ships :</span>
-                                        <span class="text">2–3 weeks Free Shipping</span>
-                                        <br>
-                                        <a href="#" class="shipment-quick-link rbt-btn-link">Get delivery dates</a>
-                                    </div>
-                                </li>
-                                <li>
-                                    <span class="icon"><i class="fa-regular fa-bag-shopping"></i></span>
-                                    <div class="right-content">
-                                        <span class="rbt-bold--text">Pickup :</span>
-                                        <a href="#" class="shipment-quick-link rbt-btn-link">Check Availability</a>
-                                    </div>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="rbt-show-more-btn-area">
-                            <button class="rbt-show-more-btn">Show More</button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Single Card  -->
-
-            <!-- Start Single Card  -->
-            <div class="col-xxl-3 col-xl-3 col-lg-12 col-md-6 col-sm-6 col-6 mt--24">
-                <div class="rbt-card rbt-beta-shop-card rbt-bg-color-primary">
-                    <div class="inner rbt-scroll-trigger fade_in animation-order-4">
-                        <div class="rbt-card-img rbt-bg-color-default">
-                            <a href="#"><img src="assets/images/product-img/beta-shop/shop-beta-img-01.webp"
-                                    alt="Card Image"></a>
-                        </div>
-                        <div class="rbt-card-content">
-                            <h2 class="rbt-card-title h5"><a href="#">Beats Brand is now on <br
-                                        class="d-none d-lg-block"> Unimart Platform</a>
-                            </h2>
-                            <p class="b4 desc rbt-text-medium">Shop Beats Headphones & Earbuds</p>
-                            <a class="rbt-btn rbt-btn-white rbt-btn-sm has-left-icon" href="#">Shop Beats <i
-                                    class="fa-solid fa-arrow-up-right"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Single Card  -->
-
-        </div>
-        <!-- End Card Area -->
-    </div>
-</div>
-<!-- End Product Single Component -->
-
-        </div>
-    </div>
-    <!-- End Component Area -->
-
-    <!-- Start Component Area -->
-<div class="rbt-component-area rbt-section-gap rbt-bg-color-white">
-    <div class="container">
-
-        <div
-            class="rbt-fshape-box-outline-style rbt-fshape-box-outline-style-primary-stroke rbt-fshape-box-outline-style-extend-width rbt-product-fshape-box-outline-style">
-            <div class="row rbt-section-gap2Top pt_sm--100 pt_md--80 pt--0">
-                <div class="col-lg-12">
-                    <div class="rbt-component-section-title rbt-bg-color-white">
-                        <h2 class="rbt-title h4"><span class="rbt-bold--text">Frequently Bought Together</span></h2>
-                        <span class="rbt-fshape-right-portion">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="52" height="50" viewBox="0 0 52 50"
-                                fill="none">
-                                <path
-                                    d="M51.5337 49.984C-64.8544 49.9977 116.427 49.9764 0.0390625 49.9901C0.0390625 31.262 0.0390625 20.7619 0.0390625 2.03378C11.2391 1.63419 16.5034 4.56468 19.5034 10.5602L30.0034 38.5311C34.0374 47.934 45.4209 49.4481 51.5337 49.984Z"
-                                    fill="var(--color-white)" />
-                                <path fill-rule="evenodd" clip-rule="evenodd"
-                                    d="M13.246 1.97519C16.582 3.50685 18.8114 5.90944 20.3979 9.07997L20.4213 9.12681L30.9315 37.1248C33.053 42.053 36.807 44.7979 40.7367 46.3047C44.6934 47.8219 48.798 48.068 51.4731 47.987C51.4731 47.987 51.51 49.2041 51.5337 49.984C48.7087 50.0695 44.3134 49.8162 40.02 48.17C35.7052 46.5155 31.4643 43.4388 29.0842 37.891L29.0751 37.8698C29.0751 37.8698 19.997 12.7279 18.5857 9.92689C17.1743 7.12591 15.2591 5.09828 12.4108 3.79055C8.49554 1.49902 0.0390625 2.03378 0.0390625 2.03378C0.0390625 20.7619 0.0390625 31.262 0.0390625 49.9901L0.0408325 0.0348727C5.70805 -0.16568 9.9493 0.461575 13.246 1.97519Z"
-                                    fill="var(--color-primary)" />
-                            </svg>
-                        </span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="rbt-component-area rbt-fshape-box rbt-bg-color-white">
-                <!-- Start Card Area -->
-                <div class="row row--12">
-
-                    <div class="col-md-12 col-12">
-                        <div
-                            class="rbt-swiper-container-one rbt-fashion-prd-card-activation-2-container rbt-arrow-between rbt-arrow-between-lg-dis">
-                            <div class="swiper rbt-fashion-prd-card-activation-2">
-                                <div class="swiper-wrapper">
-                                    <!-- Start Single Card  -->
-                                    <div class="swiper-slide">
-                                        <div class="rbt-card rbt-product-card">
-                                            <div class="inner rbt-scroll-trigger fade_in animation-order-1">
-                                                <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                                                    <a href="product-single-default.html">
-                                                        <img class="rbt-prd-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-01-a-1.webp"
-                                                            alt="Card Image">
-                                                        <img class="rbt-hover-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-01-a-1-hover.webp"
-                                                            alt="Card Image">
-                                                    </a>
-                                                    <div
-                                                        class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                                        <button class="rbt-search-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                                        <button class="rbt-wishlisted-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#wishlistModal"
-                                                            data-tooltip="Add to wishlist"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-heart"></i></button>
-                                                    </div>
-                                                </div>
-                                                <div class="rbt-card-body">
-                                                    <div class="rbt-color-select-area">
-                                                        <ul class="rbt-switcher-color-list product-switcher-activation">
-                                                            <li class="active"><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#2B2B2B"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-01-a-1.webp"
-                                                                    data-tooltip="Black" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips "
-                                                                    data-switcher-color="#a09fa4"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-01-a-2.webp"
-                                                                    data-tooltip="Red" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#cc999d"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-01-a-3.webp"
-                                                                    data-tooltip="Pink" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                        </ul>
-                                                        <a class="prd-link-text" href="product-single-default.html">+12
-                                                            More Items</a>
-                                                    </div>
-                                                    <a href="shop-by-categories.html"
-                                                        class="rbt-card-subtitle rbt-card-catagories-text">Headphones &
-                                                        Music</a>
-                                                    <h2 class="rbt-card-title"><a
-                                                            href="product-single-default.html">Samsung Quiet Comfort
-                                                            Noise Cancelling Earbuds - Black</a></h2>
-                                                    <div class="rbt-card-rating">
-                                                        <div class="rbt-text-swiper-container rbt-arrow-vertical">
-                                                            <div class="swiper-wrapper">
-                                                                <div class="swiper-slide">
-                                                                    <div class="rbt-text-group"> <span
-                                                                            class="icon mr--4"><i
-                                                                                class="fa-solid fa-bag-shopping"></i></span>
-                                                                        90+ Sold Recently
-                                                                    </div>
-                                                                </div>
-                                                                <div class="swiper-slide">
-                                                                    <div class="rbt-text-group"> <span
-                                                                            class="icon mr--4"><i
-                                                                                class="fa-solid fa-truck"></i></span>
-                                                                        Free shipping
-                                                                    </div>
-                                                                </div>
-                                                                <div class="swiper-slide">
-                                                                    <div class="rbt-text-group"> <span
-                                                                            class="icon mr--4"><i
-                                                                                class="fa-solid fa-rotate-left"></i></span>
-                                                                        7 Days Return Plicy
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="rbt-verticle-arrow rbt-arrow-prev">
-                                                                <i class="fa-regular fa-chevron-up"></i>
-                                                            </div>
-                                                            <div class="rbt-verticle-arrow rbt-arrow-next">
-                                                                <i class="fa-regular fa-chevron-down"></i>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="pricing-part">
-                                                        <del class="price-text">$257.00</del>
-                                                        <span class="price-text">$167.99</span>
-                                                        <span class="rbt-offer-badge">-30%</span>
-                                                        <div
-                                                            class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
-                                                            12 in Stock</div>
-                                                    </div>
-                                                    <div class="rbt-prd-qty-area">
-                                                        <p class="prd-qty-txt">Only <strong>54</strong> pc left</p>
-                                                        <div class="progress" role="progressbar"
-                                                            aria-label="Shipping-progress" aria-valuenow="50"
-                                                            aria-valuemin="0" aria-valuemax="100">
-                                                            <div class="progress-bar w-50"></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="prd-btn-grp">
-                                                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon rbt-cart-sidenav-activation"
-                                                            href="#"><i class="fa-regular fa-cart-shopping"></i> Add To
-                                                            Cart</a>
-                                                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation rbt-compare-bottom-sidenav-activation"
-                                                            href="#"><i class="fa-regular fa-file-plus-minus"></i>Add To
-                                                            Compare</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- End Single Card  -->
-
-                                    <!-- Start Single Card  -->
-                                    <div class="swiper-slide">
-                                        <div class="rbt-card rbt-product-card">
-                                            <div class="inner rbt-scroll-trigger fade_in animation-order-2">
-                                                <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                                                    <a href="product-single-default.html">
-                                                        <img class="rbt-prd-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-04-a-1.webp"
-                                                            alt="Card Image">
-                                                        <img class="rbt-hover-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-04-a-1-hover.webp"
-                                                            alt="Card Image">
-                                                    </a>
-                                                    <div
-                                                        class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                                        <button class="rbt-search-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                                        <button class="rbt-wishlisted-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#wishlistModal"
-                                                            data-tooltip="Add to wishlist"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-heart"></i></button>
-                                                    </div>
-                                                </div>
-                                                <div class="rbt-card-body">
-                                                    <div class="rbt-color-select-area">
-                                                        <ul class="rbt-switcher-color-list product-switcher-activation">
-                                                            <li class="active"><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#bdb6d6"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-04-a-1.webp"
-                                                                    data-tooltip="Purple" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips "
-                                                                    data-switcher-color="#486788"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-04-a-2.webp"
-                                                                    data-tooltip="Blue" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#1a1a1a"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-04-a-3.webp"
-                                                                    data-tooltip="Black" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                        </ul>
-                                                        <a class="prd-link-text" href="product-single-default.html">+12
-                                                            More Items</a>
-                                                    </div>
-                                                    <a href="shop-by-categories.html"
-                                                        class="rbt-card-subtitle rbt-card-catagories-text">Headphones &
-                                                        Music</a>
-                                                    <h2 class="rbt-card-title"><a
-                                                            href="product-single-default.html">Keurig K-Duo Bose Noise
-                                                            Cancelling Headphones 700 </a></h2>
-                                                    <div class="rbt-card-rating">
-                                                        <div class="rbt-text-group"> <span class="icon mr--4"><i
-                                                                    class="fa-solid fa-bag-shopping"></i></span>
-                                                            90+ Sold Recently
-                                                        </div>
-                                                    </div>
-                                                    <div class="pricing-part">
-                                                        <del class="price-text">$195.00</del>
-                                                        <span class="price-text">$179.98</span>
-                                                    </div>
-                                                    <div class="rbt-prd-qty-area">
-                                                        <p class="prd-qty-txt">Only <strong>36</strong> pc left</p>
-                                                        <div class="progress" role="progressbar"
-                                                            aria-label="Shipping-progress" aria-valuenow="50"
-                                                            aria-valuemin="0" aria-valuemax="100">
-                                                            <div class="progress-bar w-50"></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="prd-btn-grp">
-                                                        <button
-                                                            class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon rbt-cart-sidenav-activation"><i
-                                                                class="fa-regular fa-cart-shopping"></i> Add To
-                                                            Cart</button>
-                                                        <button
-                                                            class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#addedcomparisonModal"><i
-                                                                class="fa-regular fa-file-plus-minus"></i>Add To
-                                                            Compare</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- End Single Card  -->
-
-                                    <!-- Start Single Card  -->
-                                    <div class="swiper-slide">
-                                        <div class="rbt-card rbt-product-card">
-                                            <div class="inner rbt-scroll-trigger fade_in animation-order-3">
-                                                <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                                                    <a href="product-single-default.html">
-                                                        <img class="rbt-prd-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1.webp"
-                                                            alt="Card Image">
-                                                        <img class="rbt-hover-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1-hover.webp"
-                                                            alt="Card Image">
-                                                    </a>
-                                                    <div
-                                                        class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                                        <button class="rbt-search-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                                        <button class="rbt-wishlisted-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#wishlistModal"
-                                                            data-tooltip="Add to wishlist"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-heart"></i></button>
-                                                    </div>
-                                                </div>
-                                                <div class="rbt-card-body">
-                                                    <div class="rbt-color-select-area">
-                                                        <ul class="rbt-switcher-color-list product-switcher-activation">
-                                                            <li class="active"><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#202020"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-08-a-1.webp"
-                                                                    data-tooltip="Black" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips "
-                                                                    data-switcher-color="#9e9e9e"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-08-a-2.webp"
-                                                                    data-tooltip="Gray" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#171717"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-08-a-3.webp"
-                                                                    data-tooltip="Light Black"
-                                                                    data-tooltip-position="top" href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                        </ul>
-                                                        <a class="prd-link-text" href="product-single-default.html">+12
-                                                            More Items</a>
-                                                    </div>
-                                                    <a href="shop-by-categories.html"
-                                                        class="rbt-card-subtitle rbt-card-catagories-text">Electronics &
-                                                        Camera</a>
-                                                    <h2 class="rbt-card-title"><a
-                                                            href="product-single-default.html">GoPro HERO 11 4K Action
-                                                            Camera with SD Card</a></h2>
-                                                    <div class="rbt-card-rating">
-                                                        <div class="rbt-text-swiper-container rbt-arrow-vertical">
-                                                            <div class="swiper-wrapper">
-                                                                <div class="swiper-slide">
-                                                                    <div class="rbt-text-group"> <span
-                                                                            class="icon mr--4"><i
-                                                                                class="fa-solid fa-bag-shopping"></i></span>
-                                                                        90+ Sold Recently
-                                                                    </div>
-                                                                </div>
-                                                                <div class="swiper-slide">
-                                                                    <div class="rbt-text-group"> <span
-                                                                            class="icon mr--4"><i
-                                                                                class="fa-solid fa-truck"></i></span>
-                                                                        Free shipping
-                                                                    </div>
-                                                                </div>
-                                                                <div class="swiper-slide">
-                                                                    <div class="rbt-text-group"> <span
-                                                                            class="icon mr--4"><i
-                                                                                class="fa-solid fa-rotate-left"></i></span>
-                                                                        7 Days Return Plicy
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                                                            <div class="rbt-verticle-arrow rbt-arrow-prev">
-                                                                <i class="fa-regular fa-chevron-up"></i>
-                                                            </div>
-                                                            <div class="rbt-verticle-arrow rbt-arrow-next">
-                                                                <i class="fa-regular fa-chevron-down"></i>
-                                                            </div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="pricing-part">
-                                                        <del class="price-text">$356.00</del>
-                                                        <span class="price-text">$189.99</span>
-                                                        <span class="rbt-offer-badge">-30%</span>
-                                                        <div
-                                                            class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded">
-                                                            In Stock</div>
-                                                    </div>
-                                                    <div class="rbt-prd-qty-area">
-                                                        <p class="prd-qty-txt">Only <strong>87</strong> pc left</p>
-                                                        <div class="progress" role="progressbar"
-                                                            aria-label="Shipping-progress" aria-valuenow="50"
-                                                            aria-valuemin="0" aria-valuemax="100">
-                                                            <div class="progress-bar w-50"></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="prd-btn-grp">
-                                                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon rbt-cart-sidenav-activation"
-                                                            href="#"><i class="fa-regular fa-cart-shopping"></i> Add To
-                                                            Cart</a>
-                                                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation"
-                                                            href="#"><i class="fa-regular fa-file-plus-minus"></i>Add To
-                                                            Compare</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- End Single Card  -->
-
-                                    <!-- Start Single Card  -->
-                                    <div class="swiper-slide">
-                                        <div class="rbt-card rbt-product-card">
-                                            <div class="inner rbt-scroll-trigger fade_in animation-order-4">
-                                                <div class="rbt-card-img rbt-has-hover-img rbt-bg-color-default">
-                                                    <a href="product-single-default.html">
-                                                        <img class="rbt-prd-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-07-a-1.webp"
-                                                            alt="Card Image">
-                                                        <img class="rbt-hover-img"
-                                                            src="assets/images/product-img/electronics/electronics-bg-trans-07-a-1-hover.webp"
-                                                            alt="Card Image">
-                                                    </a>
-                                                    <div
-                                                        class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position">
-                                                        <button class="rbt-search-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#quickviewModal" data-tooltip="Quick View"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-magnifying-glass-plus"></i></button>
-                                                        <button class="rbt-wishlisted-btn rbt-quick-btn tooltips"
-                                                            type="button" data-bs-toggle="modal"
-                                                            data-bs-target="#wishlistModal"
-                                                            data-tooltip="Add to wishlist"
-                                                            data-tooltip-position="left"><i
-                                                                class="fa-regular fa-heart"></i></button>
-                                                    </div>
-                                                </div>
-                                                <div class="rbt-card-body">
-                                                    <div class="rbt-color-select-area">
-                                                        <ul class="rbt-switcher-color-list product-switcher-activation">
-                                                            <li class="active"><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#afb1b3"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-07-a-1.webp"
-                                                                    data-tooltip="Gray" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips "
-                                                                    data-switcher-color="#7796b9"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-07-a-2.webp"
-                                                                    data-tooltip="Sky Blue" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                            <li><a class="rbt-switcher--color tooltips"
-                                                                    data-switcher-color="#b84a5f"
-                                                                    data-src="assets/images/product-img/electronics/electronics-bg-trans-07-a-3.webp"
-                                                                    data-tooltip="Pink Red" data-tooltip-position="top"
-                                                                    href="#">
-                                                                    <div class="rbt-color-circle"></div>
-                                                                </a></li>
-                                                        </ul>
-                                                        <a class="prd-link-text" href="product-single-default.html">+12
-                                                            More Items</a>
-                                                    </div>
-                                                    <a href="shop-by-categories.html"
-                                                        class="rbt-card-subtitle rbt-card-catagories-text">Tablets &
-                                                        Accessories</a>
-                                                    <h2 class="rbt-card-title"><a
-                                                            href="product-single-default.html">Samsung Galaxy N-569 Tab
-                                                            S7 with Stylish – 8GB/128GB</a></h2>
-                                                    <div class="rbt-card-rating">
-                                                        <diV class="rbt-text-group"> <span class="icon mr--4"><i
-                                                                    class="fa-solid fa-bag-shopping"></i></span>
-                                                            90+ Sold Recently
-                                                        </diV>
-                                                    </div>
-                                                    <div class="pricing-part">
-                                                        <del class="price-text">$356.00</del>
-                                                        <span class="price-text">$159.99</span>
-                                                    </div>
-                                                    <div class="rbt-prd-qty-area">
-                                                        <p class="prd-qty-txt">Only <strong>57</strong> pc left</p>
-                                                        <div class="progress" role="progressbar"
-                                                            aria-label="Shipping-progress" aria-valuenow="50"
-                                                            aria-valuemin="0" aria-valuemax="100">
-                                                            <div class="progress-bar w-50"></div>
-                                                        </div>
-                                                    </div>
-                                                    <div class="prd-btn-grp">
-                                                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block has-left-icon rbt-cart-sidenav-activation"
-                                                            href="#"><i class="fa-regular fa-cart-shopping"></i> Add To
-                                                            Cart</a>
-                                                        <a class="rbt-btn rbt-btn-border rbt-btn-sm rbt-square-btn d-block rbt-btn-transparent has-left-icon rbt-compare-btn-activation"
-                                                            href="#"><i class="fa-regular fa-file-plus-minus"></i>Add To
-                                                            Compare</a>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <!-- End Single Card  -->
-                                </div>
-                            </div>
-                            <div class="rbt-swiper-arrow rbt-arrow-left rbt-arrow-gray rbt-arrow-lg">
-                                <div class="custom-overflow">
-                                    <i class="rbt-icon fa-regular fa-arrow-left"></i>
-                                    <i class="rbt-icon-top fa-regular fa-arrow-left"></i>
-                                </div>
-                            </div>
-                            <div class="rbt-swiper-arrow rbt-arrow-right rbt-arrow-gray rbt-arrow-lg">
-                                <div class="custom-overflow">
-                                    <i class="rbt-icon fa-regular fa-arrow-right"></i>
-                                    <i class="rbt-icon-top fa-regular fa-arrow-right"></i>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <!-- End Card Area -->
-            </div>
-        </div>
-    </div>
-</div>
-<!-- End Component Area -->
+    <app-product-similar-items [productId]="product.id" kind="frequently-bought"></app-product-similar-items>
 
 
 <!-- Start Course Action Bottom  -->
@@ -1844,7 +716,7 @@
 </div>
 <!-- End Course Action Bottom  -->
 }
-<app-footer kind="footer" variant="home"></app-footer>
+<app-footer></app-footer>
 <app-login></app-login>
 
 
@@ -1861,4 +733,3 @@
 <app-template-overlays kind="addedcartModal" variant="product-details"></app-template-overlays>
 <app-template-overlays kind="socialShareModal" variant="product-details"></app-template-overlays>
 <app-template-overlays kind="quickviewSizeGuideModal" variant="product-details"></app-template-overlays>
-<app-template-overlays kind="findstoreModal" variant="product-details"></app-template-overlays>

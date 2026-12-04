@@ -1,9 +1,9 @@
-import { ChangeDetectionStrategy, Component, inject, computed, signal } from '@angular/core';
+import { afterRenderEffect, ChangeDetectionStrategy, Component, ElementRef, inject, computed, signal, viewChild } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ActivatedRoute, Router, ParamMap } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, Subject, catchError, combineLatest, distinctUntilChanged, map, of, Observable, startWith, switchMap } from 'rxjs';
-import { EcommerceProductsService } from '../services/ecommerce-products.service';
+import { CATALOG_PAGE_SIZES, DEFAULT_CATALOG_PAGE_SIZE, EcommerceProductsService } from '../services/ecommerce-products.service';
 import { StorefrontProductList } from '../models/storefront-product';
 
 import { EcommerceCategoriesService } from '../services/ecommerce-categories.service';
@@ -33,7 +33,25 @@ export class ProductCatalogComponent {
     visit(this.categories.categories(), 0);
     return result;
   });
-  constructor() { this.categories.load(); }
+  private readonly catalogSidebar = viewChild<ElementRef<HTMLElement>>('catalogSidebar');
+
+  constructor() {
+    this.categories.load();
+    afterRenderEffect(onCleanup => {
+      const sidebar = this.catalogSidebar()?.nativeElement;
+      if (!sidebar) return;
+      this.updateSidebarHeight(sidebar);
+      if (typeof ResizeObserver === 'undefined') return;
+      const observer = new ResizeObserver(() => this.updateSidebarHeight(sidebar));
+      observer.observe(sidebar);
+      onCleanup(() => observer.disconnect());
+    });
+  }
+
+  /** Keeps the sticky offset accurate when filters expand, collapse or resize. */
+  private updateSidebarHeight(sidebar: HTMLElement): void {
+    sidebar.style.setProperty('--catalog-sidebar-height', `${sidebar.getBoundingClientRect().height}px`);
+  }
   /** Changes category while preserving selected price and colour filters. */
   chooseCategory(categoryId: number | null): void {
     void this.router.navigate(['/products'], { queryParams: { categoryId }, queryParamsHandling: 'merge' });
@@ -128,8 +146,9 @@ export class ProductCatalogComponent {
     event.preventDefault(); event.stopImmediatePropagation();
     if ([2,3,4].includes(value)) this.columns.set(value);
   }
-  readonly pageSize = signal(3);
-  private readonly paging = new BehaviorSubject({ page: 1, pageSize: 3 });
+  readonly pageSizes = CATALOG_PAGE_SIZES;
+  readonly pageSize = signal(DEFAULT_CATALOG_PAGE_SIZE);
+  private readonly paging = new BehaviorSubject({ page: 1, pageSize: DEFAULT_CATALOG_PAGE_SIZE });
   readonly pageCount = computed(() => Math.ceil((this.state().result?.totalCount ?? 0) / this.pageSize()));
   readonly page = computed(() => this.state().result?.page ?? 1);
   readonly visibleProducts = computed(() => this.state().result?.items ?? []);
@@ -140,7 +159,7 @@ export class ProductCatalogComponent {
   /** Resets to the first server page when the page capacity changes. */
   changePageSize(value: string): void {
     const size = Number(value);
-    if (![1, 2, 3].includes(size) || size === this.pageSize()) return;
+    if (!this.pageSizes.includes(size) || size === this.pageSize()) return;
     this.pageSize.set(size); this.paging.next({page: 1, pageSize: size});
   }
   /** Requests a valid different page without altering filters. */

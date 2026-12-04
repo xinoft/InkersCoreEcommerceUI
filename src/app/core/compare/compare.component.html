@@ -49,12 +49,13 @@
             </tr>
             @if(showPrice()) {<tr><th scope="row" class="rbt-product-feature-name">Price</th>@for(item of comparison.state().items; track item.id){<td>@if(item.product; as product){<app-product-price [product]="product" />}@else{—}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
             @if(showRatings()){<tr><th scope="row" class="rbt-product-feature-name">Customer Rating</th>@for(item of comparison.state().items; track item.id){<td>@if(item.rating?.enabled){<app-product-rating [average]="item.rating?.average ?? 0" [count]="item.rating?.count ?? 0" />}@else{—}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
-            @for(row of rows(); track row.key){<tr><th scope="row" class="rbt-product-feature-name">{{row.title}}</th>@for(value of row.values; track $index){<td>{{value}}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
+            @for(row of rows(); track row.key){<tr><th scope="row" class="rbt-product-feature-name">{{row.title}}</th>@for(value of row.values; track $index; let i=$index){<td>@if(row.key==='stock' && comparison.state().items[i].product;as product){<app-stock-warning [stockCount]="product.stockCount" />}@else{{{value}}}</td>}@for(slot of emptySlots();track slot){<td class="comparison-empty" aria-hidden="true"></td>}</tr>}
           </tbody>
         </table>
       </div>
     }
   </div>
 </main>
+<app-footer></app-footer>
 <app-login />
 <app-template-utilities kind="rbt-toolbar" variant="home" />

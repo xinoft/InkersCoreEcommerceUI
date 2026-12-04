@@ -1,0 +1,23 @@
+@if (state().loading) {
+  <div class="recent-status" role="status"><span class="spinner-border spinner-border-sm me-2" aria-hidden="true"></span>Loading recently viewed products…</div>
+} @else {
+  <div [class]="modal() ? 'row row--12 mt_dec--24 rbt-card-row-has-top-separator rbt-two-align-card-row' : 'rbt-list-card-box border-0 p-0'">
+    @for (product of state().items; track product.id) {
+      <div [class]="modal() ? 'col-sm-6 col-12 mt--24' : 'recent-product-row'">
+        <div class="rbt-card rbt-product-card rbt-list-view-variation" [class.list-view-md]="!modal()" [class.rbt-list-view-sm]="modal()">
+          <div class="inner">
+            <div class="rbt-card-body">
+              <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{productId: product.id}" [attr.data-bs-dismiss]="modal() ? 'modal' : null">{{ product.name }}</a></h2>
+              <div class="pricing-part"><app-product-price [product]="product"></app-product-price><app-stock-warning [stockCount]="product.stockCount" /></div>
+            </div>
+            <div class="rbt-card-img rbt-bg-color-default rbt-curved-style-box">
+              <a class="recent-image" routerLink="/product-details" [queryParams]="{productId: product.id}" [attr.aria-label]="product.name" [attr.data-bs-dismiss]="modal() ? 'modal' : null"><app-comparison-image [product]="product"></app-comparison-image></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    } @empty {
+      <p class="recent-status">No recently viewed products yet.</p>
+    }
+  </div>
+}

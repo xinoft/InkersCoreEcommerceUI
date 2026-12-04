@@ -35,8 +35,8 @@
                 </div>
                 <div class="rbt-card-body">
                     <div class="rbt-card-subtitle rbt-card-catagories-text">@for (category of product.categories; track category.id; let last = $last) { <a routerLink="/products" [queryParams]="{ categoryId: category.id }">{{ category.name }}</a>{{ last ? "" : ", " }} }</div>
-                    <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{ productId: product.id }">{{ product.name }}</a></h2><p class="catalog-code">Code: {{ product.code }}</p>
-@if (product.shortDescription) { <p class="catalog-summary">{{ product.shortDescription }}</p> }
+                    <h2 class="rbt-card-title catalog-title"><a routerLink="/product-details" [queryParams]="{ productId: product.id }" [title]="product.name">{{ product.name }}</a></h2><p class="catalog-code" [title]="product.code">Code: {{ product.code }}</p>
+                    <p class="catalog-summary" [title]="product.shortDescription || ''">{{ product.shortDescription || '' }}</p>
                     <div class="rbt-card-rating">
                         @if(product.reviewsEnabled){<app-product-rating [average]="product.averageRating??0" [count]="product.reviewCount??0" />}
                         <div class="rbt-text-swiper-container rbt-arrow-vertical">
@@ -46,11 +46,11 @@
                                         90+ Sold Recently
                                     </div>
                                 </div>
-                                <div class="swiper-slide">
+                                @if(product.isFreeDeliveryEnabled){<div class="swiper-slide">
                                     <div class="rbt-text-group"> <span class="icon mr--4"><i class="fa-solid fa-truck"></i></span>
-                                        Free shipping
+                                        Free delivery
                                     </div>
-                                </div>
+                                </div>}
                                 <div class="swiper-slide">
                                     <div class="rbt-text-group"> <span class="icon mr--4"><i class="fa-solid fa-rotate-left"></i></span>
                                         7 Days Return Plicy
@@ -67,7 +67,7 @@
                     </div>
                     <div class="pricing-part">
                         <app-product-price [product]="product"></app-product-price>
-                        <div class="rbt-badge rbt-badge-bg-green rbt-badge-border rbt-badge-small rbt-badge-rounded" [class.rbt-badge-bg-green]="product.stockCount > 0">{{ product.stockCount > 0 ? product.stockCount + ' in Stock' : 'Out of stock' }}</div>
+                        <app-stock-warning [stockCount]="product.stockCount" />
                     </div>
                     <div class="prd-btn-grp">
                         <app-add-to-cart [product]="product"></app-add-to-cart>
@@ -101,7 +101,7 @@
                             <span class="icon"><i class="fa-sharp fa-regular fa-truck"></i></span>
                             <div class="right-content">
                                 <span class="rbt-bold--text">Ships :</span>
-                                <span class="text">2–3 weeks Free Shipping</span>
+                                <span class="text">{{product.isFreeDeliveryEnabled?'Free delivery':'Delivery rate not configured'}}</span>
                                 <br>
                                 <a href="#" class="shipment-quick-link rbt-btn-link">Get delivery dates</a>
                             </div>

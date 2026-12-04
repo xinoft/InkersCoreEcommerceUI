@@ -36,19 +36,13 @@
             </div>
             <div class="rbt-cart-subttotal">
                 <p>Shipping</p>
-                <p class="price">Unavailable</p>
+                <p class="price">{{delivery.loading() && delivery.charge() == null ? 'Calculating…' : delivery.charge() === 0 ? 'Free' : delivery.charge() != null ? (delivery.charge() | currency:'INR') : 'At checkout'}}</p>
             </div>
             <hr class="mb--0">
             @if(cart.couponCode() && !cart.couponError()){<div class="rbt-cart-subttotal"><p>Coupon ({{cart.couponCode()}})</p><p>−{{cart.discountAmount() | currency:'INR'}}</p></div>}
 <div class="rbt-cart-subttotal">
-                <p class="subtotal"><strong>Total</strong></p>
-                <p class="price">{{ cart.totalAmount() != null ? (cart.totalAmount() | currency:'INR') : 'Unavailable' }}</p>
-            </div>
-            <div class="offer-progress-area">
-                <p class="offer-text">Add <strong>$248.00</strong> More To Get <strong>Free Shipping</strong></p>
-                <div class="progress" role="progressbar" aria-label="Shipping-progress" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100">
-                    <div class="progress-bar w-75"></div>
-                </div>
+                <p class="subtotal"><strong>{{delivery.charge() == null ? 'Total (excl. delivery)' : 'Total'}}</strong></p>
+                <p class="price">{{ delivery.total() != null ? (delivery.total() | currency:'INR') : 'Unavailable' }}</p>
             </div>
             <div class="rbt-minicart-bottom mt--24">
                 <div class="checkout-btn mt--20">

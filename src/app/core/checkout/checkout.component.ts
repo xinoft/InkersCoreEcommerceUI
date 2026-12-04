@@ -67,7 +67,7 @@ export class CheckoutComponent extends TemplatePage {
       this.addresses.set(addresses);
       this.selectedAddress.set(pending?.addressId ?? this.deliverySelection.resolve(customerId, addresses, this.api.defaultAddressId, this.selectedAddress()));
       this.addingAddress.set(addresses.length === 0 && !pending);
-      const quote = await this.api.quote();
+      const quote = await this.api.quote(this.selectedAddress());
       if (sequence !== this.sequence) return;
       this.quote.set(quote);
       if (pending) this.error.set('A previous order has not been confirmed. Retry it to check the result safely.');
@@ -86,6 +86,7 @@ export class CheckoutComponent extends TemplatePage {
     this.selectedAddress.set(addressId);
     this.deliverySelection.select(customerId, addressId);
     this.addingAddress.set(false);
+    void this.load(customerId);
   }
   private expired(error: unknown): void {
     if (error instanceof HttpErrorResponse && error.status === 401) this.auth.customer.set(null);

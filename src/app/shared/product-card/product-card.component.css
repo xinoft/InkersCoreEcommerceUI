@@ -1,5 +1,7 @@
 :host { display: contents; }
-.catalog-code, .catalog-summary { font-size: 14px; margin: 8px 0; overflow-wrap: anywhere; }
+.catalog-code, .catalog-summary { font-size:14px; margin:8px 0; line-height:1.4; min-height:1.4em; }
+.catalog-title a,.catalog-code,.catalog-summary,.rbt-card-body .rbt-card-subtitle { display:block; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.rbt-card-body .rbt-card-subtitle { min-height:1.5em; }
 .catalog-reveal { animation: catalog-reveal .4s ease-out; }
 details { padding: 12px 24px 24px; overflow-wrap: anywhere; }
 summary { cursor: pointer; font-size: 14px; }

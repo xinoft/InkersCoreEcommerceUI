@@ -1,3 +1,13 @@
 :host { display: contents; }
 .cart-address-heading { display:flex; align-items:center; gap:8px; }
 .cart-address-heading-icon { display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:8px; background:#e7edfc; color:var(--color-primary,#465ce0); font-size:17px; }
+
+/* Both columns share a boundary: only the shorter one has room to stick.
+   Tall panels can scroll until their bottom is visible, without covering the footer. */
+@media (min-width: 992px) {
+  .cart-scroll-layout { align-items: stretch; }
+  .cart-scroll-layout .cart-sticky-panel {
+    position: sticky;
+    top: min(96px, calc(100dvh - var(--cart-panel-height, 0px) - 16px));
+  }
+}

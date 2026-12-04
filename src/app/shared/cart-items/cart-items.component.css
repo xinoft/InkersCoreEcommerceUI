@@ -1,11 +1,14 @@
 :host { display: contents; }
-.cart-empty, .cart-status { padding: 16px; }
+.cart-empty { padding: 16px; }
 .thumbnail img, .product-thumbnail img { object-fit: contain; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 
-/* The drawer lists compact rows without changing the full cart table. */
-.compact-cart-toolbar { display: flex; justify-content: flex-end; margin-bottom: 2px; }
-.compact-clear {
+/* Keep feedback and compact cart actions together without adding vertical rows. */
+.compact-cart-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px 12px; margin-bottom: 4px; }
+.cart-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-left: auto; }
+.cart-status { flex: 1 1 220px; min-width: 0; margin: 0; font-size: 13px; line-height: 1.45; }
+.page-cart-toolbar { margin-bottom: 12px; }
+.compact-clear, .compact-refresh {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -20,8 +23,33 @@ button:disabled { opacity: .55; cursor: not-allowed; }
   border: 1px solid #f0d8d8;
   border-radius: 6px;
 }
+.compact-refresh { color: var(--color-primary, #465ce0); background: #fff; border-color: #d7def7; }
+.compact-refresh:hover:not(:disabled) { background: #edf1ff; border-color: var(--color-primary, #465ce0); }
 .compact-clear:hover:not(:disabled) { background: #ffebeb; border-color: #eeb5b5; color: #a23737; }
-.compact-clear:focus-visible { outline: 2px solid var(--color-primary, #465ce0); outline-offset: 2px; }
+.compact-clear:focus-visible, .compact-refresh:focus-visible { outline: 2px solid var(--color-primary, #465ce0); outline-offset: 2px; }
+
+/* A fixed, nonshrinking media frame prevents long names or intrinsic image sizes from resizing thumbnails. */
+.page-cart-table.table-variation-one tbody tr td:first-child { white-space: normal; min-width: 180px; padding-top: 12px; padding-bottom: 12px; }
+.page-cart-table.table-variation-one td .cart-product-card { display: flex; width: 100%; min-width: 0; gap: 12px; align-items: center; }
+.page-cart-table .cart-product-card .product-thumbnail {
+  flex: 0 0 88px;
+  width: 88px;
+  height: 96px;
+  min-width: 88px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-white, #fff);
+}
+.page-cart-table .cart-product-card .product-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.page-cart-table .cart-product-details { flex: 1 1 auto; min-width: 0; }
+.page-cart-table .cart-product-details .rbt-wish-product-name { font-size: 16px; line-height: 1.4; margin-bottom: 4px; white-space: normal; overflow-wrap: anywhere; }
+.page-cart-table.table-variation-one td .cart-product-card .product-thumbnail .close-btn {
+  top: 4px; right: 4px; width: 24px; height: 24px; display: grid; place-items: center; padding: 0;
+  border-radius: 50%; background: var(--color-white, #fff); color: #333; font-size: 13px;
+}
+.page-cart-table.table-variation-one tbody tr td { padding-top: 12px; padding-bottom: 12px; }
+
+/* Preserve the compact drawer rows independently of the full cart table. */
 .compact-cart-list { padding: 8px 0 0; overflow-x: hidden; }
 .compact-cart-list .minicart-item {
   display: grid;
@@ -56,6 +84,8 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 .compact-cart-list .minicart-item .close-btn button { width: 28px; height: 28px; line-height: 28px; }
 
 @media (max-width: 575px) {
+  .page-cart-table .cart-product-card .product-thumbnail { flex-basis: 62px; min-width: 62px; width: 62px; height: 74px; }
+  .page-cart-table .cart-product-card .cart-product-details .rbt-wish-product-name { font-size: 14px; }
   .compact-cart-list .minicart-item { grid-template-columns: 58px minmax(0, 1fr) 26px; gap: 7px; }
   .compact-cart-list .thumbnail { width: 58px; height: 70px; }
 }

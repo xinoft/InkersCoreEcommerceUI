@@ -1,6 +1,6 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
-import { StorefrontPage } from '../models/storefront-page';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
+/** Shared storefront footer, including the store introduction and social gallery. */
 @Component({
  selector: 'app-footer',
  standalone: false,
@@ -9,7 +9,4 @@ import { StorefrontPage } from '../models/storefront-page';
  changeDetection: ChangeDetectionStrategy.OnPush,
  preserveWhitespaces: true,
 })
-export class FooterComponent {
- readonly variant = input<StorefrontPage>('home');
- readonly kind = input('');
-}
+export class FooterComponent {}

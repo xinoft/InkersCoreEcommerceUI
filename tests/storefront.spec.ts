@@ -26,6 +26,19 @@ async function cart(page:Page,mobile=false) {
  await expect(drawer).toContainText('Your cart is empty.');
  await drawer.locator('.minicart-close-button').click();await expect(drawer).not.toHaveClass(/side-menu-active/);
 }
+
+for (const route of ['/home','/products','/product-details','/cart','/checkout','/account','/addresses','/order-history','/wishlist','/compare']) {
+ test(`${route}: uses the same complete footer`, async ({page}) => {
+  await page.route('**/api/ecommerce/auth/me', request => request.fulfill({status:401}));
+  await page.goto(route);
+  const footer = page.locator('app-footer');
+  await expect(footer).toHaveCount(1);
+  await expect(footer.locator('.rbt-collapsible-content-title')).toContainText('Your trusted');
+  await expect(footer.locator('footer.rbt-footer-style-three')).toHaveCount(1);
+  await expect(page.locator('#instaModal')).toHaveCount(1);
+ });
+}
+
 for(const route of ['/home','/products','/product-details','/cart','/checkout']) {
  test(`${route}: full page, shared navigation and mini cart`,async({page})=>{
   const failures=errors(page);await ready(page,route);

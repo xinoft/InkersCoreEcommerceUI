@@ -13,8 +13,9 @@
   <div class="recommended-thumbnails">@for(file of images().slice(0,4);track file.id;let i=$index){<button type="button" [class.active]="selected()===i" [attr.aria-pressed]="selected()===i" [attr.aria-label]="'Product image '+(i+1)" (click)="selectImage(i,$event)"><img [src]="file.url" alt="" loading="lazy"></button>}@if(images().length>4){<a routerLink="/product-details" [queryParams]="{productId:item.id}">+{{images().length-4}} More</a>}</div>
   <div class="recommended-category">@if(item.categories[0];as category){<a class="rbt-card-subtitle rbt-card-catagories-text" routerLink="/products" [queryParams]="{categoryId:category.id}" [title]="category.name">{{category.name}}</a>}</div>
   <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{productId:item.id}" [title]="item.name">{{item.name}}</a></h2>
-  <div class="pricing-part recommended-pricing"><app-product-price [product]="item" />@if(discount()>0){<span class="recommended-saving">-{{discount()}}%</span>}</div>
+  <div class="pricing-part recommended-pricing"><app-product-price [product]="item" />@if(discount()>0){<span class="recommended-saving">-{{discount()}}%</span>}<app-stock-warning [stockCount]="item.stockCount" /></div>
   @if(item.reviewsEnabled){<app-product-rating class="recommended-rating" [average]="item.averageRating??0" [count]="item.reviewCount??0" />}
+  @if(item.isFreeDeliveryEnabled){<small class="text-success d-block"><i class="fa-regular fa-truck" aria-hidden="true"></i> Free delivery</small>}
   <div class="recommended-actions"><app-add-to-cart class="homepage-card-action" [product]="item" /><div class="listing-compare-link"><app-comparison-button [product]="item" variant="link" label="Compare" selectedLabel="Compared" /></div></div>
  </div>
 </article>

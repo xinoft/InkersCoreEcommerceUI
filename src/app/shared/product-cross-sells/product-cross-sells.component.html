@@ -25,7 +25,7 @@
         <div class="bundle-selection">
           @for(item of products(); track item.id) {
             <div class="bundle-choice" [class.unselected]="!selected().has(item.id)">
-              <label [for]="'bundle-product-'+item.id"><i class="fa-regular" [class.fa-square-check]="selected().has(item.id)" [class.fa-square]="!selected().has(item.id)" aria-hidden="true"></i><span>{{item.name}}@if(item.stockCount<1){<small>Out of stock</small>}</span></label>
+              <label [for]="'bundle-product-'+item.id"><i class="fa-regular" [class.fa-square-check]="selected().has(item.id)" [class.fa-square]="!selected().has(item.id)" aria-hidden="true"></i><span>{{item.name}}<app-stock-warning [stockCount]="item.stockCount" /></span></label>
               <app-product-price [product]="item"></app-product-price>
             </div>
           }

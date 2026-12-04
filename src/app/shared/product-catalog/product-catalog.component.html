@@ -1,8 +1,8 @@
 <div class="rbt-component-area rbt-shop-filter-area rbt-bg-color-white rbt-section-gapBottom">
         <div class="container">
-            <div class="row row--16 mt_dec--24 overflow-hidden">
+            <div class="row row--16 mt_dec--24 catalog-scroll-layout">
                 <div class="col-xl-3 col-lg-4 col-md-12 col-sm-12 col-12 mt--24 d-none d-lg-block">
-                    <aside class="rbt-sidebar has-rbt-fshape d-none d-lg-block">
+                    <aside #catalogSidebar class="rbt-sidebar has-rbt-fshape d-none d-lg-block catalog-sticky-sidebar">
     <div class="rbt-sidebar-widget-wrapper rbt-sidebar-bg-one position-relative">
 
         <div class="rbt-sidebar-top">
@@ -40,104 +40,6 @@
             <ng-container *ngTemplateOutlet="colourFilter; context: { prefix: 'desktop' }"></ng-container>
 <!-- End Widget Area  -->
 
-            <!-- Start Widget Area  -->
-            <div class="rbt-single-widget rbt-widget-categories">
-                <div class="rbt-single-widget-inner">
-                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
-                        <a data-bs-toggle="collapse" href="#rbt-collapse-9" role="button" aria-expanded="false" aria-controls="rbt-collapse-9">
-                            Brand
-                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                        </a>
-                    </h2>
-                    <div class="collapse show" id="rbt-collapse-9">
-                        <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check rbt-categories-brand-list-check">
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-brand-radio-1" type="radio" name="rbt-cat-list-brand-radio">
-                                <label for="rbt-cat-list-brand-radio-1">
-                                    <span class="rbt-lable-content">
-                                        <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-01.webp" alt="Catagory Image"></span>
-                                        <span class="rbt-lable-text">Acme</span>
-                                    </span>
-                                    <span class="rbt-lable-count">(96)</span>
-                                </label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-brand-radio-2" type="radio" name="rbt-cat-list-brand-radio">
-                                <label for="rbt-cat-list-brand-radio-2">
-                                    <span class="rbt-lable-content">
-                                        <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-02.webp" alt="Catagory Image"></span>
-                                        <span class="rbt-lable-text">Aurarts</span>
-                                    </span>
-                                    <span class="rbt-lable-count">(12)</span>
-                                </label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-brand-radio-3" type="radio" name="rbt-cat-list-brand-radio">
-                                <label for="rbt-cat-list-brand-radio-3">
-                                    <span class="rbt-lable-content">
-                                        <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-03.webp" alt="Catagory Image"></span>
-                                        <span class="rbt-lable-text">Hamofy</span>
-                                    </span>
-                                    <span class="rbt-lable-count">(67)</span>
-                                </label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-brand-radio-4" type="radio" name="rbt-cat-list-brand-radio">
-                                <label for="rbt-cat-list-brand-radio-4">
-                                    <span class="rbt-lable-content">
-                                        <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-04.webp" alt="Catagory Image"></span>
-                                        <span class="rbt-lable-text">Starwalks</span>
-                                    </span>
-                                    <span class="rbt-lable-count">(30)</span>
-                                </label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-brand-radio-5" type="radio" name="rbt-cat-list-brand-radio">
-                                <label for="rbt-cat-list-brand-radio-5">
-                                    <span class="rbt-lable-content">
-                                        <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-05.webp" alt="Catagory Image"></span>
-                                        <span class="rbt-lable-text">Massive</span>
-                                    </span>
-                                    <span class="rbt-lable-count">(89)</span>
-                                </label>
-                            </li>
-                            <li class="rbt-check-group">
-                                <input id="rbt-cat-list-brand-radio-6" type="radio" name="rbt-cat-list-brand-radio">
-                                <label for="rbt-cat-list-brand-radio-6">
-                                    <span class="rbt-lable-content">
-                                        <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-06.webp" alt="Catagory Image"></span>
-                                        <span class="rbt-lable-text">Superga</span>
-                                    </span>
-                                    <span class="rbt-lable-count">(60)</span>
-                                </label>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- End Widget Area  -->
-
-            <!-- Start Widget Area  -->
-            <div class="rbt-single-widget rbt-widget-categories">
-                <div class="rbt-single-widget-inner">
-                    <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
-                        <a data-bs-toggle="collapse" href="#rbt-collapse-10" role="button" aria-expanded="false" aria-controls="rbt-collapse-10">
-                            Promotion &amp; Services
-                            <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                        </a>
-                    </h2>
-                    <div class="collapse show" id="rbt-collapse-10">
-                        <div class="rbt-sidebar-list-wrapper rbt-tag-list justify-content-start pt--0">
-                            <a href="#">Free Delivery <i class="fa-regular fa-truck-fast"></i></a>
-                            <a href="#">Hot Deals <i class="fa-sharp fa-regular fa-stars"></i></a>
-                            <a href="#">Authentic Brands <i class="fa-regular fa-badge-check"></i></a>
-                            <a href="#">Cash On Delivery <i class="fa-regular fa-money-bill"></i></a>
-                            <a href="#">Installment <i class="fa-sharp fa-regular fa-calendar-days"></i></a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <!-- End Widget Area  -->
         </div>
     </div>
     <div class="rbt-sidebar-widget-wrapper">
@@ -187,9 +89,7 @@
                     <p class="rbt-shop-tools-title h6">Show :</p>
                     <div class="rbt-modern-select rbt-shop-view-sort-select-two">
                         <select class="rbt-select-activation" data-catalog-page-size aria-label="Products per page" [value]="pageSize()" (change)="changePageSize($any($event.target).value)">
-                            <option value="1">1 Item</option>
-                            <option value="2">2 Items</option>
-                            <option value="3">3 Items</option>
+                            @for(size of pageSizes;track size){<option [value]="size">{{size}} Items</option>}
                         </select>
                     </div>
                 </div>
@@ -340,104 +240,6 @@
 <!-- End Widget Area  -->
 
 
-                    <!-- Start Widget Area  -->
-                    <div class="rbt-single-widget rbt-widget-categories">
-                        <div class="rbt-single-widget-inner">
-                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
-                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-9" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-9">
-                                    Brand
-                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                                </a>
-                            </h2>
-                            <div class="collapse show" id="mobile-rbt-collapse-9">
-                                <ul class="rbt-sidebar-list-wrapper rbt-categories-list-check rbt-categories-brand-list-check">
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-brand-radio-1" type="radio" name="rbt-cat-list-brand-radio">
-                                        <label for="mobile-rbt-cat-list-brand-radio-1">
-                                            <span class="rbt-lable-content">
-                                                <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-01.webp" alt="Catagory Image"></span>
-                                                <span class="rbt-lable-text">Acme</span>
-                                            </span>
-                                            <span class="rbt-lable-count">(96)</span>
-                                        </label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-brand-radio-2" type="radio" name="rbt-cat-list-brand-radio">
-                                        <label for="mobile-rbt-cat-list-brand-radio-2">
-                                            <span class="rbt-lable-content">
-                                                <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-02.webp" alt="Catagory Image"></span>
-                                                <span class="rbt-lable-text">Aurarts</span>
-                                            </span>
-                                            <span class="rbt-lable-count">(12)</span>
-                                        </label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-brand-radio-3" type="radio" name="rbt-cat-list-brand-radio">
-                                        <label for="mobile-rbt-cat-list-brand-radio-3">
-                                            <span class="rbt-lable-content">
-                                                <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-03.webp" alt="Catagory Image"></span>
-                                                <span class="rbt-lable-text">Hamofy</span>
-                                            </span>
-                                            <span class="rbt-lable-count">(67)</span>
-                                        </label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-brand-radio-4" type="radio" name="rbt-cat-list-brand-radio">
-                                        <label for="mobile-rbt-cat-list-brand-radio-4">
-                                            <span class="rbt-lable-content">
-                                                <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-04.webp" alt="Catagory Image"></span>
-                                                <span class="rbt-lable-text">Starwalks</span>
-                                            </span>
-                                            <span class="rbt-lable-count">(30)</span>
-                                        </label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-brand-radio-5" type="radio" name="rbt-cat-list-brand-radio">
-                                        <label for="mobile-rbt-cat-list-brand-radio-5">
-                                            <span class="rbt-lable-content">
-                                                <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-05.webp" alt="Catagory Image"></span>
-                                                <span class="rbt-lable-text">Massive</span>
-                                            </span>
-                                            <span class="rbt-lable-count">(89)</span>
-                                        </label>
-                                    </li>
-                                    <li class="rbt-check-group">
-                                        <input id="mobile-rbt-cat-list-brand-radio-6" type="radio" name="rbt-cat-list-brand-radio">
-                                        <label for="mobile-rbt-cat-list-brand-radio-6">
-                                            <span class="rbt-lable-content">
-                                                <span class="rbt-lable-img"><img src="assets/images/sidebar/catagory-brand/catagory-brand-img-06.webp" alt="Catagory Image"></span>
-                                                <span class="rbt-lable-text">Superga</span>
-                                            </span>
-                                            <span class="rbt-lable-count">(60)</span>
-                                        </label>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Widget Area  -->
-
-                    <!-- Start Widget Area  -->
-                    <div class="rbt-single-widget rbt-widget-categories">
-                        <div class="rbt-single-widget-inner">
-                            <h2 class="rbt-widget-title rbt-widget-title-without-border h4">
-                                <a data-bs-toggle="collapse" href="#mobile-rbt-collapse-10" role="button" aria-expanded="false" aria-controls="mobile-rbt-collapse-10">
-                                    Promotion &amp; Services
-                                    <span class="icon"><i class="fa-regular fa-chevron-down"></i></span>
-                                </a>
-                            </h2>
-                            <div class="collapse show" id="mobile-rbt-collapse-10">
-                                <div class="rbt-sidebar-list-wrapper rbt-tag-list justify-content-start pt--0">
-                                    <a href="#">Free Delivery <i class="fa-regular fa-truck-fast"></i></a>
-                                    <a href="#">Hot Deals <i class="fa-sharp fa-regular fa-stars"></i></a>
-                                    <a href="#">Authentic Brands <i class="fa-regular fa-badge-check"></i></a>
-                                    <a href="#">Cash On Delivery <i class="fa-regular fa-money-bill"></i></a>
-                                    <a href="#">Installment <i class="fa-sharp fa-regular fa-calendar-days"></i></a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- End Widget Area  -->
                 </div>
             </div>
 

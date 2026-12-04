@@ -2,7 +2,10 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable, inject } from '@angular/core';
 import { timeout } from 'rxjs';
 import { ECOMMERCE_API_URL } from './ecommerce-categories.service';
-import { StorefrontProduct, StorefrontProductList, StorefrontProductUpsells } from '../models/storefront-product';
+import { StorefrontProduct, StorefrontProductList, StorefrontProductUpsells, StorefrontSimilarProducts } from '../models/storefront-product';
+
+export const DEFAULT_CATALOG_PAGE_SIZE = 20;
+export const CATALOG_PAGE_SIZES: readonly number[] = [DEFAULT_CATALOG_PAGE_SIZE, 30];
 
 /** Public query options shared by catalog navigation and the API adapter. */
 export interface CatalogSelection {
@@ -21,6 +24,10 @@ export class EcommerceProductsService {
   crossSells(productId: number) { return this.http.get<StorefrontProduct[]>(this.api + '/products/' + productId + '/cross-sells').pipe(timeout(15000)); }
   /** Reads a fresh server-sampled selection of up to four configured upselling products. */
   upsells(productId: number) { return this.http.get<StorefrontProductUpsells>(this.api + '/products/' + productId + '/upsells').pipe(timeout(15000)); }
+  /** Fetches four random same-category products and their snapshot viewer counts. */
+  similar(productId: number) { return this.http.get<StorefrontSimilarProducts>(this.api + '/products/' + productId + '/similar').pipe(timeout(15000)); }
+  /** Reads at most twelve actual products purchased together with the source. */
+  frequentlyBoughtTogether(productId: number) { return this.http.get<StorefrontProduct[]>(this.api + '/products/' + productId + '/frequently-bought-together').pipe(timeout(15000)); }
   /** Loads public merchandising labels and icons from the product master. */
   tags() { return this.http.get<{id:number;name:string;icon:string}[]>(this.api + "/product-tags").pipe(timeout(15000)); }
   private readonly http = inject(HttpClient);
@@ -28,7 +35,7 @@ export class EcommerceProductsService {
   /** Reads one active public product with its current media and pricing. */
   get(productId: number) { return this.http.get<StorefrontProduct>(this.api + '/products/' + productId).pipe(timeout(15000)); }
   /** Requests one server-filtered, ordered page without deriving counts in the browser. */
-  list(categoryId: number | null, page = 1, pageSize = 3, colours: string | null = null, price: CatalogSelection = {}) {
+  list(categoryId: number | null, page = 1, pageSize = DEFAULT_CATALOG_PAGE_SIZE, colours: string | null = null, price: CatalogSelection = {}) {
     let params = new HttpParams().set('page', page).set('pageSize', pageSize);
     for (const [key,value] of Object.entries(price)) if (value) params = params.set(key,value);
     if (colours) params = params.set('colours', colours);

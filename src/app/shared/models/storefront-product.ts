@@ -4,6 +4,7 @@ export interface StorefrontProductFile {
 }
 export interface ProductVariant { customAttributes?:StorefrontAttribute[]; id:number; name:string; code:string; colour?:string|null; size?:string|null; }
 export interface StorefrontProduct {
+  isFreeDeliveryEnabled?: boolean;
   reviewsEnabled?: boolean; reviewCount?: number; averageRating?: number;
   isReturnEligible?: boolean; returnDays?:number|null;
   minimumOrderQuantity?: number|null; maximumOrderQuantity?: number|null; maximumCustomerQuantity?: number|null;
@@ -12,6 +13,7 @@ export interface StorefrontProduct {
   variants?: ProductVariant[];
   scheduledOfferEndsAt?:string|null;
   colour?: string|null; size?: string|null; unit?: string|null;
+  weight?: number|null; weightUnit?: string|null;
   dimensions?: {dimensionType:string;measurementValue:number;dimensionUnit:string}[];
   tags?: {id:number;name:string;icon:string}[];
   id: number; name: string; code: string; slug: string;
@@ -30,5 +32,9 @@ export interface StorefrontProductList {
 /** Public, bounded alternatives sampled from saved directional upselling links. */
 export interface StorefrontUpsellItem { product: StorefrontProduct; reviewCount: number; averageRating: number; }
 export interface StorefrontProductUpsells { reviewsEnabled: boolean; items: StorefrontUpsellItem[]; }
+
+/** A request-time random sample with unique viewers in the server's rolling window. */
+export interface StorefrontSimilarProduct { product: StorefrontProduct; viewerCount: number; }
+export interface StorefrontSimilarProducts { viewerWindowMinutes: number; items: StorefrontSimilarProduct[]; }
 
 

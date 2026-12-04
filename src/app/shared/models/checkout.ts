@@ -6,7 +6,7 @@ export interface DeliveryAddress {
 }
 export type NewDeliveryAddress = Omit<DeliveryAddress, 'id' | 'countryName' | 'stateName' | 'cityName'>;
 export interface AddressLocation { id: number; name: string; }
-export interface CheckoutLine { status?: number; statusName?: string; fulfillment?: {id:number;quantity:number;status:number;statusName:string}[]; productId: number; name: string; quantity: number; unitPrice: number; totalAmount: number; }
-export interface CheckoutQuote { subtotal?: number; couponCode?: string | null; discountAmount?: number; cartVersion: number; quoteHash: string; items: CheckoutLine[]; quantity: number; totalAmount: number; }
+export interface CheckoutLine { isFreeDeliveryEnabled?:boolean; status?: number; statusName?: string; fulfillment?: {id:number;quantity:number;status:number;statusName:string}[]; productId: number; name: string; quantity: number; unitPrice: number; totalAmount: number; }
+export interface CheckoutQuote { isFreeDelivery?:boolean; deliveryCharge?: number | null; chargeableWeightKg?: number; subtotal?: number; couponCode?: string | null; discountAmount?: number; cartVersion: number; quoteHash: string; items: CheckoutLine[]; quantity: number; totalAmount: number; }
 export interface CheckoutRequest { operationId: string; addressId: number; cartVersion: number; quoteHash: string; }
-export interface CheckoutOrder { financials?:OrderFinancialTotals; subtotal?: number; couponApplied?: string | null; discountAmount?: number; status: number; statusName: string; id: number; orderNumber: string; totalAmount: number; quantity: number; createdAt: string; orderDate?: string; address: DeliveryAddress; items: CheckoutLine[]; }
+export interface CheckoutOrder { financials?:OrderFinancialTotals; subtotal?: number; couponApplied?: string | null; discountAmount?: number; deliveryCharge?: number; status: number; statusName: string; id: number; orderNumber: string; totalAmount: number; quantity: number; createdAt: string; orderDate?: string; address: DeliveryAddress; items: CheckoutLine[]; }

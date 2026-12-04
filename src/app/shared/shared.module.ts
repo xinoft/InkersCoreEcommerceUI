@@ -1,6 +1,7 @@
 import { HomepageTopSellingComponent } from './homepage-top-selling/homepage-top-selling.component';
 import { ComparisonButtonComponent } from './product-comparison/comparison-button.component';
 import { ComparisonImageComponent } from './product-comparison/comparison-image.component';
+import { RecentlyViewedComponent } from './recently-viewed/recently-viewed.component';
 import { ProductCrossSellsComponent } from './product-cross-sells/product-cross-sells.component';
 import { ProductAlternativesComponent } from './product-alternatives/product-alternatives.component';
 import { ProductRatingComponent } from './product-rating/product-rating.component';
@@ -33,11 +34,13 @@ import { TemplateOverlaysComponent } from './template-overlays/template-overlays
 import { FooterComponent } from './footer/footer.component';
 import { CustomerReviewsComponent } from './customer-reviews/customer-reviews.component';
 import { SimilarProductsComponent } from './similar-products/similar-products.component';
+import { ProductSimilarItemsComponent } from './product-similar-items/product-similar-items.component';
 import { CategoryNavigationComponent } from './category-navigation/category-navigation.component';
 import { ProductCatalogComponent } from './product-catalog/product-catalog.component';
 import { ProductCardComponent } from './product-card/product-card.component';
+import { StockWarningComponent } from './stock-warning/stock-warning.component';
 
-const COMPONENTS = [HomepageTopSellingComponent, ProductCrossSellsComponent, ProductAlternativesComponent, HomepageLookbookComponent, HomepageWeeklyItemComponent, HomepageClearanceComponent, HomepageRecommendationsComponent, HomepageRecommendedCardComponent,HomepageCarouselComponent, ProductQuickViewComponent, AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
-@NgModule({ declarations: COMPONENTS, imports: [HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductRatingComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, CommonModule, RouterModule, CartCouponComponent], exports: [HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, ...COMPONENTS, CartCouponComponent] })
+const COMPONENTS = [ProductSimilarItemsComponent, RecentlyViewedComponent, HomepageTopSellingComponent, ProductCrossSellsComponent, ProductAlternativesComponent, HomepageLookbookComponent, HomepageWeeklyItemComponent, HomepageClearanceComponent, HomepageRecommendationsComponent, HomepageRecommendedCardComponent,HomepageCarouselComponent, ProductQuickViewComponent, AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
+@NgModule({ declarations: COMPONENTS, imports: [StockWarningComponent, HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductRatingComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, CommonModule, RouterModule, CartCouponComponent], exports: [StockWarningComponent, HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, ...COMPONENTS, CartCouponComponent] })
 export class SharedModule {}
 

@@ -14,6 +14,18 @@ describe('Server cart state', () => {
     TestBed.inject(HttpTestingController).expectOne('/api/ecommerce/cart').flush(response(quantity));
     await Promise.resolve(); return service;
   }
+  it('qualifies free delivery only when all cart products are enabled',async()=>{
+    const service=await cart();
+    expect(service.freeDelivery()).toBe(false);
+    const http=TestBed.inject(HttpTestingController);
+    const eligible={...product,isFreeDeliveryEnabled:true};
+    const refresh=service.refresh();
+    http.expectOne('/api/ecommerce/cart').flush({...response(1),items:[{product:eligible,quantity:1}]});
+    await refresh;expect(service.freeDelivery()).toBe(true);
+    const mixed=service.refresh();
+    http.expectOne('/api/ecommerce/cart').flush({...response(2),items:[{product:eligible,quantity:1},{product:{...product,id:2},quantity:1}]});
+    await mixed;expect(service.freeDelivery()).toBe(false);
+  });
   it('loads the server cart and sends product IDs with CSRF on add', async () => {
     const service = await cart(1);
     const pending = service.add(product);

@@ -45,6 +45,7 @@ export class CartService {
   readonly totalAmount = signal<number | null>(null);
   readonly couponError = signal('');
   readonly count = computed(() => this.items().reduce((sum, line) => sum + line.quantity, 0));
+  readonly freeDelivery = computed(() => this.items().length>0&&this.items().every(line=>line.product.isFreeDeliveryEnabled===true));
   readonly message = signal('');
   readonly loading = signal(false);
 

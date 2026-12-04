@@ -175,13 +175,14 @@ for(const width of [1440,768,390])test(`clearance cards count down and expire at
 
 for(const width of [1440,768,390])test('Item of the Week uses real details and gallery at '+width,async({page})=>{
  await page.setViewportSize({width,height:1000});
+ await page.route('**/api/ecommerce/stock-warning',r=>r.fulfill({json:{isEnabled:true}}));
  const product={id:501,name:'Featured cotton shirt',code:'WEEK501',slug:'featured-shirt',shortDescription:'Comfortable cotton for everyday wear.',fullDescription:null,price:100,currentPrice:80,offerPrice:80,stockCount:5,createdTime:'2026-11-24T00:00:00Z',lastUpdatedTime:'2026-11-24T00:00:00Z',colour:'#000000',size:'S',categories:[{id:7,name:'Cotton collection',uniqueKey:'cotton'}],variants:[{id:502,name:'Red large shirt',code:'WEEK502',colour:'#ff0000',size:'L'}],files:[{id:1,name:'First',contentType:'image/webp',fileSize:100,isDefault:true,url:'/assets/images/product-img/fashion/product-new-01-a-1.webp'},{id:2,name:'Second',contentType:'image/webp',fileSize:100,isDefault:false,url:'/assets/images/product-img/fashion/product-new-01-a-2.webp'}]};
  await mockCart(page,[product]);await page.route('**/api/ecommerce/categories',r=>r.fulfill({json:[]}));await page.route('**/api/ecommerce/products/501',r=>r.fulfill({json:product}));
  let enabled=true,available=true;await page.route('**/api/ecommerce/homepage',r=>r.fulfill({json:{designId:1,isCustomized:true,carouselEnabled:false,slides:[],clearance:{isEnabled:false,isCustomized:true,heading:null,description:null,endsAt:null,items:[]},weeklyItem:{isEnabled:enabled,isCustomized:true,heading:'Item Of The Week',product:available?product:null}}}));
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/home');const section=page.locator('[data-homepage-weekly-item]');await expect(section).toBeVisible();await expect(page.locator('.rbt-preloader')).toBeHidden();
  await expect(section.getByRole('heading',{name:product.name})).toBeVisible();await expect(section.locator('.weekly-saving')).toHaveText('-20%');await expect(section.getByRole('link',{name:'Colour #ff0000',exact:true})).toHaveAttribute('href','/product-details?productId=502');
  await section.scrollIntoViewIfNeeded();await section.screenshot({path:'test-results/homepage-weekly-'+width+'.png'});await section.getByRole('button',{name:'Next featured product images'}).click();await expect(section.locator('.weekly-photo>img').first()).toHaveAttribute('src',product.files[1].url);
- await expect(section.locator('.weekly-stock')).toHaveText('5 IN STOCK');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
+ await expect(section.locator('.stock-warning-badge.low')).toHaveText('5 stocks left');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
  enabled=false;await page.reload();await expect(section).toHaveCount(0);enabled=true;available=false;await page.reload();await expect(section).toHaveCount(0);
 });
 

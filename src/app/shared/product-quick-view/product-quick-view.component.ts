@@ -3,7 +3,7 @@ import { ProductQuickViewService } from '../services/product-quick-view.service'
 import { ProductVariant } from '../models/storefront-product';
 import { variantChoices } from '../../core/product-details/variant-selection';
 
-/** Presents real selected-product information alongside the retained theme demonstration content. */
+/** Presents only real selected-product information in a compact preview. */
 @Component({ selector: 'app-product-quick-view', standalone: false,
   templateUrl: './product-quick-view.component.html', styleUrl: './product-quick-view.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush })
@@ -16,12 +16,15 @@ export class ProductQuickViewComponent {
   });
   readonly chosen = signal('');
   readonly failed = signal<ReadonlySet<string>>(new Set());
-  readonly fallback = 'assets/images/product-img/electronics/electronics-bg-trans-01-a-1.webp';
   readonly images = computed(() => (this.product()?.files || [])
-    .filter(file => file.contentType.startsWith('image/') && !this.failed().has(file.url))
+    .filter(file => file.contentType.startsWith('image/') && !!file.url && !this.failed().has(file.url))
     .sort((a,b) => Number(b.isDefault) - Number(a.isDefault) || a.id - b.id));
-  readonly image = computed(() => this.images().find(file => file.url === this.chosen())?.url || this.images()[0]?.url || this.fallback);
+  readonly image = computed(() => this.images().find(file => file.url === this.chosen())?.url || this.images()[0]?.url || null);
   readonly imagePosition = computed(() => this.images().findIndex(file => file.url === this.image()) + 1);
+  readonly viewers = computed(() => {
+    const state = this.quick.state();
+    return state.product?.id === this.product()?.id && state.activity?.showViewers && state.activity.viewerCount > 0 ? state.activity : null;
+  });
   readonly saving = computed(() => {
     const product = this.product();
     return product?.price != null && product.currentPrice != null && product.price > 0 && product.currentPrice >= 0 && product.currentPrice < product.price
@@ -39,9 +42,9 @@ export class ProductQuickViewComponent {
     const product = this.product();
     return product ? variantChoices(product, product.variants || [], key) : [];
   }
-  /** Uses a placeholder if a saved image fails, without an infinite image-error loop. */
+  /** Removes a failed image so the next actual image or a neutral empty state is shown. */
   imageFailed(event: Event): void {
     const url = (event.target as HTMLImageElement).getAttribute('src');
-    if (url && url !== this.fallback) this.failed.update(current => new Set([...current, url]));
+    if (url) this.failed.update(current => new Set([...current, url]));
   }
 }

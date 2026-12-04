@@ -52,6 +52,7 @@
         <p>{{receipt.address.name}} · {{receipt.address.phone}}<br>{{receipt.address.line1}} {{receipt.address.line2}} {{receipt.address.line3}} · {{receipt.address.pincode}}</p>
         @for(item of receipt.items; track item.productId){<div class="rbt-cart-subttotal"><p>{{item.name}} × {{item.quantity}}@if(item.fulfillment?.length){@for(part of item.fulfillment;track part.id){<small class="d-block">{{part.quantity}} × {{part.statusName}}</small>}}</p><p>{{item.totalAmount | currency:'INR'}}</p></div>}
         @if(receipt.couponApplied){<p>Coupon {{receipt.couponApplied}}: −{{receipt.discountAmount | currency:'INR'}}</p>}
+        <p>Delivery charge: {{(receipt.deliveryCharge ?? 0) | currency:'INR'}}</p>
         <h3 class="h5">Original total: {{receipt.totalAmount | currency:'INR'}}</h3>@if(receipt.financials;as amounts){<p>Cancelled amount: {{amounts.cancelledAmount|currency:'INR'}} · Recorded refunds: {{amounts.refundedAmount|currency:'INR'}}</p><h3 class="h5">Net order value: {{amounts.netAmount|currency:'INR'}}</h3>}
         <p>Your order is recorded. No online payment has been collected.</p>
         <a routerLink="/products" class="rbt-btn">Continue shopping</a>
@@ -96,12 +97,12 @@
             <div class="rbt-title-part d-flex mb--12 justify-content-between align-items-center"><h3 class="title h5 mb--0">Order summary</h3><a routerLink="/cart">Edit cart</a></div>
             <app-cart-coupon (changed)="load()" [disabled]="placing() || !!pending()"></app-cart-coupon>
             @if(quote(); as summary){
-              @for(item of summary.items; track item.productId){<div class="checkout-summary-line"><span>{{item.name}}<small>{{item.quantity}} × {{item.unitPrice | currency:'INR'}}</small></span><strong>{{item.totalAmount | currency:'INR'}}</strong></div>}
+              @for(item of summary.items; track item.productId){<div class="checkout-summary-line"><span>{{item.name}}<small>{{item.quantity}} × {{item.unitPrice | currency:'INR'}}</small>@if(item.isFreeDeliveryEnabled){<small>Free delivery</small>}</span><strong>{{item.totalAmount | currency:'INR'}}</strong></div>}
               @if(!summary.items.length){<p>Your cart is empty.</p><a routerLink="/products">Continue shopping</a>}
               @else {
                 <div class="rbt-cart-subttotal mt--20"><p>Subtotal ({{summary.quantity}} items)</p><p>{{(summary.subtotal ?? summary.totalAmount) | currency:'INR'}}</p></div>
                 @if(summary.couponCode){<div class="rbt-cart-subttotal"><p>Coupon ({{summary.couponCode}})</p><p>−{{summary.discountAmount | currency:'INR'}}</p></div>}
-                <div class="rbt-cart-subttotal"><p>Delivery charge</p><p>{{0 | currency:'INR'}}</p></div>
+                <div class="rbt-cart-subttotal"><p>Delivery charge</p><p>{{summary.deliveryCharge === 0 || summary.isFreeDelivery ? 'Free' : summary.deliveryCharge != null ? (summary.deliveryCharge | currency:'INR') : 'Select address'}}</p></div>
                 <hr><div class="rbt-cart-subttotal"><strong>Total</strong><strong>{{summary.totalAmount | currency:'INR'}}</strong></div>
               }
             }
@@ -138,7 +139,7 @@
 
 <app-template-overlays kind="quickviewEditCartModal" variant="checkout"></app-template-overlays>
 
-<app-footer kind="footer" variant="checkout"></app-footer>
+<app-footer></app-footer>
 
 <app-login></app-login>
 

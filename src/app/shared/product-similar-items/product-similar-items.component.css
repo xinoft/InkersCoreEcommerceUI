@@ -1,0 +1,27 @@
+:host { display:block; }
+.similar-product-card { height:100%; }
+.similar-product-card .inner { height:100%; display:flex; flex-direction:column; }
+.similar-product-card .rbt-card-body { flex:1; display:flex; flex-direction:column; }
+.similar-product-card .rbt-card-title a,.similar-product-card .rbt-card-subtitle { display:block; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.similar-product-card .prd-btn-grp { margin-top:auto; padding-top:12px; }
+.similar-product-media { position:relative; overflow:hidden; }
+.similar-product-image { display:block; aspect-ratio:1246 / 976; overflow:hidden; }
+.similar-product-image app-comparison-image { height:100%; min-height:0; }
+.similar-viewer-badge { cursor:help; }
+.similar-viewer-badge:focus-visible { outline:2px solid var(--color-heading); }
+.similar-product-meta { display:flex; flex-wrap:wrap; gap:8px; align-items:center; font-size:13px; }
+.fbt-heading-row { display:flex; align-items:flex-end; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.fbt-carousel-navigation { display:flex; gap:8px; margin-left:auto; padding-bottom:8px; position:relative; z-index:2; }
+.fbt-carousel-arrow { display:grid; place-items:center; width:38px; height:38px; border:0; border-radius:50%; background:var(--color-gray-200,#e9eaec); color:var(--color-heading,#111); }
+.fbt-carousel-arrow:not(:disabled):hover { background:var(--color-primary); color:white; }
+.fbt-carousel-arrow:disabled { opacity:.45; cursor:default; }
+.fbt-carousel-arrow:focus-visible { outline:2px solid var(--color-primary); outline-offset:2px; }
+.fbt-carousel-track { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px) / 4); gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; align-items:stretch; padding:4px 0; }
+.fbt-carousel-track::-webkit-scrollbar { display:none; }
+.fbt-carousel-card { min-width:0; scroll-snap-align:start; }
+@media(max-width:1199px) { .fbt-carousel-track { grid-auto-columns:calc((100% - 32px) / 3); } }
+@media(max-width:767px) { .fbt-carousel-track { grid-auto-columns:calc((100% - 16px) / 2); } .fbt-carousel-navigation { padding:4px 0; } }
+@media(max-width:479px) { .fbt-carousel-track { grid-auto-columns:100%; } }
+@media(max-width:575px) {
+  .similar-product-meta app-product-rating { --product-rating-star-size:14px; --product-rating-star-gap:3px; }
+}

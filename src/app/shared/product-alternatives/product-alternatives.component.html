@@ -16,6 +16,7 @@
           <div class="alternative-pricing">
             @if(data().reviewsEnabled) {<app-product-rating [average]="item.averageRating" [count]="item.reviewCount"></app-product-rating>}
             <app-product-price [product]="product"></app-product-price>
+            <app-stock-warning [stockCount]="product.stockCount" />
           </div>
           <div class="alternative-action"><app-add-to-cart [product]="product" [compact]="true"></app-add-to-cart></div>
         </article>

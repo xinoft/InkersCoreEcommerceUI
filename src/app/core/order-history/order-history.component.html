@@ -55,7 +55,7 @@
               }</tbody>
             </table>
           </div>
-          @if(order.financials;as amounts){<dl class="order-financial-summary" aria-label="Order value breakdown"><div><dt>Original total</dt><dd>{{amounts.originalAmount|currency:'INR'}}</dd></div><div><dt>Cancelled amount</dt><dd>{{amounts.cancelledAmount|currency:'INR'}}</dd></div><div><dt>Recorded refunds</dt><dd>{{amounts.refundedAmount|currency:'INR'}}</dd></div>@if(amounts.cancellationRefundedAmount){<div><dt>Cancellation refunds</dt><dd>{{amounts.cancellationRefundedAmount|currency:'INR'}}</dd></div>}<div><dt>Net order value</dt><dd>{{amounts.netAmount|currency:'INR'}}</dd></div></dl>}
+          @if(order.financials;as amounts){<dl class="order-financial-summary" aria-label="Order value breakdown">@if(order.deliveryCharge != null){<div><dt>Delivery charge</dt><dd>{{order.deliveryCharge|currency:'INR'}}</dd></div>}<div><dt>Original total</dt><dd>{{amounts.originalAmount|currency:'INR'}}</dd></div><div><dt>Cancelled amount</dt><dd>{{amounts.cancelledAmount|currency:'INR'}}</dd></div><div><dt>Recorded refunds</dt><dd>{{amounts.refundedAmount|currency:'INR'}}</dd></div>@if(amounts.cancellationRefundedAmount){<div><dt>Cancellation refunds</dt><dd>{{amounts.cancellationRefundedAmount|currency:'INR'}}</dd></div>}<div><dt>Net order value</dt><dd>{{amounts.netAmount|currency:'INR'}}</dd></div></dl>}
           @if(order.canCancel || order.canReturn){<div class="request-actions order-request-actions">
             @if(order.canCancel){<button type="button" (click)="openRequest(order.id,null,1,order.orderNumber)">Request order cancellation</button>}
             @if(order.canReturn){<button type="button" (click)="openRequest(order.id,null,2,order.orderNumber)">Request order return</button>}
@@ -67,6 +67,7 @@
     }
   </div></section>
 </div></div></main>
+<app-footer></app-footer>
 <app-login></app-login>
 
 

@@ -1,5 +1,6 @@
 import { inject } from '@angular/core';
 import { CartService } from '../services/cart.service';
+import { CartDeliveryEstimateService } from '../services/cart-delivery-estimate.service';
 import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { StorefrontPage } from '../models/storefront-page';
 
@@ -13,6 +14,7 @@ import { StorefrontPage } from '../models/storefront-page';
 })
 export class SideCartComponent {
  readonly cart = inject(CartService);
+ readonly delivery = inject(CartDeliveryEstimateService);
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
  closeCart(event: MouseEvent): void {
