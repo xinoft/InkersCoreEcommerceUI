@@ -1411,7 +1411,6 @@ if (document.querySelector('.rbt-progress-parent path')) {
                 rbtJs.RbtnavEffectActivation();
             })
             rbtJs.RbtcartCountdown();
-            rbtJs.RbtbottomTools();
             rbtJs.RbthoverTab();
             rbtJs.RbtcollapseText();
             rbtJs.RbtImgSelect();
@@ -4469,20 +4468,6 @@ if (document.querySelector('.rbt-progress-parent path')) {
                     resetCountdown();
                 }
             }, 100);
-        },
-
-        RbtbottomTools: function () {
-            $(window).scroll(function () {
-                var scrollTop = $(window).scrollTop();
-
-                var threshold = 400;
-
-                if (scrollTop >= threshold) {
-                    $('.rbt-toolbar').addClass('visible');
-                } else {
-                    $('.rbt-toolbar').removeClass('visible');
-                }
-            });
         },
 
         RbthoverTab: function () {

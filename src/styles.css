@@ -1,5 +1,11 @@
 /* Original template styles are loaded in their original order from index.html. */
 
+@media (max-width: 1199.98px) {
+  :root { --storefront-mobile-nav-height: calc(55px + env(safe-area-inset-bottom, 0px)); }
+  .rbt-progress-parent { bottom: calc(var(--storefront-mobile-nav-height) + 12px); }
+  .rbt-minicart-bottom-section.rbt-minicart-bottom-section-active { bottom: var(--storefront-mobile-nav-height) !important; }
+}
+
 /* Shared template corner actions for every live product listing. Keep them visible on touch devices. */
 .rbt-card .listing-corner.rbt-right-corner-portion { right:0; bottom:0; opacity:1; visibility:visible; z-index:4; }
 .rbt-card .listing-corner .listing-quick-actions { position:static; display:flex; flex-direction:column; align-items:center; gap:6px; opacity:1; visibility:visible; transform:none; }

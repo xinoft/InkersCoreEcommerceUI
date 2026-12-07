@@ -32,6 +32,8 @@ for (const width of [320, 360, 390, 430]) {
     await page.setViewportSize({ width, height: 844 });
     await openHomepage(page);
     const header = page.locator('.storefront-header-row');
+    const headerHeight = await page.locator('.storefront-header .rbt-header-middle-one').boundingBox();
+    expect(headerHeight!.height).toBeCloseTo(62, 0);
     const logo = await header.getByRole('link', { name: 'Home' }).boundingBox();
     const search = header.getByRole('button', { name: 'Search', exact: true });
     const searchBox = await search.boundingBox();
@@ -41,6 +43,19 @@ for (const width of [320, 360, 390, 430]) {
     expect(logo!.x + logo!.width).toBeLessThanOrEqual(searchBox!.x + 1);
     expect(menu!.height).toBeGreaterThanOrEqual(44);
     expect(searchBox!.width).toBeGreaterThanOrEqual(44);
+    for (const selector of ['[aria-label="Search"]', '[aria-label="Compare products"]', '[aria-label="Cart"]']) {
+      const action = header.locator(selector);
+      const button = await action.boundingBox();
+      const icon = await action.locator('i').boundingBox();
+      expect(Math.abs((icon!.y + icon!.height / 2) - (button!.y + button!.height / 2))).toBeLessThanOrEqual(1);
+      expect(Math.abs((icon!.x + icon!.width / 2) - (button!.x + button!.width / 2))).toBeLessThanOrEqual(1);
+      const visualSize = await action.evaluate(element => ({
+        icon: getComputedStyle(element.querySelector('i')!).fontSize,
+        background: getComputedStyle(element, '::after').width
+      }));
+      expect(visualSize.icon).toBe('18px');
+      expect(visualSize.background).toBe('40px');
+    }
     await search.click();
     const panel = page.locator('#storefront-search-panel');
     await expect(panel.getByText('Recent searches')).toBeVisible();

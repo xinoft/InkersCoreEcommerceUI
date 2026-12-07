@@ -19,7 +19,13 @@ for (const mobile of [false, true]) {
   await expect(page.locator('.rbt-preloader')).toBeHidden();
   if(mobile) await page.locator('.hamberger-button:visible').first().click();
   else await page.getByRole('button',{name:'Shop by Categories'}).click();
-  const nav = page.locator(mobile ? '#rbt-tab-pane-mobilemenu-1 app-category-navigation' : '#header-categories app-category-navigation').first();
+  const nav = page.locator(mobile ? '.popup-mobile-menu app-category-navigation' : '#header-categories app-category-navigation');
+  if(mobile) {
+   const drawer=page.locator('.popup-mobile-menu');
+   await expect(nav).toHaveCount(1);
+   await expect(drawer.locator('input[type="search"], [role="tablist"]')).toHaveCount(0);
+   await expect(drawer.getByRole('link',{name:'All Products',exact:true})).toBeVisible();
+  }
   const rootToggle=nav.getByRole('button',{name:'Subcategories of Fashion'});
   await rootToggle.click();
   if(!mobile) {
@@ -73,6 +79,12 @@ test('single-row header opens the full category list and keeps the live actions'
   const panel = header.locator('#header-categories');
   await expect(panel).toBeVisible();
   await expect(panel.locator('.mainmenu > li').last().getByRole('link',{name:'All Products'})).toHaveAttribute('href','/products');
+  const allProducts = panel.getByRole('link', { name: 'All Products', exact: true });
+  await expect(allProducts.locator('i, svg')).toHaveCount(0);
+  expect(await allProducts.evaluate(link => ['::before', '::after'].every(pseudo => {
+    const style = getComputedStyle(link, pseudo);
+    return style.display === 'none' || style.content === 'none' || style.content === 'normal';
+  }))).toBe(true);
   await panel.getByRole('button', { name: 'Subcategories of Fashion' }).click();
   await panel.getByRole('button', { name: 'Subcategories of Women' }).click();
   await panel.getByRole('link', { name: 'Dresses' }).click();

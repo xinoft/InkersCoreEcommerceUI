@@ -1,6 +1,4 @@
-import { WishlistService } from '../services/wishlist.service';
-import { ProductComparisonService } from '../services/product-comparison.service';
-import { Component, ChangeDetectionStrategy, inject, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input } from '@angular/core';
 import { StorefrontPage } from '../models/storefront-page';
 
 @Component({
@@ -12,8 +10,6 @@ import { StorefrontPage } from '../models/storefront-page';
  preserveWhitespaces: true,
 })
 export class TemplateUtilitiesComponent {
- readonly comparison = inject(ProductComparisonService);
- readonly wishlist = inject(WishlistService);
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
 }

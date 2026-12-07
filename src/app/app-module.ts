@@ -6,6 +6,7 @@ import { App } from './app';
 import { ServiceWorkerModule } from '@angular/service-worker';
 import { ComparisonTrayComponent } from './shared/product-comparison/comparison-tray.component';
 import { storefrontApiInterceptor } from './shared/services/storefront-api.interceptor';
+import { MobileBottomNavigationComponent } from './shared/mobile-bottom-navigation/mobile-bottom-navigation.component';
 
 @NgModule({
   declarations: [App],
@@ -13,6 +14,7 @@ import { storefrontApiInterceptor } from './shared/services/storefront-api.inter
     BrowserModule,
     AppRoutingModule,
     ComparisonTrayComponent,
+    MobileBottomNavigationComponent,
 
     ServiceWorkerModule.register('ngsw-worker.js', {
       enabled: !isDevMode(),

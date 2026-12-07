@@ -79,6 +79,14 @@
 }
 
 @media (max-width: 575px) {
+  .storefront-header {
+    --storefront-phone-header-height: 62px;
+  }
+
+  .storefront-header .rbt-header-wrapper-three.rbt-header-wrapper-one .rbt-header-middle-one {
+    min-height: var(--storefront-phone-header-height);
+  }
+
   .storefront-header-row {
     gap: 8px;
   }
@@ -112,6 +120,8 @@
   .storefront-header-row .hamberger-button {
     width: 44px;
     height: 44px;
+    font-size: 13px;
+    background: transparent;
   }
 
   .storefront-header-row .header-right .rbt-quick-access {
@@ -121,10 +131,32 @@
   .storefront-header-row .header-right .rbt-round-btn {
     width: 44px;
     height: 44px;
-    font-size: 20px;
+    font-size: 18px;
+    background: transparent !important;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  /* Reduce the visible 44px backgrounds to 40px without shrinking the touch targets. */
+  .storefront-header-row .header-right .rbt-round-btn::after,
+  .storefront-header-row .hamberger-button::after {
+    inset: 2px;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    transform: none;
+  }
+
+  .storefront-header-row .hamberger-button::after { border-radius: 4px; }
+
+  .storefront-header-row .header-right .rbt-round-btn > i {
+    line-height: 1;
+    margin: 0;
   }
 
   .rbt-search-dropdown[data-live-search] {
-    max-height: calc(100dvh - 68px);
+    max-height: calc(100dvh - var(--storefront-phone-header-height));
   }
 }
