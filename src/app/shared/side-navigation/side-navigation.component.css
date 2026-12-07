@@ -1,1 +1,11 @@
 :host { display: contents; }
+
+@media (max-width: 575px) {
+  .popup-mobile-menu .close-button,
+  .popup-mobile-menu .search-btn,
+  .popup-mobile-menu .nav-link {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .popup-mobile-menu input[type='search'] { min-height: 44px; }
+}

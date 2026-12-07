@@ -56,7 +56,8 @@ test('unconfigured Google gives an actionable message without removing template 
   const modal = page.locator('#signinModal');
   await expect(modal.getByRole('alert')).toContainText('not been configured');
   await expect(modal.getByRole('button', { name: 'Continue with Facebook' })).toBeVisible();
-  await expect(modal.locator('.rbt-log-slide-activation')).toBeVisible();
+  await expect(modal.getByRole('button', { name: 'Continue with Google' })).toBeVisible();
+  await expect(modal.getByRole('tab', { name: 'Phone Number' })).toBeVisible();
   await modal.locator('[data-bs-target="#signupModal"]').click();
   await expect(page.locator('#signupModal')).toBeVisible();
 });

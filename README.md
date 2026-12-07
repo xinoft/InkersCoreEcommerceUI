@@ -16,11 +16,10 @@ Development: http://localhost:4300
 For the installable PWA and offline support:
 
 ```sh
-npm run build
 npm run preview
 ```
 
-Production/PWA preview: http://localhost:4302. Install from your browser's app installation menu. Service workers are enabled in production. A deployed installation needs HTTPS; localhost supports local PWA testing.
+Optimized local PWA preview: http://localhost:4302. Install from your browser's app installation menu. Service workers are enabled in optimized builds. A deployed installation needs HTTPS; localhost supports local PWA testing. Use `npm run build` separately for the deployable production bundle pointing to Hugzy's API.
 
 ## Requested structure
 
@@ -86,12 +85,20 @@ Start the API with its InkersCore launch profile (HTTPS port 7264), then run `np
 after changing the proxy. No login or bearer token is needed. Restart the API after
 building the new controller if an older instance is still running.
 
-For production, forward `/api/ecommerce/*` from the storefront origin to the API, keeping
-that path unchanged. If using another API origin, override the `ECOMMERCE_API_URL`
-injection token and configure the corresponding allowed origin on the API.
-The local PWA preview forwards this public path to `https://localhost:7264` by default;
-set `ECOMMERCE_API_ORIGIN` to change its target. Its relaxed localhost development
-certificate validation is only for this preview server.
+Production builds (`npm run build`) replace `src/environments/environment.ts` with
+`src/environments/environment.production.ts`, so the storefront API requests go directly to
+`https://api.hugzy.in/api/ecommerce/*`. One HTTP interceptor handles all storefront API services,
+including session, cart, search, checkout and payments, and enables credentialed requests only
+for those routed API calls. The production API must allow the storefront HTTPS origin in
+its credentialed CORS policy (including `https://hugzy.in` and `https://www.hugzy.in`).
+The host-only session and antiforgery cookies remain on the API host; both storefront and API
+should be served over HTTPS on the same Hugzy site. No secrets belong in a frontend environment file.
+
+Local development uses relative `/api/ecommerce/*` URLs through `proxy.conf.json`.
+`npm run preview` builds an optimized PWA with local API routing in a separate
+`dist/inkers-core-ecommerce-ui-preview/browser` directory, then forwards requests to
+`https://localhost:7264` by default. Set `ECOMMERCE_API_ORIGIN` to change the preview server target.
+The relaxed localhost certificate validation is only for this development proxy.
 
 Category links navigate to `/products?categoryId=<id>`. The separate `product-catalog`
 component calls `GET /api/ecommerce/products?categoryId=<id>` anonymously and displays
@@ -168,7 +175,7 @@ npm run build
 npm run test:e2e
 ```
 
-Browser tests run against the production build and cover desktop/mobile layouts, shared mini-cart controls, cart quantities, checkout input, product galleries, shop filters, route cleanup and offline PWA navigation. They use installed Chrome; set `CHROME_PATH` to another Chrome installation if needed.
+Browser tests run against the separate optimized local preview build so they cannot accidentally use the deployed production API. They cover desktop/mobile layouts, shared mini-cart controls, cart quantities, checkout input, product galleries, shop filters, route cleanup and offline PWA navigation. They use installed Chrome; set `CHROME_PATH` to another Chrome installation if needed.
 
 For visual comparisons, start `npm start` and `node tools/serve.mjs --reference` in separate terminals, then run:
 

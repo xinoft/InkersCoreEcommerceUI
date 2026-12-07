@@ -14,6 +14,8 @@ for (const width of [1440, 390]) {
     await page.route('**/api/ecommerce/categories', route=>route.fulfill({json:[]}));
     await page.route('**/api/ecommerce/auth/me', route=>route.fulfill({json:customer}));
     await page.route('**/api/ecommerce/wishlist', route=>route.fulfill({json:{items:[],csrfToken:'csrf'}}));
+    await page.route('**/api/ecommerce/payments/methods', route=>route.fulfill({json:{cashOnDeliveryEnabled:true,razorpayEnabled:false,mode:1}}));
+    await page.route('**/api/ecommerce/payments/active', route=>route.fulfill({status:204}));
     await page.route('**/api/ecommerce/addresses{,/**}', async route=>{
       const method=route.request().method(), path=new URL(route.request().url()).pathname;
       if(method==='GET') return route.fulfill({json:{addresses,defaultId,csrfToken:'csrf'}});

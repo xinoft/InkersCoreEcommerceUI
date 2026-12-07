@@ -42,6 +42,12 @@
           },
           "configurations": {
             "production": {
+              "fileReplacements": [
+                {
+                  "replace": "src/environments/environment.ts",
+                  "with": "src/environments/environment.production.ts"
+                }
+              ],
               "budgets": [
                 {
                   "type": "initial",
@@ -64,6 +70,10 @@
                 "scripts": true,
                 "fonts": false
               }
+            },
+            "preview": {
+              "fileReplacements": [],
+              "outputPath": "dist/inkers-core-ecommerce-ui-preview"
             },
             "development": {
               "optimization": false,

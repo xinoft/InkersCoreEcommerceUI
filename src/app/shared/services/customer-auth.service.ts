@@ -1,5 +1,6 @@
 import { CartService } from './cart.service';
 import { DeliveryAddressSelectionService } from './delivery-address-selection.service';
+import { StorefrontSearchService } from './storefront-search.service';
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient, HttpErrorResponse } from '@angular/common/http';
 import { firstValueFrom } from 'rxjs';
@@ -15,6 +16,7 @@ export class CustomerAuthService {
   private readonly http = inject(HttpClient);
   private readonly cart = inject(CartService);
   private readonly deliverySelection = inject(DeliveryAddressSelectionService);
+  private readonly search=inject(StorefrontSearchService);
   private readonly base = '/api/ecommerce/auth';
   private csrf = '';
   private checkedSession = false;
@@ -39,7 +41,7 @@ export class CustomerAuthService {
   private async post(path: string, body: unknown): Promise<GoogleLoginResult> {
     const result = await firstValueFrom(this.http.post<GoogleLoginResult>(this.base + path, body,
       { headers: { 'X-Storefront-CSRF': this.csrf } }));
-    if (result.customer) { await this.cart.afterLogin(); this.customer.set(result.customer); }
+    if (result.customer) { await this.cart.afterLogin(); this.customer.set(result.customer); this.search.afterLogin(); }
     return result;
   }
   google(credential: string) { return this.post('/google', { credential }); }
@@ -49,6 +51,7 @@ export class CustomerAuthService {
     await firstValueFrom(this.http.post(this.base + '/logout', {}, { headers: { 'X-Storefront-CSRF': this.csrf } }));
     this.deliverySelection.clear();
     this.customer.set(null);
+    this.search.afterLogout();
     await this.cart.refresh(true);
   }
   errorMessage(error: unknown): string {

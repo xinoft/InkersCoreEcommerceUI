@@ -34,13 +34,22 @@ export class CheckoutService {
   find(operationId: string): Promise<CheckoutOrder> {
     return firstValueFrom(this.http.get<CheckoutOrder>(this.base + '/orders/' + operationId).pipe(timeout(15000)));
   }
+  /** Refreshes and returns the session-specific antiforgery token for online payment mutations. */
+  async paymentToken(): Promise<string> {
+    await this.addresses();
+    return this.csrf;
+  }
   message(error: unknown): string {
-    if (error instanceof HttpErrorResponse) {
-      if (error.status === 401) return 'Your session expired. Please sign in again to checkout.';
-      if (error.error?.message) return error.error.message;
-      if (error.status === 403) return 'Please refresh checkout and try again.';
-      if (error.status === 400) return 'Please check the address details and try again.';
-    }
-    return 'We could not confirm your request. Please retry; the same order will not be placed twice.';
+    return error instanceof HttpErrorResponse ? this.httpMessage(error) : 'We could not confirm your request. Please retry; the same order will not be placed twice.';
+  }
+
+  private httpMessage(error: HttpErrorResponse): string {
+    if (error.status === 401) return 'Your session expired. Please sign in again to checkout.';
+    return error.error?.message || this.statusMessage(error.status);
+  }
+
+  private statusMessage(status: number): string {
+    const messages: Record<number, string> = { 403: 'Please refresh checkout and try again.', 400: 'Please check the address details and try again.' };
+    return messages[status] ?? 'We could not confirm your request. Please retry; the same order will not be placed twice.';
   }
 }

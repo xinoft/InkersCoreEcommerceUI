@@ -4,7 +4,7 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
 import { StorefrontCategory } from '../models/storefront-category';
 
-// Route /api/ecommerce to the API at the web server in production.
+// Use the common relative path; the storefront interceptor selects the configured API origin.
 export const ECOMMERCE_API_URL = new InjectionToken<string>('ECOMMERCE_API_URL', {
   providedIn: 'root', factory: () => '/api/ecommerce',
 });

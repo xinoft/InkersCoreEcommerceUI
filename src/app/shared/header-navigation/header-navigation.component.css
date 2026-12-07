@@ -29,6 +29,10 @@
   pointer-events: auto;
 }
 
+.storefront-search-backdrop{border:0;padding:0;background:rgb(0 0 0 / 55%);position:fixed;inset:0;z-index:9;width:100%;height:100%;}
+.rbt-search-dropdown[data-live-search]{z-index:10;max-height:calc(100vh - 60px);overflow:auto;scrollbar-width:thin;}
+.search-trigger-active[data-live-search]{border:0;background:transparent;}
+
 .storefront-category-menu {
   position: relative;
   --category-panel-width: 280px;
@@ -76,11 +80,38 @@
 
 @media (max-width: 575px) {
   .storefront-header-row {
-    gap: 4px;
+    gap: 8px;
+  }
+
+  .storefront-header-row > .header-left {
+    flex: 1 1 0;
+    min-width: 0;
   }
 
   .storefront-header-row .rbt-header-content {
-    gap: 8px;
+    gap: 8px !important;
+  }
+
+  .storefront-header-row .header-info {
+    min-width: 0;
+  }
+
+  /* The template absolutely centers the logo on phones, which overlaps the actions at 320px. */
+  .storefront-header-row .header-info .logo {
+    position: static;
+    transform: none;
+  }
+
+  .storefront-header-row .header-info .logo a img {
+    width: 112px;
+    max-width: 100%;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .storefront-header-row .hamberger-button {
+    width: 44px;
+    height: 44px;
   }
 
   .storefront-header-row .header-right .rbt-quick-access {
@@ -88,8 +119,12 @@
   }
 
   .storefront-header-row .header-right .rbt-round-btn {
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
     font-size: 20px;
+  }
+
+  .rbt-search-dropdown[data-live-search] {
+    max-height: calc(100dvh - 68px);
   }
 }

@@ -1,0 +1,9 @@
+@media (max-width: 575px) {
+  .mobile-video-track .rbt-youtube-iframe iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: 9 / 16;
+  }
+}

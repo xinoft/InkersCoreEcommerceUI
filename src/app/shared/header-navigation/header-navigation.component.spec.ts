@@ -9,6 +9,9 @@ import { EcommerceCategoriesService } from '../services/ecommerce-categories.ser
 import { ProductComparisonService } from '../services/product-comparison.service';
 import { WishlistService } from '../services/wishlist.service';
 import { HeaderNavigationComponent } from './header-navigation.component';
+import { StorefrontSearchComponent } from '../storefront-search/storefront-search.component';
+import { StorefrontSearchService } from '../services/storefront-search.service';
+import { of } from 'rxjs';
 
 describe('Storefront header', () => {
   const comparisonCount = signal(2);
@@ -21,9 +24,10 @@ describe('Storefront header', () => {
     wishlistItems.set([{}, {}]);
     TestBed.configureTestingModule({
       declarations: [HeaderNavigationComponent, CategoryNavigationComponent],
-      imports: [CommonModule, RouterModule],
+      imports: [CommonModule, RouterModule, StorefrontSearchComponent],
       providers: [
         provideRouter([]),
+        {provide:StorefrontSearchService,useValue:{context:()=>of({recent:[],popular:[],products:[],isTrending:false,isSignedIn:false})}},
         { provide: ProductComparisonService, useValue: { count: comparisonCount } },
         { provide: CartService, useValue: { count: cartCount } },
         { provide: WishlistService, useValue: { items: wishlistItems } },
@@ -34,6 +38,16 @@ describe('Storefront header', () => {
         } },
       ],
     });
+  });
+
+  it('opens and closes the Angular-owned live search panel',()=>{
+    const fixture=TestBed.createComponent(HeaderNavigationComponent);fixture.detectChanges();
+    const trigger:HTMLButtonElement=fixture.nativeElement.querySelector('.search-trigger-active');
+    trigger.click();fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-storefront-search')).not.toBeNull();
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    fixture.componentInstance.closeSearch();fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('app-storefront-search')).toBeNull();
   });
 
   it('uses one template header with live counts and the existing action hooks across variants', () => {

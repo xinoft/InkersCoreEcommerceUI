@@ -21,7 +21,19 @@ export class HeaderNavigationComponent {
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
  readonly categoriesOpen = signal(false);
+ readonly searchOpen=signal(false);
  private readonly element = inject(ElementRef<HTMLElement>);
+
+ toggleSearch():void {
+   if(this.searchOpen()){this.closeSearch();return;}
+   this.closeCategories();this.searchOpen.set(true);
+ }
+
+ closeSearch():void {
+   if(!this.searchOpen())return;
+   this.searchOpen.set(false);
+   (this.element.nativeElement.querySelector('.search-trigger-active') as HTMLElement|null)?.focus();
+ }
 
  toggleCategories(): void {
    this.categoriesOpen.update(open => !open);

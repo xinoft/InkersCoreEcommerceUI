@@ -1,0 +1,28 @@
+@if(videos().length){
+  <section class="rbt-component-area rbt-products-area rbt-section-gap rbt-bg-color-gray-light" aria-label="YouTube Shorts">
+    <div class="container">
+      <div class="row">
+        <div class="col-lg-12">
+          <div class="rbt-component-section-title text-center border-0 p-0 align-items-center">
+            <h2 class="rbt-title rbt-scroll-trigger fade_in animation-order-1"><span class="rbt-bold--text">We are on </span>YouTube Shorts</h2>
+          </div>
+        </div>
+      </div>
+      <div #videoTrack class="row row--12 mt_dec--24 rbt-mobile-row mobile-video-track">
+        @for(video of videos();track video.id;let index=$index){
+          <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-6 col-6 mt--24 mobile-video-card">
+            <div class="rbt-youtube-iframe">
+              <iframe class="autoplay-video" [src]="video.src" [title]="'YouTube Short '+(index+1)" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+          </div>
+        }
+      </div>
+      @if(videos().length>1){
+        <div class="mobile-video-controls" aria-label="YouTube Shorts navigation">
+          <button type="button" aria-label="Previous YouTube Short" (click)="videoTrack.scrollBy({left:-videoTrack.clientWidth,behavior:'smooth'})"><i class="fa-regular fa-arrow-left" aria-hidden="true"></i></button>
+          <button type="button" aria-label="Next YouTube Short" (click)="videoTrack.scrollBy({left:videoTrack.clientWidth,behavior:'smooth'})"><i class="fa-regular fa-arrow-right" aria-hidden="true"></i></button>
+        </div>
+      }
+    </div>
+  </section>
+}

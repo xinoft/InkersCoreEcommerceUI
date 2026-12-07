@@ -24,7 +24,11 @@ export interface HomepageWeeklyItem {isEnabled:boolean;isCustomized:boolean;head
 /** Product hotspots use percentages so image resizing preserves their positions. */
 export interface HomepageLookbookPoint {id:string;productId:number;x:number;y:number;}
 export interface HomepageLookbook {isEnabled:boolean;isCustomized:boolean;heading:string|null;imageUrl:string|null;points:HomepageLookbookPoint[];products:StorefrontProduct[];}
-export interface HomepageConfiguration {hero?:HomepageHero;topSelling?:HomepageTopSelling;lookbook?:HomepageLookbook;weeklyItem?:HomepageWeeklyItem;clearance?:HomepageClearance;banners?:HomepageBanners;designId:number;isCustomized:boolean;collection?:HomepageCollection;recommendations?:HomepageRecommendations;carouselEnabled?:boolean;headingStripEnabled?:boolean;headingStripCustomized?:boolean;headingItems?:{id:string;heading:string;url:string|null}[];slides:HomepageCarouselSlide[];}
+/** Public Shorts selection; contains only canonical video identifiers. */
+export interface HomepageYoutubeShorts {isEnabled:boolean;videoIds:string[];}
+/** Public Instagram selection containing only canonical Reel shortcodes. */
+export interface HomepageInstagramReels {isEnabled:boolean;videoIds:string[];}
+export interface HomepageConfiguration {instagramReels?:HomepageInstagramReels;youtubeShorts?:HomepageYoutubeShorts;hero?:HomepageHero;topSelling?:HomepageTopSelling;lookbook?:HomepageLookbook;weeklyItem?:HomepageWeeklyItem;clearance?:HomepageClearance;banners?:HomepageBanners;designId:number;isCustomized:boolean;collection?:HomepageCollection;recommendations?:HomepageRecommendations;carouselEnabled?:boolean;headingStripEnabled?:boolean;headingStripCustomized?:boolean;headingItems?:{id:string;heading:string;url:string|null}[];slides:HomepageCarouselSlide[];}
 /** Reads public homepage configuration; unavailable or unconfigured installations keep their template layout. */
 @Injectable({providedIn:'root'})
 export class HomepageService {

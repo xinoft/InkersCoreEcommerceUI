@@ -64,14 +64,14 @@
         </div>
         <div class="rbt-shop-tools-wrapper rbt-shop-tools-wrapper-var-one mt--20 mt_sm--12">
             <div class="rbt-shop-tool-content rbt-shop-view-var-wrapper sm_w-100 md_w-100">
-                <p class="rbt-shop-tools-title h6">{{ resultSummary() }}</p>
+                <p class="rbt-shop-tools-title h6">{{ resultSummary() }} @if(selectedSearch();as keyword){<span class="catalog-search-keyword"> · Search: “{{keyword}}”</span>}</p>
                 <div class="catalog-layout-controls d-none d-lg-flex" role="group" aria-label="Products per row">
                     @for (count of [2,3,4]; track count) { <button type="button" [class.active]="columns() === count" [attr.aria-pressed]="columns() === count" [attr.aria-label]="count + ' products per row'" [title]="count + ' products per row'" (click)="chooseColumns(count,$event)"><i class="fa-regular" [class.fa-grid-2]="count === 2" [class.fa-grid]="count === 3" [class.fa-grid-4]="count === 4"></i></button> }
                 </div>
                 <div class="rbt-shop-tools-title h3 rbt--text-color-heading d-flex w-100 justify-content-end d-lg-none">
                     <div class="rbt-modern-select rbt-shop-view-sort-select-one rbt-shop-sort-icon-only">
                         <select class="rbt-select-activation rbt-select-icon-only" data-catalog-sort aria-label="Sort products" [value]="selectedSort()" (change)="chooseSort($any($event.target).value)">
-<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+@if(selectedSearch()){<option value="relevance">Relevance</option>}<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
                     </div>
                 </div>
 
@@ -82,7 +82,7 @@
                     <p class="rbt-shop-tools-title h6">Sort :</p>
                     <div class="rbt-modern-select rbt-shop-view-sort-select-one">
                         <select class="rbt-select-activation" data-catalog-sort aria-label="Sort products" [value]="selectedSort()" (change)="chooseSort($any($event.target).value)">
-<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
+@if(selectedSearch()){<option value="relevance">Relevance</option>}<option value="latest">Sort by latest</option><option value="price-asc">Price: low to high</option><option value="price-desc">Price: high to low</option></select>
                     </div>
                 </div>
                 <div class="rbt-tools-select-single d-none d-lg-flex">

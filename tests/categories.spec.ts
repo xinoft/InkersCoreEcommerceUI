@@ -65,7 +65,8 @@ test('single-row header opens the full category list and keeps the live actions'
   await expect(header).toHaveCount(1);
   await expect(header.locator('app-category-navigation')).toHaveCount(0);
   await expect(header.getByRole('link', {name:'Fashion',exact:true})).toHaveCount(0);
-  for (const label of ['Search', 'Profile', 'Compare products', 'Wishlist', 'Cart']) {
+  await expect(header.locator('.rbt-quick-access').getByRole('button',{name:'Search',exact:true})).toBeVisible();
+  for (const label of ['Profile', 'Compare products', 'Wishlist', 'Cart']) {
     await expect(header.locator('.rbt-quick-access').getByRole('link', { name: label, exact: true })).toBeVisible();
   }
   await trigger.click();

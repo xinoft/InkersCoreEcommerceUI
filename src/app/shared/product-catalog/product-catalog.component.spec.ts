@@ -19,6 +19,11 @@ describe('Listing colour filters', () => {
     ]}).overrideComponent(ProductCatalogComponent,{set:{template:''}});
   });
   function setup() { const fixture = TestBed.createComponent(ProductCatalogComponent); fixture.detectChanges(); return fixture.componentInstance; }
+  it('passes a search keyword together with other filters and defaults to relevance',()=>{
+    const component=setup();params.next(convertToParamMap({search:' yellow cotton ',colours:'Yellow',minPrice:'100'}));
+    expect(list).toHaveBeenLastCalledWith(null,1,20,'Yellow',{minPrice:'100',maxPrice:null,priceRanges:null,tags:null,search:'yellow cotton',sort:'relevance'});
+    expect(component.selectedSort()).toBe('relevance');expect(component.selectedSearch()).toBe('yellow cotton');
+  });
   it('loads tag masters and toggles selections while retaining other filters', () => {
     const component = setup(); expect(component.tagOptions()[0].name).toBe('Featured');
     component.chooseTag(1,new Event('click'));

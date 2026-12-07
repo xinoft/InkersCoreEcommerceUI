@@ -7,7 +7,7 @@ import { ProductQuickViewService } from '../services/product-quick-view.service'
 
 type SimilarKind = 'similar' | 'frequently-bought' | 'cart';
 
-/** Displays related catalogue cards as a similar-product grid or a purchased-together carousel. */
+/** Displays related catalogue cards as a grid or a responsive recommendation carousel. */
 @Component({
   selector: 'app-product-similar-items', standalone: false,
   templateUrl: './product-similar-items.component.html', styleUrl: './product-similar-items.component.css',
@@ -17,8 +17,9 @@ export class ProductSimilarItemsComponent {
   readonly productId = input<number | null>(null);
   readonly cartProductIds = input<readonly number[]>([]);
   readonly kind = input<SimilarKind>('similar');
-  readonly carousel = computed(() => this.kind() === 'frequently-bought');
-  readonly heading = computed(() => this.carousel() ? 'Frequently Bought Together' : 'Similar items');
+  readonly frequentlyBought = computed(() => this.kind() === 'frequently-bought');
+  readonly carousel = computed(() => this.kind() !== 'similar');
+  readonly heading = computed(() => this.frequentlyBought() ? 'Frequently Bought Together' : 'Similar items');
   readonly quickView = inject(ProductQuickViewService);
   private readonly products = inject(EcommerceProductsService);
   private readonly request = computed(() => ({ id: this.productId(), kind: this.kind(), cartIds: this.cartProductIds().join(',') }));

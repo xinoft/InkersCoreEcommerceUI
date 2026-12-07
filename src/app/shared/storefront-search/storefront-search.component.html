@@ -1,0 +1,27 @@
+<div class="wrapper live-search-wrapper" (keydown.escape)="closed.emit()">
+  <div class="rbt-component-section-title border-0 p-0 text-center"><h2 class="rbt-title h4"><span class="rbt-bold--text">Search For Products</span></h2></div>
+  <button type="button" class="mobile-search-close" aria-label="Close product search" (click)="closed.emit()"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>
+  <form class="rbt-search-form" (submit)="$event.preventDefault();submit()">
+    <div class="input-sectition position-relative w-100 mr--12 mr_sm--4">
+      <input class="search-input" type="search" placeholder="Search products" aria-label="Search products" maxlength="100" autocomplete="off" [value]="keyword()" (input)="update($any($event.target).value)" (keydown.arrowdown)="move($event,1)" (keydown.arrowup)="move($event,-1)" (keydown.enter)="enter($event)">
+      <i class="fa-sharp fa-regular inner-search-icon fa-magnifying-glass" aria-hidden="true"></i>
+    </div>
+    <div class="submit-btn"><button type="submit" class="rbt-btn btn-md" [disabled]="!searching()">Search</button></div>
+  </form>
+  <div class="live-search-content" aria-live="polite">
+    @if(searching()){
+      @if(matchingCategories().length){<section class="search-section"><h3>Categories</h3><div class="search-tags">@for(category of matchingCategories();track category.id){<button type="button" (click)="openCategory(category)">{{category.name}}</button>}</div></section>}
+      <section class="search-section"><div class="search-section-heading"><h3>Matching products</h3><button class="search-link" type="button" (click)="submit()">View all results</button></div>
+        @if(suggestions().loading){<p class="search-hint">Searching…</p>}@else if(suggestionsError()){<p class="search-hint">Suggestions unavailable. Use Search to try again.</p>}@else if(!suggestions().items.length){<p class="search-hint">No matching products. Try a different keyword or product code.</p>}
+        <div class="search-suggestions">@for(product of suggestions().items;track product.id;let index=$index){<button type="button" class="search-suggestion" [class.active]="activeIndex()===index" (click)="openProduct(product)"><ng-container *ngTemplateOutlet="photo;context:{$implicit:product}"></ng-container><span class="search-product-copy"><strong>{{product.name}}</strong><small>{{product.code}}</small><span>{{product.currentPrice|currency:'INR':'symbol':'1.2-2'}}</span></span></button>}</div>
+      </section>
+    }@else{
+      @if(context();as data){
+        @if(data.recent.length){<section class="search-section"><div class="search-section-heading"><h3>Recent searches</h3><button type="button" class="search-link" (click)="clearHistory()">Clear</button></div><div class="search-tags">@for(term of data.recent;track term){<button type="button" (click)="submit(term)"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{term}}</button>}</div></section>}
+        @if(popular().length){<section class="search-section"><h3>Popular searches</h3><div class="search-tags">@for(term of popular();track term){<button type="button" (click)="submit(term)">{{term}}</button>}</div></section>}
+        @if(data.products.length){<section class="search-section"><h3>{{data.isTrending?'Trending Products':'Recently Added Products'}}</h3><div class="search-trending">@for(product of data.products;track product.id){<button type="button" class="search-trending-card" (click)="openProduct(product)"><ng-container *ngTemplateOutlet="photo;context:{$implicit:product}"></ng-container><span class="search-product-copy"><strong>{{product.name}}</strong><small>{{product.code}}</small><span>{{product.currentPrice|currency:'INR':'symbol':'1.2-2'}}</span></span></button>}</div></section>}
+      }@else if(contextError()){<p class="search-hint">Search history is unavailable. <button type="button" class="search-link" (click)="loadContext()">Retry</button></p>}@else{<p class="search-hint">Loading search suggestions…</p>}
+    }
+  </div>
+</div>
+<ng-template #photo let-product><span class="search-photo">@if(image(product);as url){<img [src]="url" alt="" loading="lazy">}@else{<i class="fa-regular fa-image" aria-hidden="true"></i>}</span></ng-template>

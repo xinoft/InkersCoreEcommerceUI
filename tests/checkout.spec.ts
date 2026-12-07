@@ -12,6 +12,8 @@ async function setup(page: Page, options: { guest?: boolean; emptyAddresses?: bo
   await page.route('**/api/ecommerce/categories', r => r.fulfill({ json: [] }));
   await page.route('**/api/ecommerce/auth/me', r => r.fulfill(options.guest ? { status: 401 } : { status: 200, json: customer }));
   await page.route('**/api/ecommerce/cart', r => r.fulfill({ json: { items: [], subtotal: 0, totalQuantity: 0, stockAdjusted: false, csrfToken: 'csrf' } }));
+  await page.route('**/api/ecommerce/payments/methods', r => r.fulfill({ json: { cashOnDeliveryEnabled: true, razorpayEnabled: false, mode: 1 } }));
+  await page.route('**/api/ecommerce/payments/active', r => r.fulfill({ status: 204 }));
   await page.route('**/api/ecommerce/checkout**', async r => {
     const url = new URL(r.request().url());
     const path = url.pathname.replace('/api/ecommerce/checkout', '');
@@ -44,6 +46,50 @@ test('guests must sign in before checkout', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Sign in to checkout' })).toBeVisible();
   await expect(page.locator('app-checkout > .rbt-component-area').getByRole('button', { name: 'Sign in with Google' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Place order', exact: true })).toHaveCount(0);
+});
+
+test('Razorpay callback uses the same server transaction and shows a verified receipt', async ({ page }) => {
+  await setup(page);
+  const id = '11111111-2222-3333-4444-555555555555';
+  const online = { transactionId: id, status: 2, razorpayOrderId: 'order_synthetic', keyId: 'rzp_test_synthetic', amount: 2500, currency: 'INR', expiresAt: '2099-01-01T00:00:00Z', orderId: null, failureReason: null, order: null };
+  let begins = 0, verified = 0;
+  await page.route('**/api/ecommerce/payments/methods', route => route.fulfill({ json: { cashOnDeliveryEnabled: true, razorpayEnabled: true, mode: 1 } }));
+  await page.route('**/api/ecommerce/payments/razorpay', route => { begins++; expect(route.request().headers()['x-storefront-csrf']).toBe('csrf'); return route.fulfill({ json: online }); });
+  await page.route('**/api/ecommerce/payments/*/refresh', route => route.fulfill({ json: online }));
+  await page.route('**/api/ecommerce/payments/*/verify', route => {
+    verified++;
+    expect(route.request().postDataJSON()).toEqual({ paymentId: 'pay_synthetic', orderId: 'order_synthetic', signature: 'test-signature' });
+    return route.fulfill({ json: { ...online, status: 4, orderId: 12, order: { ...receipt, paymentMethod: 'Razorpay', paymentMode: 1 } } });
+  });
+  await page.route('https://checkout.razorpay.com/v1/checkout.js', route => route.fulfill({ contentType: 'application/javascript', body: 'window.Razorpay=class{constructor(o){this.o=o}open(){this.o.handler({razorpay_payment_id:"pay_synthetic",razorpay_order_id:"order_synthetic",razorpay_signature:"test-signature"})}};' }));
+  await page.goto('/checkout');
+  await page.getByRole('radio', { name: /Pay online with Razorpay/ }).check();
+  await page.getByRole('button', { name: 'Pay now', exact: true }).click();
+  await expect(page.getByText('Payment verified and received.', { exact: false })).toBeVisible();
+  expect(begins).toBe(1); expect(verified).toBe(1);
+});
+
+test('pending Razorpay capture survives reload and never starts a second transaction', async ({ page }) => {
+  await setup(page);
+  let begins = 0, refreshes = 0, started = false;
+  const online = { transactionId: '22222222-2222-3333-4444-555555555555', status: 2, razorpayOrderId: 'order_synthetic', keyId: 'rzp_test_synthetic', amount: 2500, currency: 'INR', expiresAt: '2099-01-01T00:00:00Z', orderId: null, failureReason: null, order: null };
+  const pending = { ...online, status: 3, keyId: null, razorpayOrderId: null };
+  await page.route('**/api/ecommerce/payments/methods', route => route.fulfill({ json: { cashOnDeliveryEnabled: false, razorpayEnabled: true, mode: 1 } }));
+  await page.route('**/api/ecommerce/payments/active', route => started ? route.fulfill({ json: pending }) : route.fulfill({ status: 204 }));
+  await page.route('**/api/ecommerce/payments/razorpay', route => { begins++; started=true; return route.fulfill({json: online}); });
+  await page.route('**/api/ecommerce/payments/*/refresh', route => {
+    refreshes++;
+    return route.fulfill({ json: refreshes === 1 ? online : refreshes === 2 ? pending : { ...online, status: 4, orderId: 12, order: { ...receipt, paymentMethod: 'Razorpay' } } });
+  });
+  await page.route('https://checkout.razorpay.com/v1/checkout.js', route => route.fulfill({ contentType: 'application/javascript', body: 'window.Razorpay=class{constructor(o){this.o=o}open(){this.o.modal.ondismiss()}};' }));
+  await page.goto('/checkout');
+  await page.getByRole('button', { name: 'Pay now', exact: true }).click();
+  await expect(page.getByText('Your payment is being verified. Do not pay again.')).toBeVisible();
+  await page.reload();
+  await expect(page.getByText('Your payment is being verified. Do not pay again.')).toBeVisible();
+  await page.getByRole('button', { name: 'Check payment status' }).click();
+  await expect(page.getByText('Payment verified and received.', { exact: false })).toBeVisible();
+  expect(begins).toBe(1);
 });
 
 for (const mobile of [false, true]) {

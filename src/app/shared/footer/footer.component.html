@@ -238,9 +238,9 @@
 
       <div class="row row--12 pt--8 justify-content-between rbt-footer-nav-warpper mt_dec--24">
         <div class="col-12 col-sm-6 col-lg-2 mt--24">
-          <div class="footer-widget rbt-link-hover">
-            <h3 class="ft-title">Let Us Help You</h3>
-            <ul class="ft-link">
+          <div class="footer-widget rbt-link-hover" [class.mobile-footer-open]="expanded().has('help')">
+            <h3 class="ft-title"><span class="footer-desktop-title">Let Us Help You</span><button type="button" class="mobile-footer-toggle" aria-controls="footer-help-links" [attr.aria-expanded]="expanded().has('help')" (click)="toggleGroup('help')">Let Us Help You <i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <ul class="ft-link" id="footer-help-links">
               <li>
                 <a href="account-info.html">Account Info</a>
               </li>
@@ -267,9 +267,9 @@
         </div>
 
         <div class="col-12 col-sm-6 col-lg-2 mt--24">
-          <div class="footer-widget rbt-link-hover">
-            <h3 class="ft-title">Let Us Help You</h3>
-            <ul class="ft-link">
+          <div class="footer-widget rbt-link-hover" [class.mobile-footer-open]="expanded().has('help-secondary')">
+            <h3 class="ft-title"><span class="footer-desktop-title">Let Us Help You</span><button type="button" class="mobile-footer-toggle" aria-controls="footer-secondary-help-links" [attr.aria-expanded]="expanded().has('help-secondary')" (click)="toggleGroup('help-secondary')">Let Us Help You <i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <ul class="ft-link" id="footer-secondary-help-links">
               <li>
                 <a href="account-info.html">Account Info</a>
               </li>
@@ -296,9 +296,9 @@
         </div>
 
         <div class="col-12 col-sm-6 col-lg-2 mt--24">
-          <div class="footer-widget rbt-link-hover">
-            <h3 class="ft-title">Make Money with Us</h3>
-            <ul class="ft-link">
+          <div class="footer-widget rbt-link-hover" [class.mobile-footer-open]="expanded().has('sell')">
+            <h3 class="ft-title"><span class="footer-desktop-title">Make Money with Us</span><button type="button" class="mobile-footer-toggle" aria-controls="footer-sell-links" [attr.aria-expanded]="expanded().has('sell')" (click)="toggleGroup('sell')">Make Money with Us <i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <ul class="ft-link" id="footer-sell-links">
               <li>
                 <a href="shop.html">Sell on Unimart</a>
               </li>
@@ -325,9 +325,9 @@
         </div>
 
         <div class="col-12 col-sm-6 col-lg-2 mt--24">
-          <div class="footer-widget rbt-link-hover">
-            <h3 class="ft-title">Our Stores</h3>
-            <ul class="ft-link">
+          <div class="footer-widget rbt-link-hover" [class.mobile-footer-open]="expanded().has('stores')">
+            <h3 class="ft-title"><span class="footer-desktop-title">Our Stores</span><button type="button" class="mobile-footer-toggle" aria-controls="footer-store-links" [attr.aria-expanded]="expanded().has('stores')" (click)="toggleGroup('stores')">Our Stores <i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <ul class="ft-link" id="footer-store-links">
               <li>
                 <a href="find-store.html">New York</a>
               </li>
@@ -351,9 +351,9 @@
         </div>
 
         <div class="col-12 col-sm-6 col-lg-3 col-xxl-2 mt--24">
-          <div class="footer-widget rbt-link-hover">
-            <h3 class="ft-title">Contact Us</h3>
-            <ul class="ft-link">
+          <div class="footer-widget rbt-link-hover" [class.mobile-footer-open]="expanded().has('contact')">
+            <h3 class="ft-title"><span class="footer-desktop-title">Contact Us</span><button type="button" class="mobile-footer-toggle" aria-controls="footer-contact-links" [attr.aria-expanded]="expanded().has('contact')" (click)="toggleGroup('contact')">Contact Us <i class="fa-regular fa-chevron-down" aria-hidden="true"></i></button></h3>
+            <ul class="ft-link" id="footer-contact-links">
               <li>
                 <span>
                   <i class="fa-regular fa-phone mr--4"></i>

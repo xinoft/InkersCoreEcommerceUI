@@ -54,8 +54,33 @@
         @if(receipt.couponApplied){<p>Coupon {{receipt.couponApplied}}: −{{receipt.discountAmount | currency:'INR'}}</p>}
         <p>Delivery charge: {{(receipt.deliveryCharge ?? 0) | currency:'INR'}}</p>
         <h3 class="h5">Original total: {{receipt.totalAmount | currency:'INR'}}</h3>@if(receipt.financials;as amounts){<p>Cancelled amount: {{amounts.cancelledAmount|currency:'INR'}} · Recorded refunds: {{amounts.refundedAmount|currency:'INR'}}</p><h3 class="h5">Net order value: {{amounts.netAmount|currency:'INR'}}</h3>}
-        <p>Your order is recorded. No online payment has been collected.</p>
+        @if(receipt.paymentMethod === 'Razorpay'){<p>Payment verified and received. @if(receipt.paymentMode === 1){<strong>Test payment.</strong>}</p>}
+        @else if(receipt.paymentMethod === 'No payment required'){<p>No payment required.</p>}
+        @else {<p>Your order is recorded. No online payment has been collected.</p>}
         <a routerLink="/products" class="rbt-btn">Continue shopping</a>
+      </div>
+    }
+    @else if(payment.current(); as transaction) {
+      <div class="rbt-transparent-table-one-wrapper rbt-has-bg-gray checkout-message" aria-live="polite">
+        <h2 class="h4">Online payment</h2>
+        <p>Transaction reference: <strong>{{transaction.transactionId}}</strong></p>
+        <h3 class="h5">{{transaction.amount / 100 | currency:'INR'}}</h3>
+        @switch(transaction.status){
+          @case(paymentStatus.Creating){<p>Preparing your secure payment. Check its status before trying again.</p>}
+          @case(paymentStatus.AwaitingPayment){<p>Complete your payment in the secure Razorpay window. If you were debited, check the status before retrying.</p>}
+          @case(paymentStatus.Capturing){<p>Your payment is being verified. Do not pay again.</p>}
+          @case(paymentStatus.Cancelled){<p>Payment checkout cancelled. No order has been confirmed.</p>}
+          @case(paymentStatus.Expired){<p>Payment checkout expired. Review your cart before starting another payment.</p>}
+          @case(paymentStatus.ReviewRequired){<p>Payment needs manual reconciliation. Please contact support with this reference. Do not pay again.</p>}
+        }
+        @if(transaction.failureReason){<p class="text-muted">{{transaction.failureReason}}</p>}
+        @if(error()){<div class="checkout-error mb--12" role="alert">{{error()}}</div>}
+        <div class="checkout-payment-actions">
+          @if(payment.canContinue()){<button type="button" class="rbt-btn" [disabled]="placing()" (click)="continuePayment()">Continue payment</button>}
+          <button type="button" class="rbt-btn rbt-btn-gray-light" [disabled]="placing()" (click)="refreshPayment()">{{placing() ? 'Checking…' : 'Check payment status'}}</button>
+          @if(payment.canCancel()){<button type="button" class="rbt-btn rbt-btn-gray-light" [disabled]="placing()" (click)="cancelPayment()">Cancel payment</button>}
+          @if(payment.closed()){<button type="button" class="rbt-btn" [disabled]="placing()" (click)="restartCheckout()">Return to checkout</button>}
+        </div>
       </div>
     }
     @else {
@@ -87,7 +112,16 @@
                 </div>
               </div>
               <div class="rbt-checkout-single-content">
-                <span class="rbt-checkout-step">2</span><div><h3 class="title h5">Place your order</h3><p class="mb--0">Review your items and delivery address. No online payment is required at this step.</p></div>
+                <span class="rbt-checkout-step">2</span><div class="inner w-100"><h3 class="title h5">Payment method</h3>
+                  @if(freeOrder()){<p>No payment required for this order.</p>}
+                  @else if(payment.methods(); as methods){
+                    <fieldset class="checkout-address-list" [disabled]="loading() || placing() || !!pending() || !!payment.request()">
+                      @if(methods.cashOnDeliveryEnabled){<label class="checkout-payment-method-card" [class.selected]="payment.selected() === 'cod'"><input type="radio" name="paymentMethod" [checked]="payment.selected() === 'cod'" (change)="payment.selected.set('cod')"><span><strong>Cash on Delivery</strong><br>Pay when your order arrives.</span></label>}
+                      @if(methods.razorpayEnabled){<label class="checkout-payment-method-card" [class.selected]="payment.selected() === 'razorpay'"><input type="radio" name="paymentMethod" [checked]="payment.selected() === 'razorpay'" (change)="payment.selected.set('razorpay')"><span><strong>Pay online with Razorpay</strong><br>UPI, cards and other supported methods. @if(methods.mode === 1){<strong>Test mode.</strong>}</span></label>}
+                      @if(!methods.cashOnDeliveryEnabled && !methods.razorpayEnabled){<p>No payment methods are available. Please try again later.</p>}
+                    </fieldset>
+                  } @else {<p>Loading payment methods…</p>}
+                </div>
               </div>
             </div>
           </div>
@@ -106,7 +140,7 @@
                 <hr><div class="rbt-cart-subttotal"><strong>Total</strong><strong>{{summary.totalAmount | currency:'INR'}}</strong></div>
               }
             }
-            <button type="button" class="rbt-btn w-100 text-center mt--20" [disabled]="loading() || placing() || cart.loading() || (!pending() && (!quote()?.items?.length || !selectedAddress() || addingAddress()))" (click)="place()">{{placing() ? 'Placing order…' : pending() ? 'Retry order' : 'Place order'}}</button>
+            <button type="button" class="rbt-btn w-100 text-center mt--20" [disabled]="loading() || placing() || cart.loading() || (!freeOrder() && (!payment.methods()?.cashOnDeliveryEnabled && !payment.methods()?.razorpayEnabled)) || (!pending() && !payment.request() && (!quote()?.items?.length || !selectedAddress() || addingAddress()))" (click)="place()">{{placing() ? 'Processing…' : pending() ? 'Retry order' : payment.request() ? 'Recover payment' : !freeOrder() && payment.selected() === 'razorpay' ? 'Pay now' : 'Place order'}}</button>
             <button type="button" class="checkout-refresh mt--16" [disabled]="loading() || placing()" (click)="load()">Refresh checkout</button>
           </div></div></div>
         </div>

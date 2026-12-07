@@ -1,0 +1,32 @@
+import { expect, test } from '@playwright/test';
+import { mockCart } from './mock-cart';
+
+test('live search opens the existing header, shows real sections and navigates to filtered results',async({page})=>{
+  const products=Array.from({length:4},(_,index)=>({id:index+1,name:`Kanchi cotton ${index+1}`,code:`HUG${index+1}`,currentPrice:1250,price:1250,stockCount:1,categories:[],files:[],slug:`cotton-${index+1}`,shortDescription:'Cotton saree',fullDescription:null}));
+  await mockCart(page,products);
+  await page.route('**/api/ecommerce/auth/me',route=>route.fulfill({status:401}));
+  await page.route('**/api/ecommerce/categories',route=>route.fulfill({json:[]}));
+  await page.route('**/api/ecommerce/product-tags',route=>route.fulfill({json:[]}));
+  await page.route('**/api/ecommerce/products?*',route=>route.fulfill({json:{items:products,totalCount:4,page:1,pageSize:20,colourCounts:{},priceCounts:{}}}));
+  await page.route('**/api/ecommerce/search/context',route=>route.fulfill({json:{recent:['red saree'],popular:['cotton'],products,isTrending:true,isSignedIn:false,csrfToken:'search-test'}}));
+  await page.route('**/api/ecommerce/search/suggestions?*',route=>route.fulfill({json:{items:products,totalCount:4}}));
+  await page.route('**/api/ecommerce/search/history',route=>route.fulfill({json:['kanchi']}));
+  await page.goto('/products');
+  await expect(page.locator('.rbt-preloader')).toBeHidden();
+  await page.locator('.search-trigger-active').click();
+  const panel=page.locator('#storefront-search-panel');
+  await expect(panel.getByText('Recent searches')).toBeVisible();
+  await expect(panel.locator('.search-section h3')).toHaveText(['Recent searches','Popular searches','Trending Products']);
+  await expect(panel.locator('.search-trending-card')).toHaveCount(4);
+  const positions=await panel.locator('.search-trending-card').evaluateAll(cards=>cards.map(card=>card.getBoundingClientRect().top));
+  expect(new Set(positions).size).toBe(1);
+  await panel.getByRole('searchbox').fill('kanchi');
+  await expect(panel.getByText('Matching products')).toBeVisible();
+  await expect(panel.locator('.search-suggestion')).toHaveCount(4);
+  const submitted=page.waitForRequest(request=>request.url().endsWith('/api/ecommerce/search/history')&&request.method()==='POST');
+  await panel.getByRole('button',{name:'Search',exact:true}).click();
+  expect((await submitted).postDataJSON()).toEqual({keyword:'kanchi'});
+  await expect(page).toHaveURL(/\/products\?search=kanchi&sort=relevance/);
+  await expect(panel).not.toHaveClass(/active/);
+  await expect(page.getByText('Search: “kanchi”')).toBeVisible();
+});

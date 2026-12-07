@@ -1507,58 +1507,8 @@
 }}
 @if(homepage()?.topSelling;as selling){<app-homepage-top-selling [configuration]="selling" />}
 
-<div class="rbt-component-area rbt-products-area rbt-section-gap rbt-bg-color-gray-light">
-        <div class="container">
-            <div class="row">
-                <div class="col-lg-12">
-                    <div class="rbt-component-section-title text-center border-0 p-0 align-items-center">
-                        <h2 class="rbt-title rbt-scroll-trigger fade_in animation-order-1"><span class="rbt-bold--text">We are on </span>Youtube Shorts</h2>
-                    </div>
-                </div>
-            </div>
-            <!-- Start Tiktok Card Area -->
-<div class="row row--12 mt_dec--24 rbt-mobile-row">
-    <!-- Start Single Card  -->
-    <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-6 col-6 mt--24">
-        <div class="rbt-youtube-iframe">
-            <iframe class="autoplay-video" src="https://www.youtube.com/embed/HtiC2xfb6us?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=HtiC2xfb6us&amp;playsinline=1" title="YouTube Short" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
-            </iframe>
-        </div>
-
-    </div>
-    <!-- End Single Card  -->
-
-    <!-- Start Single Card  -->
-    <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-6 col-6 mt--24">
-        <div class="rbt-youtube-iframe">
-            <iframe class="autoplay-video" src="https://www.youtube.com/embed/Xv5NgMcgtw0?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=Xv5NgMcgtw0&amp;playsinline=1" title="YouTube Short" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
-            </iframe>
-        </div>
-    </div>
-    <!-- End Single Card  -->
-
-    <!-- Start Single Card  -->
-    <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-6 col-6 mt--24">
-        <div class="rbt-youtube-iframe">
-            <iframe class="autoplay-video" src="https://www.youtube.com/embed/6VOBrGy_Z4k?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=6VOBrGy_Z4k&amp;playsinline=1" title="YouTube Short" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
-            </iframe>
-        </div>
-    </div>
-    <!-- End Single Card  -->
-
-    <!-- Start Single Card  -->
-    <div class="col-lg-3 col-xl-3 col-xxl-3 col-md-6 col-sm-6 col-6 mt--24">
-        <div class="rbt-youtube-iframe">
-            <iframe class="autoplay-video" src="https://www.youtube.com/embed/J-16DVDHxHE?autoplay=1&amp;mute=1&amp;loop=1&amp;playlist=J-16DVDHxHE&amp;playsinline=1" title="YouTube Short" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="">
-            </iframe>
-        </div>
-
-    </div>
-    <!-- End Single Card  -->
-</div>
-<!-- End Card Area -->
-        </div>
-    </div>
+@if(homepage()?.youtubeShorts;as shorts){<app-homepage-youtube-shorts [configuration]="shorts" />}
+@if(homepage()?.instagramReels;as reels){<app-homepage-instagram-reels [configuration]="reels" />}
 
 <app-template-overlays kind="comparison-message" variant="home"></app-template-overlays>
 

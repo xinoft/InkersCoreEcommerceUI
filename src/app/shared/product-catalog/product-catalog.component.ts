@@ -9,7 +9,7 @@ import { StorefrontProductList } from '../models/storefront-product';
 import { EcommerceCategoriesService } from '../services/ecommerce-categories.service';
 import { StorefrontCategory } from '../models/storefront-category';
 
-interface CatalogFilters { minPrice:string|null; maxPrice:string|null; priceRanges:string|null; tags:string|null; sort:string; }
+interface CatalogFilters { minPrice:string|null; maxPrice:string|null; priceRanges:string|null; tags:string|null; sort:string; search?:string; }
 interface CatalogQuery { category:string|null; colours:string|null; filters:CatalogFilters; }
 type CatalogState = { status: 'loading' | 'ready' | 'error'; result?: StorefrontProductList; message?: string };
 
@@ -71,10 +71,11 @@ export class ProductCatalogComponent {
     event.preventDefault(); event.stopImmediatePropagation();
     void this.router.navigate([], {relativeTo:this.route,queryParams:{tags:null},queryParamsHandling:'merge'});
   }
-  readonly selectedSort = toSignal(this.route.queryParamMap.pipe(map(params => params.get('sort') || 'latest')), {initialValue:'latest'});
+  readonly selectedSearch=toSignal(this.route.queryParamMap.pipe(map(params=>params.get('search')?.trim()||null)),{initialValue:null});
+  readonly selectedSort = toSignal(this.route.queryParamMap.pipe(map(params => params.get('sort') || (params.get('search')?'relevance':'latest'))), {initialValue:'latest'});
   /** Applies server ordering and retains the other catalog selections. */
   chooseSort(sort: string): void {
-    if (!['latest','price-asc','price-desc'].includes(sort) || sort === this.selectedSort()) return;
+    if (!['latest','price-asc','price-desc','relevance'].includes(sort) || sort === this.selectedSort()) return;
     void this.router.navigate([], {relativeTo:this.route,queryParams:{sort},queryParamsHandling:'merge'});
   }
   readonly minimumPrice = signal('');
@@ -186,9 +187,10 @@ export class ProductCatalogComponent {
 
   /** Reads one coherent URL snapshot so a filter change issues one request. */
   private readQuery(params: ParamMap): CatalogQuery {
+    const search=params.get('search')?.trim().slice(0,100);
     return {category:params.get('categoryId'),colours:params.get('colours'),filters:{
       minPrice:params.get('minPrice'),maxPrice:params.get('maxPrice'),priceRanges:params.get('priceRanges'),
-      tags:params.get('tags'),sort:params.get('sort') || 'latest',
+      tags:params.get('tags'),...(search?{search}:{}),sort:params.get('sort') || (search?'relevance':'latest'),
     }};
   }
 

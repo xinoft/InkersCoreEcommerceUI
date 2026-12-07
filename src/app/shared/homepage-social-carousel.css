@@ -1,0 +1,50 @@
+/* Keep the desktop media layouts intact; phones get a native, swipeable track. */
+.mobile-video-controls { display: none; }
+
+@media (max-width: 575px) {
+  .mobile-video-track {
+    display: grid;
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    gap: 12px;
+    width: 100%;
+    margin: 16px 0 0;
+    padding: 0 0 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    overscroll-behavior-x: contain;
+  }
+
+  .mobile-video-track > .mobile-video-card {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    scroll-snap-align: start;
+  }
+
+  .mobile-video-track:has(> :only-child) { grid-auto-columns: 100%; }
+
+  .mobile-video-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    margin-top: 8px;
+  }
+
+  .mobile-video-controls button {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border, #ddd);
+    border-radius: 50%;
+    color: var(--color-primary);
+    background: var(--color-white, #fff);
+  }
+}

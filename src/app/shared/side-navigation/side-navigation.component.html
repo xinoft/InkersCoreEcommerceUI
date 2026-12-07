@@ -15,10 +15,10 @@
                     </div>
                 </div>
                 <p class="description">Unimart is a E-commerce Template. Worldwide electronics store since 1978.</p>
-                <div class="rbt-inner-search-field style-one rbt-search-field-rounded rbt-search-field-sm-width">
-                    <input type="text" placeholder="Search for products">
+                <form class="rbt-inner-search-field style-one rbt-search-field-rounded rbt-search-field-sm-width" (submit)="$event.preventDefault();submitSearch(mobileSearch.value)">
+                    <input #mobileSearch type="search" maxlength="100" placeholder="Search for products" aria-label="Search products">
                     <button class="rbt-round-btn search-btn rbt-text-color-gray-500" type="submit"><i class="fa-solid fa-magnifying-glass"></i></button>
-                </div>
+                </form>
             </div>
             <div class="rbt-tab rbt-round-shape-tab">
                 <ul class="nav nav-tabs mb--0" id="mobile-menuTab" role="tablist">

@@ -1,4 +1,7 @@
 import { HomepageTopSellingComponent } from './homepage-top-selling/homepage-top-selling.component';
+import { StorefrontSearchComponent } from './storefront-search/storefront-search.component';
+import { HomepageYoutubeShortsComponent } from './homepage-youtube-shorts/homepage-youtube-shorts.component';
+import { HomepageInstagramReelsComponent } from './homepage-instagram-reels/homepage-instagram-reels.component';
 import { ComparisonButtonComponent } from './product-comparison/comparison-button.component';
 import { ComparisonImageComponent } from './product-comparison/comparison-image.component';
 import { RecentlyViewedComponent } from './recently-viewed/recently-viewed.component';
@@ -41,6 +44,6 @@ import { ProductCardComponent } from './product-card/product-card.component';
 import { StockWarningComponent } from './stock-warning/stock-warning.component';
 
 const COMPONENTS = [ProductSimilarItemsComponent, RecentlyViewedComponent, HomepageTopSellingComponent, ProductCrossSellsComponent, ProductAlternativesComponent, HomepageLookbookComponent, HomepageWeeklyItemComponent, HomepageClearanceComponent, HomepageRecommendationsComponent, HomepageRecommendedCardComponent,HomepageCarouselComponent, ProductQuickViewComponent, AccountSidebarComponent, WishlistButtonComponent, ProductPriceComponent, AddToCartComponent, CartItemsComponent, CartQuantityComponent, HeaderNavigationComponent, TemplateUtilitiesComponent, SideNavigationComponent, SideCartComponent, TemplateOverlaysComponent, FooterComponent, CustomerReviewsComponent, SimilarProductsComponent, CategoryNavigationComponent, ProductCatalogComponent, ProductCardComponent];
-@NgModule({ declarations: COMPONENTS, imports: [StockWarningComponent, HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductRatingComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, CommonModule, RouterModule, CartCouponComponent], exports: [StockWarningComponent, HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, ...COMPONENTS, CartCouponComponent] })
+@NgModule({ declarations: COMPONENTS, imports: [StorefrontSearchComponent, HomepageInstagramReelsComponent, HomepageYoutubeShortsComponent, StockWarningComponent, HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductRatingComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, CommonModule, RouterModule, CartCouponComponent], exports: [HomepageInstagramReelsComponent, HomepageYoutubeShortsComponent, StockWarningComponent, HomepageHeroComponent, ComparisonButtonComponent, ComparisonImageComponent, ProductBadgesComponent, HomepageBannersComponent, HomepageCollectionComponent, ...COMPONENTS, CartCouponComponent] })
 export class SharedModule {}
 
