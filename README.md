@@ -142,7 +142,9 @@ The original-template visual comparison now includes intentional navigation diff
 
 The corresponding original `.html` URLs are also Angular routes. Links between these five pages use client-side navigation. Placeholder actions and Bootstrap tab/collapse links stay on their current page. The mini cart is the shared `SideCartComponent` and is available on every page.
 
-Unconverted template pages are included as static compatibility destinations, so existing links to other demos, product variants, account pages and later checkout steps retain their original targets. Only the five requested pages have been migrated into Angular. Later checkout steps remain static template demos.
+Standalone template demo HTML files are excluded from the application and deployment output. Live pages use Angular components; supported legacy URLs (such as `shop.html`, `cart.html` and `checkout-delivery-step-one.html`) are handled by the Angular router. Other template demo URLs are not supported. `src/index.html` is the application shell.
+
+`template:assets` copies the required styles, scripts, fonts and images and preserves the HUGZY logo. It does not copy demo HTML or replace the maintained application shell. The HTML fragments in `tools/product-information.html` and `tools/product-category-filter.html` are inputs to the catalogue migration tool; they are not publicly served pages. The original template source remains outside this Angular project for reference tooling.
 
 ## Styling, animations and behavior
 
@@ -150,7 +152,7 @@ Unconverted template pages are included as static compatibility destinations, so
 
 `TemplateRuntimeService` loads vendor scripts once and initializes the original template behavior after each route renders. It cleans up route-specific global handlers, timers, animation frames, observers, Swipers, Bootstrap instances and overlays on navigation. This prevents duplicate cart actions and repeated event handlers when switching pages.
 
-The storefront retains the template's demo behavior. Cart quantity controls, gallery controls, checkbox/collapse controls, drawers and popup interactions work as supplied. There is no backend connection, persisted shopping cart, recalculated order pricing, real inventory search, login or payment processing in this UI migration.
+The live storefront connects to the ERP API for catalogue data, persisted carts, stock validation, search, Google sign-in, checkout and payment processing. Gallery controls, drawers, popups and other presentation interactions use the retained template runtime assets. Standalone demo pages are not shipped.
 
 ### Source asset limitations
 

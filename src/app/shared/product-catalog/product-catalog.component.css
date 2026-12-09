@@ -1,4 +1,6 @@
 :host { display: contents; }
+.catalog-results{scroll-margin-top:104px;outline:none}
+@media(max-width:991px){.catalog-results{scroll-margin-top:80px}}
 .rbt-check-group label { overflow-wrap: anywhere; }
 
 .catalog-scroll-layout { overflow: hidden; }

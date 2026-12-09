@@ -21,8 +21,15 @@ import { ProductDetailsComponent } from './product-details/product-details.compo
 import { CartComponent } from './cart/cart.component';
 import { CartDeliveryAddressComponent } from './cart/cart-delivery-address.component';
 import { CheckoutComponent } from './checkout/checkout.component';
+import { checkoutCartGuard } from './checkout/checkout-access.service';
 
 const routes: Routes = [
+  { path: 'contact', loadComponent: () => import('./contact/contact.component').then(module => module.ContactComponent) },
+  { path: 'contact.html', redirectTo: 'contact', pathMatch: 'full' },
+  { path: 'privacy-policy.html', redirectTo: 'policies', pathMatch: 'full' },
+  { path: 'terms-policy.html', redirectTo: 'policies', pathMatch: 'full' },
+  { path: 'return-policy.html', redirectTo: 'policies', pathMatch: 'full' },
+  { path: 'policies', loadComponent: () => import('./policies/policies.component').then(module => module.PoliciesComponent) },
   { path: 'compare', component: CompareComponent },
   { path: 'compare-product.html', redirectTo: 'compare' },
   { path: 'compare.html', redirectTo: 'compare' },
@@ -36,8 +43,8 @@ const routes: Routes = [
   { path: 'product-single-default.html', component: ProductDetailsComponent },
   { path: 'cart', component: CartComponent },
   { path: 'cart.html', component: CartComponent },
-  { path: 'checkout', component: CheckoutComponent },
-  { path: 'checkout-delivery-step-one.html', component: CheckoutComponent },
+  { path: 'checkout', component: CheckoutComponent, canActivate: [checkoutCartGuard] },
+  { path: 'checkout-delivery-step-one.html', component: CheckoutComponent, canActivate: [checkoutCartGuard] },
   { path: 'addresses', component: AddressesComponent },
   { path: 'account', component: AccountComponent },
   { path: 'account-info.html', redirectTo: 'account' },
@@ -45,7 +52,7 @@ const routes: Routes = [
   { path: 'my-order-history.html', redirectTo: 'order-history' },
   { path: 'wishlist', component: WishlistComponent },
   { path: 'wishlist.html', redirectTo: 'wishlist' },
-  { path: '**', redirectTo: '' },
+  { path: '**', loadComponent: () => import('./not-found/not-found.component').then(module => module.NotFoundComponent) },
 ];
 @NgModule({
  declarations: [CompareComponent, AddressesComponent, AccountComponent, OrderHistoryComponent, WishlistComponent, LoginComponent, HomeComponent, ProductListComponent, ProductDetailsComponent, CartComponent, CheckoutComponent],

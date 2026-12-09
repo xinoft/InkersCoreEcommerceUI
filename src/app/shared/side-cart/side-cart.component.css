@@ -1,4 +1,6 @@
 :host { display: contents; }
+.checkout-disabled:disabled { background: #e4e5e7 !important; border-color: #e4e5e7 !important; color: #85878e !important; cursor: not-allowed; opacity: 1; box-shadow: none; }
+.checkout-disabled::before, .checkout-disabled::after { display: none !important; }
 
 /* Keep the checkout area accessible while the product list uses the remaining height. */
 .rbt-cart-side-menu .inner-wrapper { justify-content: flex-start; }
@@ -23,6 +25,7 @@
 .rbt-cart-header .rbt-quick-info-tag p { font-size: 12px; line-height: 1.4; margin: 0; }
 .rbt-cart-side-menu .inner-wrapper .minicart-close-button { top: 8px; right: 12px; width: 32px; height: 32px; line-height: 32px; }
 .rbt-cart-side-menu .side-nav { flex: 1 1 auto; min-height: 0; padding: 8px 16px; overflow-y: auto; overscroll-behavior: contain; }
+.rbt-cart-side-menu .side-nav-empty { display: flex; flex-direction: column; justify-content: center; }
 .rbt-cart-side-menu .rbt-minicart-footer {
   flex: 0 0 auto;
   position: relative;

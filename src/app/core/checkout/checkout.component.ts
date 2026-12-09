@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, effect, inject, signal, untracked } from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import { Router } from '@angular/router';
 import { TemplatePage } from '../template-page';
 import { CheckoutService } from '../../shared/services/checkout.service';
 import { CustomerAuthService } from '../../shared/services/customer-auth.service';
@@ -20,6 +21,7 @@ export class CheckoutComponent extends TemplatePage {
   readonly payment = inject(CheckoutPaymentState);
   readonly paymentStatus = PaymentStatus;
   private readonly api = inject(CheckoutService);
+  private readonly router = inject(Router);
   private readonly deliverySelection = inject(DeliveryAddressSelectionService);
   readonly addresses = signal<DeliveryAddress[]>([]);
   readonly selectedAddress = signal<number | null>(null);
@@ -38,7 +40,17 @@ export class CheckoutComponent extends TemplatePage {
     super();
     void this.auth.restoreSession().finally(() => this.sessionReady.set(true));
     effect(() => this.customerChanged(this.auth.customer()?.id));
+    effect(() => this.leaveEmptyCheckout());
   }
+
+  /** Leaves a newly emptied checkout after cart/session loading, while keeping payment recovery and receipts visible. */
+  private leaveEmptyCheckout(): void {
+    if (!this.sessionReady() || this.cart.loading() || this.cart.items().length) return;
+    if (!this.hasCheckoutActivity()) untracked(() => { void this.router.navigateByUrl('/cart'); });
+  }
+
+  /** Avoids interrupting an order submission, payment reconciliation or completed receipt. */
+  private hasCheckoutActivity(): boolean { return this.loading() || this.placing() || !!this.order() || !!this.payment.current(); }
 
   private customerChanged(id?: number): void {
     if (this.customerId !== id) this.changeOwner(id);

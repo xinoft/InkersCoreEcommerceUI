@@ -29,7 +29,7 @@ http.createServer((req,res)=>{
  }
  let file=path.resolve(root,'.'+pathname);
  if(file!==root&&!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}
- if(!reference&&routes.has(pathname))file=path.join(root,'index.html');
+ if(!reference&&(routes.has(pathname)||['/policies','/contact','/contact.html'].includes(pathname)))file=path.join(root,'index.html');
  if(!fs.existsSync(file)||!fs.statSync(file).isFile()){res.writeHead(404).end();return;}
  res.setHeader('Content-Type',types[path.extname(file)]||'application/octet-stream');
  res.setHeader('Cache-Control','no-cache');

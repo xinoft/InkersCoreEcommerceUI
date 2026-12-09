@@ -4,18 +4,19 @@
   <app-product-badges [product]="item" />
   <a routerLink="/product-details" [queryParams]="{productId:item.id}">@if(image();as url){<img class="rbt-prd-img" [src]="url" [alt]="item.name" (error)="imageFailed($event)" loading="lazy">}@else{<span class="recommended-placeholder" role="img" aria-label="No product image"><i class="fa-regular fa-image" aria-hidden="true"></i></span>}</a>
   @if(images().length>1){<button type="button" class="image-arrow image-prev" aria-label="Previous product image" (click)="changeImage(-1,$event)">‹</button><button type="button" class="image-arrow image-next" aria-label="Next product image" (click)="changeImage(1,$event)">›</button>}
-  <div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position listing-overlay-actions">
-    <button type="button" class="rbt-quick-btn listing-overlay-action listing-quick-view" data-bs-toggle="modal" data-bs-target="#quickviewModal" aria-label="Quick view" title="Quick view" (click)="quickView.open(item)"><i class="fa-regular fa-magnifying-glass-plus" aria-hidden="true"></i></button>
-    <app-wishlist-button [productId]="item.id" [stacked]="true" />
-  </div>
+  <app-wishlist-button class="recommended-wishlist" [productId]="item.id" [round]="true" [compact]="true" />
  </div>
- <div class="rbt-card-body rbt-card-body-top-botttom-space">
+ <div class="rbt-card-body has-rbt-top-right-corner-portion rbt-card-body-top-botttom-space">
+  <div class="rbt-right-corner-portion bottom--position"><div class="rbt-corner-portion-wrapper"><div class="rbt-quick-btn-grp has-mixup-midlayer bottom-right--position recommended-quick-actions">
+    <app-comparison-button [product]="item" variant="icon" label="Compare" selectedLabel="Compared" />
+    <button type="button" class="rbt-quick-btn recommended-quick-view" data-bs-toggle="modal" data-bs-target="#quickviewModal" aria-label="Quick view" title="Quick view" (click)="quickView.open(item)"><i class="fa-sharp fa-regular fa-eye" aria-hidden="true"></i></button>
+  </div></div></div>
   <div class="recommended-thumbnails">@for(file of images().slice(0,4);track file.id;let i=$index){<button type="button" [class.active]="selected()===i" [attr.aria-pressed]="selected()===i" [attr.aria-label]="'Product image '+(i+1)" (click)="selectImage(i,$event)"><img [src]="file.url" alt="" loading="lazy"></button>}@if(images().length>4){<a routerLink="/product-details" [queryParams]="{productId:item.id}">+{{images().length-4}} More</a>}</div>
   <div class="recommended-category">@if(item.categories[0];as category){<a class="rbt-card-subtitle rbt-card-catagories-text" routerLink="/products" [queryParams]="{categoryId:category.id}" [title]="category.name">{{category.name}}</a>}</div>
   <h2 class="rbt-card-title"><a routerLink="/product-details" [queryParams]="{productId:item.id}" [title]="item.name">{{item.name}}</a></h2>
   <div class="pricing-part recommended-pricing"><app-product-price [product]="item" />@if(discount()>0){<span class="recommended-saving">-{{discount()}}%</span>}<app-stock-warning [stockCount]="item.stockCount" /></div>
   @if(item.reviewsEnabled){<app-product-rating class="recommended-rating" [average]="item.averageRating??0" [count]="item.reviewCount??0" />}
   @if(item.isFreeDeliveryEnabled){<small class="text-success d-block"><i class="fa-regular fa-truck" aria-hidden="true"></i> Free delivery</small>}
-  <div class="recommended-actions"><app-add-to-cart class="homepage-card-action" [product]="item" /><div class="listing-compare-link"><app-comparison-button [product]="item" variant="link" label="Compare" selectedLabel="Compared" /></div></div>
+  <div class="rbt-card-footer footer-content-btn recommended-actions"><app-add-to-cart class="homepage-card-action" [product]="item" /></div>
  </div>
 </article>

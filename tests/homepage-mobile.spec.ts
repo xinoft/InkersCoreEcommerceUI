@@ -85,14 +85,10 @@ for (const width of [320, 360, 390, 430]) {
       await section.getByRole('button', { name: previous }).click();
       await expect.poll(() => track.evaluate(element => element.scrollLeft)).toBeLessThan(2);
     }
-    const contact = page.getByRole('button', { name: 'Contact Us', exact: true });
-    const links = page.locator('#footer-contact-links');
-    await expect(links).toBeHidden();
-    await contact.click();
-    await expect(contact).toHaveAttribute('aria-expanded', 'true');
-    await expect(links).toBeVisible();
-    await contact.click();
-    await expect(links).toBeHidden();
+    const links = page.getByRole('navigation', { name: 'Footer links' });
+    await expect(links.getByRole('link')).toHaveCount(5);
+    await expect(links.getByRole('link', { name: 'Contact Us', exact: true })).toHaveAttribute('href', '/contact');
+    await expect(page.locator('app-footer address')).toHaveCount(0);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
 }
@@ -107,8 +103,7 @@ test('desktop preserves all four video columns, full footer links and existing h
     expect(new Set(positions).size).toBe(1);
     await expect(section.locator('.mobile-video-controls')).toBeHidden();
   }
-  await expect(page.locator('#footer-contact-links')).toBeVisible();
-  await expect(page.locator('.mobile-footer-toggle').first()).toBeHidden();
+  await expect(page.getByRole('navigation', { name: 'Footer links' })).toBeVisible();
   await page.locator('.search-trigger-active').click();
   await expect(page.locator('.mobile-search-close')).toBeHidden();
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1440);

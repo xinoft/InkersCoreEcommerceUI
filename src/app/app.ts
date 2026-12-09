@@ -1,11 +1,13 @@
 import { Component, inject } from '@angular/core';
 import { Router } from '@angular/router';
+import { StorefrontSeoService } from './shared/services/storefront-seo.service';
 
 @Component({
  selector: 'app-root', standalone: false, templateUrl: './app.html', styleUrl: './app.css',
  host: { '(click)': 'navigate($event)' },
 })
 export class App {
+  private readonly seo = inject(StorefrontSeoService);
   private readonly router = inject(Router);
   navigate(event: MouseEvent): void {
     if (!(event.target instanceof Element)) return;

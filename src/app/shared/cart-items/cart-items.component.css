@@ -1,5 +1,11 @@
 :host { display: contents; }
-.cart-empty { padding: 16px; }
+.cart-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-height: 300px; padding: 32px 16px; text-align: center; }
+.cart-empty-icon { display: grid; place-items: center; width: 68px; height: 68px; margin-bottom: 4px; border-radius: 50%; background: #eef1ff; color: var(--color-primary, #465ce0); font-size: 28px; }
+.cart-empty h3 { margin: 0; color: var(--color-heading, #202124); font-size: 22px; line-height: 1.4; font-weight: 600; }
+.cart-empty p { max-width: 280px; margin: 0; color: var(--color-body, #777); font-size: 14px; line-height: 1.6; }
+.cart-empty .rbt-btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; height: auto; max-width: 100%; margin-top: 8px; padding: 10px 24px; font-size: 14px; line-height: 1.5; }
+.cart-empty .rbt-btn i { font-size: 14px; }
+.cart-empty-side { min-height: min(340px, 45dvh); }
 .thumbnail img, .product-thumbnail img { object-fit: contain; }
 button:disabled { opacity: .55; cursor: not-allowed; }
 

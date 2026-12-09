@@ -155,6 +155,9 @@ for(const width of [1440,768,390])test(`clearance cards count down and expire at
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
  await page.goto('/home');await expect(page.locator('[data-storefront-ready]')).toHaveCount(1);
  const section=page.locator('[data-homepage-clearance]');await expect(section).toBeVisible();
+ await expect(section.locator('.rbt-card-body').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+ await expect(section.locator('.rbt-corner-portion-wrapper').first()).toHaveCSS('background-color','rgb(255, 255, 255)');
+ expect(await section.locator('.rbt-corner-portion-wrapper').first().evaluate(element=>getComputedStyle(element,'::after').boxShadow)).toContain('rgb(255, 255, 255)');
  await expect(section.locator('[data-recommended-product]')).toHaveCount(10);
  const first=section.locator('[data-recommended-product="100"]');
  await expect(first.locator('.rbt-card-title a')).toHaveAttribute('href','/product-details?productId=100');
@@ -181,8 +184,20 @@ for(const width of [1440,768,390])test('Item of the Week uses real details and g
  let enabled=true,available=true;await page.route('**/api/ecommerce/homepage',r=>r.fulfill({json:{designId:1,isCustomized:true,carouselEnabled:false,slides:[],clearance:{isEnabled:false,isCustomized:true,heading:null,description:null,endsAt:null,items:[]},weeklyItem:{isEnabled:enabled,isCustomized:true,heading:'Item Of The Week',product:available?product:null}}}));
  const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));await page.goto('/home');const section=page.locator('[data-homepage-weekly-item]');await expect(section).toBeVisible();await expect(page.locator('.rbt-preloader')).toBeHidden();
  await expect(section.getByRole('heading',{name:product.name})).toBeVisible();await expect(section.locator('.weekly-saving')).toHaveText('-20%');await expect(section.getByRole('link',{name:'Colour #ff0000',exact:true})).toHaveAttribute('href','/product-details?productId=502');
+ const purchase=section.locator('.weekly-purchase');
+ const assertPurchaseAlignment=async()=>{
+  const quantity=await purchase.locator('.rbt-qty-area').boundingBox(),button=await purchase.locator(':scope>button').boundingBox();
+  expect(Math.abs(quantity!.y-button!.y)).toBeLessThan(1);
+  expect(quantity!.height).toBe(48);expect(button!.height).toBe(48);
+  expect(button!.x).toBeGreaterThan(quantity!.x+quantity!.width);
+  expect(button!.x+button!.width).toBeLessThanOrEqual(width);
+ };
+ await assertPurchaseAlignment();
+ await purchase.getByRole('button',{name:'Increase quantity'}).click();await expect(purchase.getByRole('spinbutton',{name:'Quantity'})).toHaveValue('2');
  await section.scrollIntoViewIfNeeded();await section.screenshot({path:'test-results/homepage-weekly-'+width+'.png'});await section.getByRole('button',{name:'Next featured product images'}).click();await expect(section.locator('.weekly-photo>img').first()).toHaveAttribute('src',product.files[1].url);
  await expect(section.locator('.stock-warning-badge.low')).toHaveText('5 stocks left');expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
+ product.stockCount=0;await page.reload();await expect(purchase.getByRole('button',{name:'Out of stock',exact:true})).toBeDisabled();await expect(page.locator('.rbt-preloader')).toBeHidden();await assertPurchaseAlignment();
+ await section.screenshot({path:'test-results/homepage-weekly-out-of-stock-'+width+'.png'});
  enabled=false;await page.reload();await expect(section).toHaveCount(0);enabled=true;available=false;await page.reload();await expect(section).toHaveCount(0);
 });
 
@@ -202,4 +217,19 @@ for(const width of [1440,768,390])test('lookbook points stay on the image and re
  await section.scrollIntoViewIfNeeded();await section.screenshot({path:'test-results/homepage-lookbook-'+width+'.png'});await section.getByRole('button',{name:'View Lookbook product 6',exact:true}).click();await expect(section.locator('[data-lookbook-product="615"]')).toHaveClass(/active/);await expect.poll(()=>section.locator('.lookbook-track').evaluate(e=>e.scrollLeft)).toBeGreaterThan(0);
  await section.getByRole('button',{name:'View Lookbook product 1',exact:true}).focus();await page.keyboard.press('Enter');await expect(section.locator('[data-lookbook-product="610"]')).toHaveClass(/active/);expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width);expect(errors).toEqual([]);
  enabled=false;await page.reload();await expect(section).toHaveCount(0);enabled=true;available=false;await page.reload();await expect(section).toHaveCount(0);
+});
+for(const width of [1440,768,390])test(`lookbook pagination stays inside its white section at ${width}`,async({page})=>{
+ await page.setViewportSize({width,height:1000});await mockCart(page);
+ await page.route('**/api/ecommerce/categories',route=>route.fulfill({json:[]}));
+ await page.route('**/api/ecommerce/homepage',route=>route.fulfill({json:{designId:1,isCustomized:true,carouselEnabled:false,slides:[],recommendations:{isEnabled:false},clearance:{isEnabled:false},weeklyItem:{isEnabled:false},lookbook:{isEnabled:true,isCustomized:false},topSelling:{isEnabled:false},youtubeShorts:{isEnabled:false},instagramReels:{isEnabled:false}}}));
+ await page.goto('/home');await expect(page.locator('.rbt-preloader')).toBeHidden();
+ const section=page.locator('[data-template-lookbook]');await section.scrollIntoViewIfNeeded();
+ const dots=section.locator('.swiper-pagination-bullet');await expect(dots.first()).toBeVisible();
+ const gap=await section.evaluate(element=>{
+  const lowest=Math.max(...Array.from(element.querySelectorAll('.swiper-pagination-bullet')).map(dot=>dot.getBoundingClientRect().bottom));
+  return element.getBoundingClientRect().bottom-lowest;
+ });
+ // The active bullet has an outer ring, which also needs room above the next background.
+ expect(gap).toBeGreaterThanOrEqual(12);
+ await section.screenshot({path:`test-results/lookbook-pagination-${width}.png`,animations:'disabled'});
 });

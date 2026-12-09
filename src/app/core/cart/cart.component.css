@@ -1,4 +1,6 @@
 :host { display: contents; }
+.checkout-disabled:disabled { background: #e4e5e7 !important; border-color: #e4e5e7 !important; color: #85878e !important; cursor: not-allowed; opacity: 1; box-shadow: none; }
+.checkout-disabled::before, .checkout-disabled::after { display: none !important; }
 .cart-address-heading { display:flex; align-items:center; gap:8px; }
 .cart-address-heading-icon { display:grid; place-items:center; flex:0 0 32px; height:32px; border-radius:8px; background:#e7edfc; color:var(--color-primary,#465ce0); font-size:17px; }
 

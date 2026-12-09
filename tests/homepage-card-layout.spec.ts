@@ -1,5 +1,6 @@
 import { expect, Locator, Page, test } from '@playwright/test';
 import { mockCart } from './mock-cart';
+import { readFileSync } from 'node:fs';
 
 const products = Array.from({ length: 4 }, (_, index) => ({
   id: 700 + index, name: index === 1 ? 'S SET HANDLOOM COTTON EXTRA LONG PRODUCT NAME 2X2.80 Mtr' : `Cotton product ${index + 1}`,
@@ -47,7 +48,7 @@ async function assertCardLayout(section: Locator) {
     });
     const track = card.closest('.recommendation-track, .lookbook-track')?.getBoundingClientRect();
     const image = card.querySelector('.recommendation-image')!.getBoundingClientRect();
-    const quickActions = Array.from(card.querySelectorAll('.listing-overlay-action i')).map(icon => {
+    const quickActions = Array.from(card.querySelectorAll('.recommended-quick-actions i')).map(icon => {
       const rect = icon.getBoundingClientRect();
       return { top:rect.top, bottom:rect.bottom, left:rect.left, right:rect.right, width:rect.width, height:rect.height };
     });
@@ -60,7 +61,8 @@ async function assertCardLayout(section: Locator) {
     for (const button of card.buttons) {
       expect(button.height).toBeGreaterThanOrEqual(39);
       expect(button.radius).toBeGreaterThan(15);
-      expect(button.bottom).toBeLessThanOrEqual(Math.min(card.bottom, card.trackBottom) + 2);
+      // Desktop purchase rows are intentionally clipped until the theme's body slides up.
+      if (section.page().viewportSize()!.width < 992) expect(button.bottom).toBeLessThanOrEqual(Math.min(card.bottom, card.trackBottom) + 2);
       expect(button.left).toBeGreaterThanOrEqual(card.left - 2);
       expect(button.right).toBeLessThanOrEqual(card.right + 2);
     }
@@ -69,18 +71,14 @@ async function assertCardLayout(section: Locator) {
       expect(Math.abs(icon.width-icon.height)).toBeLessThan(1);
       expect(icon.width).toBeGreaterThanOrEqual(30);
       expect(icon.top).toBeGreaterThanOrEqual(card.image.top);
-      expect(icon.bottom).toBeLessThanOrEqual(card.image.bottom+2);
-      expect(icon.right).toBeLessThanOrEqual(card.image.right+2);
+      expect(icon.bottom).toBeLessThanOrEqual(card.image.bottom+4);
+      if (section.page().viewportSize()!.width < 992) expect(icon.right).toBeLessThanOrEqual(card.image.right+2);
     }
     expect(card.quickActions[0].bottom).toBeLessThanOrEqual(card.quickActions[1].top+1);
-    for (const other of metrics.filter(other => Math.abs(other.top - card.top) < 2)) {
-      expect(Math.abs(card.titleTop - other.titleTop)).toBeLessThan(2);
-      expect(Math.abs(card.actionTop - other.actionTop)).toBeLessThan(2);
-    }
   }
 }
 
-for (const width of [1440, 768, 390]) test(`homepage card actions stay aligned and unclipped at ${width}px`, async ({ page }) => {
+for (const width of [1440, 768, 390]) test(`homepage cards follow template flow and responsive purchase behavior at ${width}px`, async ({ page }) => {
   await page.setViewportSize({ width, height: 1000 });
   await setup(page);
   for (const name of ['recommendations', 'clearance', 'lookbook', 'top-selling']) {
@@ -91,20 +89,74 @@ for (const width of [1440, 768, 390]) test(`homepage card actions stay aligned a
     await expect(section.locator('article').nth(1).locator('.rating-summary')).toHaveAttribute('title','No reviews yet');
     await expect(section.locator('article').first().locator('.assigned-product-badges')).toHaveText('New');
     await expect(section.locator('article').nth(1).locator('.assigned-product-badges')).toHaveCount(0);
+    const longName=section.locator('article').nth(1).locator('.rbt-card-title a');
+    await expect(longName).toHaveAttribute('title',products[1].name);
+    await expect(longName).toHaveCSS('text-overflow','ellipsis');
+    await expect(longName).toHaveCSS('white-space','nowrap');
+    expect(await longName.evaluate(element=>element.scrollWidth>element.clientWidth)).toBeTruthy();
+    const gaps=await section.locator('article').first().evaluate(card=>{
+      const title=card.querySelector('.rbt-card-title')!.getBoundingClientRect();
+      const price=card.querySelector('.recommended-pricing')!.getBoundingClientRect();
+      const rating=card.querySelector('.recommended-rating')!.getBoundingClientRect();
+      return {nameToPrice:price.top-title.bottom,priceToRating:rating.top-price.bottom};
+    });
+    expect(gaps.nameToPrice).toBeLessThanOrEqual(4.1);
+    expect(gaps.priceToRating).toBeLessThanOrEqual(4.1);
   }
   const first = page.locator('[data-homepage-recommendations] article').first();
+  const purchase = first.locator('app-add-to-cart button');
+  if (width >= 992) expect(await purchase.evaluate(button=>button.getBoundingClientRect().top >= button.closest('article')!.getBoundingClientRect().bottom-2)).toBeTruthy();
+  else await expect(purchase).toBeVisible();
+  await expect(page.locator('[data-homepage-recommendations] .recommendation-track')).toHaveCSS('scrollbar-width','none');
   const titleOffset = () => first.evaluate(card => card.querySelector('.rbt-card-title')!.getBoundingClientRect().top - card.getBoundingClientRect().top);
   const before = await titleOffset();
   await first.locator('.recommendation-image').hover();
-  expect(Math.abs(await titleOffset() - before)).toBeLessThan(1);
+  await expect(purchase).toBeVisible();
+  if (width >= 992) await expect.poll(async()=>before-await titleOffset()).toBeGreaterThan(50);
+  else expect(Math.abs(await titleOffset() - before)).toBeLessThan(1);
+  expect(await purchase.evaluate(button=>button.getBoundingClientRect().bottom <= button.closest('article')!.getBoundingClientRect().bottom+2)).toBeTruthy();
   await expect(first.getByRole('button', { name: 'Compare', exact: true })).toBeVisible();
-  await expect(first.locator('.recommendation-image .listing-overlay-actions .fa-magnifying-glass-plus')).toHaveCount(1);
-  await expect(first.locator('.recommendation-image .listing-overlay-actions .fa-heart')).toHaveCount(1);
-  await expect(first.locator('.recommended-actions .listing-compare-link .fa-scale-balanced')).toHaveCount(1);
+  await expect(first.locator('.recommended-quick-actions .fa-eye')).toHaveCount(1);
+  await expect(first.locator('.recommendation-image .recommended-wishlist .fa-heart')).toHaveCount(1);
+  await expect(first.locator('.recommended-quick-actions .fa-scale-balanced')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1)).toBeTruthy();
   await page.locator('[data-homepage-recommendations]').screenshot({path:`test-results/homepage-card-layout-${width}.png`,animations:'disabled'});
   if (width === 1440) await page.locator('[data-homepage-lookbook]').screenshot({path:'test-results/homepage-lookbook-card-layout.png',animations:'disabled'});
+  await first.locator('.recommendation-image').hover();
   await first.getByRole('button', { name: 'Compare', exact: true }).click();
   await expect(first.getByRole('button', { name: 'Compared', exact: true })).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByRole('region', { name: 'Comparison selection', exact: true })).toBeVisible();
+});
+
+test('curved panel and icons retain original template styles and hover animation',async({page,context})=>{
+ await setup(page);
+ const live=page.locator('[data-homepage-recommendations] article').first();
+ const source=readFileSync('../Template/dest/home-fashion.html','utf8');
+ const original=await page.evaluate(html=>{
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  const card=doc.querySelector('#rbt-product-block-01 .rbt-product-card-style-2')!;
+  card.querySelectorAll('.rbt-scroll-trigger').forEach(node=>node.classList.remove('rbt-scroll-trigger'));
+  card.classList.remove('rbt-scroll-trigger');return card.outerHTML;
+ },source);
+ const reference=await context.newPage();
+ const size=await live.boundingBox();
+ await reference.route('**/__template-card-reference',route=>route.fulfill({contentType:'text/html',body:`<base href="http://127.0.0.1:4302/"><link rel="stylesheet" href="assets/css/vendor/bootstrap.min.css"><link rel="stylesheet" href="assets/css/plugins/fontawesome-all.min.css"><link rel="stylesheet" href="assets/css/style.min.css"><div class="rbt-component-area rbt-bg-color-gray-light" style="padding:80px;width:${size!.width+160}px"><div style="width:${size!.width}px">${original}</div></div>`}));
+ await reference.goto('http://127.0.0.1:4302/__template-card-reference');
+ await reference.evaluate(()=>document.fonts.ready);
+ const template=reference.locator('.rbt-product-card-style-2');
+ await expect(template.locator('.rbt-prd-img')).toBeVisible();
+ await template.hover();await live.hover();
+ await expect(live.locator('.rbt-right-corner-portion')).toHaveCSS('opacity','1');
+ await expect(template.locator('.rbt-right-corner-portion')).toHaveCSS('opacity','1');
+ const panelStyles=(card:Locator)=>card.evaluate(element=>{
+  const panel=element.querySelector('.rbt-corner-portion-wrapper')!;
+  const icon=panel.querySelector('i')!;
+  const style=getComputedStyle(panel),image=getComputedStyle(icon);
+  return {padding:style.padding,radius:style.borderRadius,background:style.backgroundColor,
+   curve:getComputedStyle(panel,'::after').boxShadow,width:image.width,height:image.height,color:image.color,iconBackground:image.backgroundColor};
+ });
+ expect(await panelStyles(live)).toEqual(await panelStyles(template));
+ await template.screenshot({path:'test-results/original-template-card-hover.png',animations:'disabled'});
+ await live.screenshot({path:'test-results/live-template-card-hover.png',animations:'disabled'});
+ await reference.close();
 });

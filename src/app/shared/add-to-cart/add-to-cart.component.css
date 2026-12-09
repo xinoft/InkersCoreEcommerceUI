@@ -14,3 +14,14 @@ button:disabled { opacity: .55; cursor: not-allowed; }
 :host(.quick-view-action) > button i { margin:0; font-size:inherit; }
 :host(.quick-view-action) > small,:host(.quick-view-action) > p { grid-column:1/-1; margin:0; }
 @media(max-width:350px) { :host(.quick-view-action) { grid-template-columns:1fr; } }
+
+/* Featured-product controls share one balanced, touch-friendly purchase row. */
+:host(.weekly-purchase){display:grid;grid-template-columns:136px minmax(0,1fr);align-items:start;gap:8px 12px;width:100%;max-width:520px;min-width:0}
+:host(.weekly-purchase) .rbt-qty-area{display:flex;align-items:center;justify-content:space-between;width:136px;min-width:0;height:48px;margin:0;padding:0 2px;border:1px solid var(--color-gray-200,#ddd);border-radius:999px;background:#fff}
+:host(.weekly-purchase) .qty-item-btn{display:grid;place-items:center;flex:0 0 40px;width:40px;height:44px;padding:0;font-size:16px!important}
+:host(.weekly-purchase) .rbt-qty-area input{flex:1;width:40px;min-width:0;max-width:40px;height:36px;padding:0!important;font-size:16px!important;line-height:1;text-align:center;border:0;box-shadow:none;background:transparent}
+:host(.weekly-purchase)>button{display:flex!important;align-items:center;justify-content:center;gap:8px;width:100%;min-width:0;min-height:48px;height:48px;padding:8px 14px;line-height:1.2;font-size:15px;font-weight:600;white-space:nowrap;border-radius:999px;background:var(--color-primary);border-color:var(--color-primary);color:#fff}
+:host(.weekly-purchase)>button i{margin:0;font-size:18px}
+:host(.weekly-purchase)>button:disabled{opacity:1;background:#f2f3f5;border-color:#e1e3e8;color:#9298a3}
+:host(.weekly-purchase)>small,:host(.weekly-purchase)>p{grid-column:1/-1;margin:0;font-size:12px;line-height:1.4}
+@media(max-width:359px){:host(.weekly-purchase){grid-template-columns:124px minmax(0,1fr);gap:8px}:host(.weekly-purchase) .rbt-qty-area{width:124px}:host(.weekly-purchase) .qty-item-btn{flex-basis:36px;width:36px}:host(.weekly-purchase)>button{font-size:13px;padding:8px}}

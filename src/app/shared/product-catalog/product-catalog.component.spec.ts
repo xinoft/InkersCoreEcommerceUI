@@ -11,7 +11,7 @@ describe('Listing colour filters', () => {
   const navigate = vi.fn(); const list = vi.fn();
   beforeEach(() => {
     params = new BehaviorSubject(convertToParamMap({categoryId:'7'})); navigate.mockReset(); list.mockReset();
-    list.mockReturnValue(of({items:[],totalCount:0,page:1,pageSize:20,colourCounts:{Red:12,Blue:4},priceCounts:{under25:9}}));
+    list.mockReturnValue(of({items:[],totalCount:0,page:1,pageSize:20,colourCounts:{Red:12,Blue:4},priceMin:1100,priceMax:2450,priceCounts:{'price-0-1500':9},priceRanges:[{key:'price-0-1500',min:0,max:1500,includesMax:false,count:9}]}));
     TestBed.configureTestingModule({declarations:[ProductCatalogComponent],providers:[
       {provide:ActivatedRoute,useValue:{queryParamMap:params}}, {provide:Router,useValue:{navigate}},
       {provide:EcommerceProductsService,useValue:{list,tags:()=>of([{id:1,name:"Featured",icon:"fa-regular fa-truck-fast"}])}},
@@ -75,7 +75,9 @@ describe('Listing colour filters', () => {
     component.minimumPrice.set('100'); component.maximumPrice.set('500');
     component.slidePrice('700',true); expect(component.minimumPrice()).toBe('500');
     component.slidePrice('200',false); expect(component.maximumPrice()).toBe('500');
-    component.clearPrice(); expect(component.priceSliderMin()).toBe(0); expect(component.priceSliderMax()).toBe(10000);
+    component.clearPrice(); expect(component.priceSliderMin()).toBe(1100); expect(component.priceSliderMax()).toBe(2450);
+    expect(component.priceSliderPercent(1100)).toBe(0);expect(component.priceSliderPercent(2450)).toBe(100);
+    expect(component.priceRanges()[0].label).toBe('Below ₹1,500');
   });  it('validates typed min/max before changing the URL', () => {
     const component = setup(); component.minimumPrice.set('100'); component.maximumPrice.set('50'); component.applyPrice();
     expect(component.priceError()).toContain('valid'); expect(navigate).not.toHaveBeenCalled();
@@ -85,11 +87,11 @@ describe('Listing colour filters', () => {
   it('passes URL price selections into server paging and displays counts', () => {
     const component = setup(); params.next(convertToParamMap({categoryId:'7',minPrice:'25',maxPrice:'50'}));
     expect(list).toHaveBeenLastCalledWith(7,1,20,null,{minPrice:'25',maxPrice:'50',priceRanges:null,tags:null,sort:'latest'});
-    expect(component.minimumPrice()).toBe('25'); expect(component.maximumPrice()).toBe('50'); expect(component.priceCount('under25')).toBe(9);
+    expect(component.minimumPrice()).toBe('25'); expect(component.maximumPrice()).toBe('50'); expect(component.priceCount('price-0-1500')).toBe(9);
   });
   it('uses predefined bucket selections and clears manual ranges', () => {
-    const component = setup(); component.choosePrice('under25');
-    expect(navigate).toHaveBeenCalledWith([],expect.objectContaining({queryParams:{priceRanges:'under25',minPrice:null,maxPrice:null}}));
+    const component = setup(); component.choosePrice('price-0-1500');
+    expect(navigate).toHaveBeenCalledWith([],expect.objectContaining({queryParams:{priceRanges:'price-0-1500',minPrice:null,maxPrice:null}}));
     component.clearPrice(); expect(navigate).toHaveBeenLastCalledWith([],expect.objectContaining({queryParams:{priceRanges:null,minPrice:null,maxPrice:null}}));
   });  it('searches colour options and clears selections', () => {
     const component = setup(); component.colourSearch.set('red'); expect(component.shownColours().map(x=>x.name)).toEqual(['Red']);

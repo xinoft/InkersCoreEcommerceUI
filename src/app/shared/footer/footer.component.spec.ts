@@ -1,20 +1,35 @@
-import { NO_ERRORS_SCHEMA } from '@angular/core';
+import { NO_ERRORS_SCHEMA, signal } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { FooterComponent } from './footer.component';
+import { SocialLinksService } from '../services/social-links.service';
 
 describe('Shared storefront footer', () => {
-  it('renders the store introduction and the complete standard footer together', () => {
-    TestBed.configureTestingModule({ declarations: [FooterComponent], schemas: [NO_ERRORS_SCHEMA] });
+  it('keeps policy and contact navigation accessible without the retired footer sections', () => {
+    TestBed.configureTestingModule({ declarations: [FooterComponent], schemas: [NO_ERRORS_SCHEMA], providers: [
+      { provide: SocialLinksService, useValue: { links: signal([{ platform: 'instagram', label: 'Instagram', icon: 'fa-instagram', url: 'https://instagram.com/hugzy' }]) } }
+    ] });
     const fixture = TestBed.createComponent(FooterComponent);
     fixture.detectChanges();
     const element: HTMLElement = fixture.nativeElement;
-    const introduction = element.querySelector('.rbt-collapsible-content-section');
-    expect(introduction?.textContent?.replace(/\s+/g, ' ')).toContain('Your trusted online store for quality products and great deals');
-    expect(introduction?.querySelector('.rbt-show-more-btn')?.textContent?.trim()).toBe('Show More');
+    expect(element.querySelector('.rbt-collapsible-content-section')).toBeNull();
     expect(element.querySelectorAll('footer')).toHaveLength(1);
     expect(element.querySelector('footer.rbt-footer-style-three')).not.toBeNull();
     expect(element.querySelector('footer.rbt-footer-style-ten')).toBeNull();
-    expect(element.querySelector('footer .rbt-insta-slider-activation')).not.toBeNull();
-    expect(element.querySelectorAll('app-template-overlays[kind="instaModal"]')).toHaveLength(1);
+    expect(element.querySelector('footer .rbt-insta-slider-activation')).toBeNull();
+    expect(element.querySelectorAll('.footer-links a')).toHaveLength(5);
+    expect(element.querySelector('.footer-links')?.getAttribute('aria-label')).toBe('Footer links');
+    expect(element.querySelector('.footer-contact-link')?.textContent).toBe('Contact Us');
+    expect(element.querySelectorAll('.rbt-social-icon-list a')).toHaveLength(1);
+    expect(element.querySelector('.rbt-social-icon-list a')?.getAttribute('href')).toBe('https://instagram.com/hugzy');
+    expect(element.querySelector('.rbt-social-icon-list a')?.getAttribute('rel')).toContain('noopener');
+    expect(element.querySelector('address')).toBeNull();
+  });
+  it('hides the Follow Us heading and social row when no links are configured', () => {
+    TestBed.configureTestingModule({ declarations: [FooterComponent], schemas: [NO_ERRORS_SCHEMA], providers: [
+      { provide: SocialLinksService, useValue: { links: signal([]) } }
+    ] });
+    const fixture = TestBed.createComponent(FooterComponent); fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('.footer-social-row')).toBeNull();
+    expect(fixture.nativeElement.querySelectorAll('.footer-links a')).toHaveLength(5);
   });
 });

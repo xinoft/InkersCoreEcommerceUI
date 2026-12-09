@@ -24,10 +24,13 @@ export interface StorefrontProduct {
   files: StorefrontProductFile[];
 }
 export interface StorefrontProductList {
+  priceMin?:number|null; priceMax?:number|null; priceRanges?:StorefrontPriceRange[];
   priceCounts?: Record<string, number>;
   colourCounts?: Record<string, number>;
   page?: number; pageSize?: number; categoryId: number | null; categoryName: string | null; totalCount: number; items: StorefrontProduct[];
 }
+/** Price choices are aggregated over the full matching catalogue, before pagination and price restrictions. */
+export interface StorefrontPriceRange {key:string;min:number;max:number|null;includesMax:boolean;count:number;}
 
 /** Public, bounded alternatives sampled from saved directional upselling links. */
 export interface StorefrontUpsellItem { product: StorefrontProduct; reviewCount: number; averageRating: number; }

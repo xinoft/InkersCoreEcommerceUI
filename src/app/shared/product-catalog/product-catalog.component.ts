@@ -5,6 +5,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { BehaviorSubject, Subject, catchError, combineLatest, distinctUntilChanged, map, of, Observable, startWith, switchMap } from 'rxjs';
 import { CATALOG_PAGE_SIZES, DEFAULT_CATALOG_PAGE_SIZE, EcommerceProductsService } from '../services/ecommerce-products.service';
 import { StorefrontProductList } from '../models/storefront-product';
+import { cataloguePriceOptions } from '../models/catalogue-price-filter';
 
 import { EcommerceCategoriesService } from '../services/ecommerce-categories.service';
 import { StorefrontCategory } from '../models/storefront-category';
@@ -34,18 +35,48 @@ export class ProductCatalogComponent {
     return result;
   });
   private readonly catalogSidebar = viewChild<ElementRef<HTMLElement>>('catalogSidebar');
+  private readonly catalogResults = viewChild<ElementRef<HTMLElement>>('catalogResults');
+  private readonly pageScrollPending = signal(false);
 
   constructor() {
     this.categories.load();
-    afterRenderEffect(onCleanup => {
-      const sidebar = this.catalogSidebar()?.nativeElement;
-      if (!sidebar) return;
-      this.updateSidebarHeight(sidebar);
-      if (typeof ResizeObserver === 'undefined') return;
-      const observer = new ResizeObserver(() => this.updateSidebarHeight(sidebar));
-      observer.observe(sidebar);
-      onCleanup(() => observer.disconnect());
-    });
+    afterRenderEffect(()=>this.restoreResultsPosition());
+    afterRenderEffect(onCleanup=>this.observeSidebar(onCleanup));
+  }
+
+  /** Tracks the rendered sidebar without mixing its lifetime with pagination scrolling. */
+  private observeSidebar(onCleanup:(callback:()=>void)=>void):void {
+    const sidebar=this.catalogSidebar()?.nativeElement;
+    if(!sidebar)return;
+    this.updateSidebarHeight(sidebar);
+    this.watchSidebarSize(sidebar,onCleanup);
+  }
+
+  /** Releases the sidebar size observer whenever the rendered sidebar changes. */
+  private watchSidebarSize(sidebar:HTMLElement,onCleanup:(callback:()=>void)=>void):void {
+    if(typeof ResizeObserver==='undefined')return;
+    const observer=new ResizeObserver(()=>this.updateSidebarHeight(sidebar));
+    observer.observe(sidebar);
+    onCleanup(()=>observer.disconnect());
+  }
+
+  /** Restores the results start only after the requested page has rendered, below the sticky header. */
+  private restoreResultsPosition():void {
+    if(this.pageScrollPending()&&this.state().status!=='loading')this.scrollResultsIntoView();
+  }
+
+  /** Consumes a requested scroll once a results region exists. */
+  private scrollResultsIntoView():void {
+    const target=this.catalogResults()?.nativeElement;
+    if(!target)return;
+    this.pageScrollPending.set(false);
+    this.focusResults(target);
+  }
+
+  /** Keeps keyboard focus and scroll position together without a second browser-driven scroll. */
+  private focusResults(target:HTMLElement):void {
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',behavior:'instant'});
   }
 
   /** Keeps the sticky offset accurate when filters expand, collapse or resize. */
@@ -80,9 +111,12 @@ export class ProductCatalogComponent {
   }
   readonly minimumPrice = signal('');
   readonly maximumPrice = signal('');
-  readonly priceSliderLimit = computed(() => Math.max(10000, Number(this.maximumPrice()) || 0, Number(this.minimumPrice()) || 0));
-  readonly priceSliderMin = computed(() => Math.max(0, Number(this.minimumPrice()) || 0));
+  readonly priceSliderFloor = computed(() => this.minimumPrice()==='' ? this.state().result?.priceMin??0 : Math.min(this.state().result?.priceMin??0,Number(this.minimumPrice())||0));
+  readonly priceSliderLimit = computed(() => Math.max(this.state().result?.priceMax??0, Number(this.maximumPrice()) || 0, Number(this.minimumPrice()) || 0));
+  readonly priceSliderMin = computed(() => this.minimumPrice()==='' ? this.priceSliderFloor() : Math.max(0,Number(this.minimumPrice())||0));
   readonly priceSliderMax = computed(() => this.maximumPrice() === '' ? this.priceSliderLimit() : Math.max(0, Number(this.maximumPrice()) || 0));
+  /** Normalizes slider positions to the actual catalogue extent, including equal-price catalogues. */
+  priceSliderPercent(value:number):number {return (value-this.priceSliderFloor())/Math.max(.01,this.priceSliderLimit()-this.priceSliderFloor())*100;}
   /** Keeps both handles ordered while sharing one visual price-range track. */
   slidePrice(value: string, minimum: boolean): void {
     const amount = Number(value);
@@ -92,10 +126,7 @@ export class ProductCatalogComponent {
   }
 
   readonly priceError = signal('');
-  readonly priceRanges = [
-    {key:'under25',label:'Under ₹25'},{key:'25to50',label:'₹25 to ₹50'},
-    {key:'50to100',label:'₹50 to ₹100'},{key:'100to200',label:'₹100 to ₹200'},{key:'200plus',label:'₹200 & above'}
-  ];
+  readonly priceRanges = computed(()=>cataloguePriceOptions(this.state().result?.priceRanges??[]));
   readonly selectedPrices = toSignal(this.route.queryParamMap.pipe(map(params => (params.get('priceRanges') || '').split(',').filter(Boolean))), {initialValue:[] as string[]});
   /** Toggles predefined price buckets while preserving category and colour selections. */
   choosePrice(key: string): void {
@@ -161,12 +192,15 @@ export class ProductCatalogComponent {
   changePageSize(value: string): void {
     const size = Number(value);
     if (!this.pageSizes.includes(size) || size === this.pageSize()) return;
+    this.pageScrollPending.set(true);
     this.pageSize.set(size); this.paging.next({page: 1, pageSize: size});
   }
   /** Requests a valid different page without altering filters. */
   goToPage(page: number, event: Event): void {
     event.preventDefault();
-    if (page !== this.page() && page >= 1 && page <= this.pageCount()) this.paging.next({page, pageSize: this.pageSize()});
+    if (page === this.page() || page < 1 || page > this.pageCount())return;
+    this.pageScrollPending.set(true);
+    this.paging.next({page, pageSize: this.pageSize()});
   }
   /** Describes the displayed server page and selected category. */
   resultSummary(): string {

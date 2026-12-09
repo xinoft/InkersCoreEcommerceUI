@@ -1,0 +1,43 @@
+<app-header-navigation kind="header" variant="home"></app-header-navigation>
+<app-side-navigation kind="mobile" variant="home"></app-side-navigation>
+<app-side-cart kind="cart" variant="home"></app-side-cart>
+<main class="contact-page rbt-bg-color-gray-light">
+  <div class="container">
+    <nav aria-label="Breadcrumb" class="contact-breadcrumb"><a routerLink="/home">Home</a><i class="fa-solid fa-chevron-right" aria-hidden="true"></i><span aria-current="page">Contact us</span></nav>
+    <h1>Contact Hugzy Weaves</h1>
+    <p class="contact-intro">Have a question about a saree, delivery or an existing order? Send us a message and we’ll help.</p>
+    <div class="row row--24">
+      <div class="col-12 col-lg-5 mb--24">
+        <section class="contact-card" aria-labelledby="contact-details-title">
+          <h2 id="contact-details-title" class="h4">We’re here to help</h2>
+          <p>For order enquiries, include your order reference in the subject or message.</p>
+          <div class="contact-detail"><i class="fa-regular fa-envelope" aria-hidden="true"></i><div><h3>Email us</h3><a href="mailto:hugzy.weaves@gmail.com">hugzy.weaves&#64;gmail.com</a></div></div>
+          <div class="contact-detail"><i class="fa-regular fa-phone" aria-hidden="true"></i><div><h3>Call us</h3><a href="tel:+918590152332">+91 85901 52332</a></div></div>
+          <div class="contact-detail contact-address"><i class="fa-regular fa-location-dot" aria-hidden="true"></i><div><h3>Address</h3><address>{{address}}</address></div></div>
+          <p class="contact-note">For damaged or incorrectly delivered items, contact us within 24 hours of delivery with the complete unboxing video. Please email the video; this form accepts text messages.</p>
+          <a routerLink="/policies" fragment="cancellation-and-refunds">View our cancellation, returns &amp; refund policy</a>
+        </section>
+      </div>
+      <div class="col-12 col-lg-7 mb--24">
+        <section class="rbt-contact-form contact-card" aria-labelledby="contact-form-title">
+          <h2 id="contact-form-title" class="h4">Get in touch</h2>
+          <p>Fields marked * are required. Please don’t include passwords, OTPs or card details.</p>
+          @if(reference()) {<div class="contact-success" role="status">Your message has been received. Ticket reference: <strong>{{reference()}}</strong>. Keep this reference for follow-up.</div>}
+          @if(error()) {<p class="contact-error" role="alert">{{error()}}</p>}
+          <form [formGroup]="form" (ngSubmit)="submit()" [attr.aria-busy]="busy()">
+            <div class="row row--12">
+              <div class="col-12 col-md-6 mb--16 rbt-input-field-grp"><label for="contact-name">Name *</label><input id="contact-name" type="text" class="rbt-contact-input-field" formControlName="name" autocomplete="name" maxlength="100" required [attr.aria-invalid]="form.controls.name.touched && form.controls.name.invalid"></div>
+              <div class="col-12 col-md-6 mb--16 rbt-input-field-grp"><label for="contact-email">Email address *</label><input id="contact-email" class="rbt-contact-input-field" type="email" formControlName="email" autocomplete="email" maxlength="254" required [attr.aria-invalid]="form.controls.email.touched && form.controls.email.invalid"></div>
+              <div class="col-12 mb--16 rbt-input-field-grp"><label for="contact-phone">Phone (optional)</label><input id="contact-phone" class="rbt-contact-input-field" type="tel" formControlName="phone" autocomplete="tel" maxlength="25" [attr.aria-invalid]="form.controls.phone.touched && form.controls.phone.invalid"></div>
+              <div class="col-12 mb--16 rbt-input-field-grp"><label for="contact-subject">Subject *</label><input id="contact-subject" type="text" class="rbt-contact-input-field" formControlName="subject" maxlength="150" required [attr.aria-invalid]="form.controls.subject.touched && form.controls.subject.invalid"></div>
+              <div class="col-12 mb--16 rbt-input-field-grp"><label for="contact-message">Your message *</label><textarea id="contact-message" class="rbt-contact-input-field" formControlName="message" rows="6" maxlength="3000" required [attr.aria-invalid]="form.controls.message.touched && form.controls.message.invalid"></textarea><small>{{form.controls.message.value.length}} / 3000</small></div>
+              <div class="contact-honeypot" aria-hidden="true"><label for="contact-website">Website</label><input id="contact-website" formControlName="website" tabindex="-1" autocomplete="off"></div>
+              <div class="col-12"><p class="contact-privacy">We use these details to respond to your enquiry. Read our <a routerLink="/policies" fragment="privacy-policy">Privacy Policy</a>.</p><button type="submit" class="rbt-btn rbt-btn-md w-100 text-center" [disabled]="busy()">{{busy() ? 'Sending…' : 'Send message'}}</button></div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </div>
+</main>
+<app-footer></app-footer>

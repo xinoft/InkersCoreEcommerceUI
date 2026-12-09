@@ -33,7 +33,7 @@
               {
                 "glob": "**/*",
                 "input": "public",
-                "ignore": ["wishlist.html"]
+                "ignore": ["**/*.html"]
               }
             ],
             "styles": [

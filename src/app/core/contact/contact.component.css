@@ -1,0 +1,25 @@
+:host { display: block; }
+.contact-page { padding: 24px 0 40px; }
+.contact-breadcrumb { display: flex; align-items: center; gap: 12px; font-size: 14px; margin-bottom: 20px; }
+.contact-breadcrumb i { font-size: 10px; }
+.contact-page h1 { font-size: clamp(26px, 3vw, 36px); margin-bottom: 12px; }
+.contact-intro { margin-bottom: 28px; }
+.contact-card { background: white; padding: 28px; border: 1px solid var(--color-border, #eee); border-radius: 12px; height: 100%; }
+.contact-card p { font-size: 16px; line-height: 1.7; }
+.contact-card a { color: var(--color-primary); overflow-wrap: anywhere; }
+.contact-detail { display: flex; gap: 16px; align-items: center; margin: 28px 0; }
+.contact-detail > i { font-size: 24px; color: var(--color-primary); }
+.contact-detail h3 { font-size: 17px; margin: 0 0 4px; }
+.contact-address { align-items: flex-start; }
+.contact-address address { margin: 0; font-style: normal; white-space: pre-line; line-height: 1.7; overflow-wrap: anywhere; }
+.contact-note, .contact-success { background: var(--color-gray-100, #f7f7f7); padding: 16px; border-radius: 8px; }
+.contact-success { color: #166534; margin-bottom: 20px; overflow-wrap: anywhere; }
+.contact-error { color: #a52620; }
+.contact-card label { display: block; font-size: 15px; margin-bottom: 6px; }
+.contact-card input, .contact-card textarea { width: 100%; min-height: 46px; font-size: 16px; }
+.contact-card button[type='submit'] { min-height: 48px; line-height: 1.5; padding: 12px 20px; }
+.contact-card textarea { height: auto; resize: vertical; }
+.contact-card [aria-invalid='true'] { border-color: #a52620; }
+.contact-honeypot { display: none; }
+.contact-card .contact-privacy, .contact-card small { font-size: 14px; }
+@media (max-width: 575px) { .contact-card { padding: 20px; } .contact-page { padding-top: 16px; } }

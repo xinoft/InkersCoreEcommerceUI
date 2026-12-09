@@ -4,6 +4,7 @@ const customer = { id: 7, firstName: 'Anoop', lastName: 'Test', email: 'test@exa
 const address = { id: 1, name: 'Home', phone: '1234567890', line1: 'First street', line2: '', line3: '', countryId: 1, stateId: 2, cityId: 3, pincode: '123456', countryName: 'Country', stateName: 'State', cityName: 'City' };
 const quote = { cartVersion: 4, quoteHash: 'a'.repeat(64), items: [{ productId: 10, name: 'API Shirt', quantity: 2, unitPrice: 12.5, totalAmount: 25 }], quantity: 2, totalAmount: 25 };
 const receipt = { id: 12, orderNumber: 'ORD-000012', totalAmount: 25, quantity: 2, createdAt: '2026-09-23T10:00:00Z', address, items: quote.items };
+const cartLine = { product: { id: 10, name: 'API Shirt', code: 'SHIRT10', slug: 'api-shirt', stockCount: 10, currentPrice: 12.5, files: [], categories: [] }, quantity: 2, lineTotal: 25 };
 
 async function setup(page: Page, options: { guest?: boolean; emptyAddresses?: boolean; failure?: 'price' | 'network' } = {}) {
   let addresses = options.emptyAddresses ? [] : [address, { ...address, id: 2, name: 'Office', line1: 'Second street' }];
@@ -11,7 +12,7 @@ async function setup(page: Page, options: { guest?: boolean; emptyAddresses?: bo
   await page.route('**/api/ecommerce/wishlist',r=>r.fulfill({json:{items:[],csrfToken:'csrf'}}));
   await page.route('**/api/ecommerce/categories', r => r.fulfill({ json: [] }));
   await page.route('**/api/ecommerce/auth/me', r => r.fulfill(options.guest ? { status: 401 } : { status: 200, json: customer }));
-  await page.route('**/api/ecommerce/cart', r => r.fulfill({ json: { items: [], subtotal: 0, totalQuantity: 0, stockAdjusted: false, csrfToken: 'csrf' } }));
+  await page.route('**/api/ecommerce/cart', r => r.fulfill({ json: { items: completed ? [] : [cartLine], subtotal: completed ? 0 : 25, totalQuantity: completed ? 0 : 2, stockAdjusted: false, csrfToken: 'csrf' } }));
   await page.route('**/api/ecommerce/payments/methods', r => r.fulfill({ json: { cashOnDeliveryEnabled: true, razorpayEnabled: false, mode: 1 } }));
   await page.route('**/api/ecommerce/payments/active', r => r.fulfill({ status: 204 }));
   await page.route('**/api/ecommerce/checkout**', async r => {
@@ -195,7 +196,7 @@ test('signing in on checkout waits for guest-cart merge before loading the summa
   await page.route('**/api/ecommerce/cart/merge', async r => {
     await new Promise(resolve => setTimeout(resolve, 150));
     merged = true;
-    await r.fulfill({ json: { items: [], subtotal: 25, totalQuantity: 2, stockAdjusted: false, csrfToken: 'csrf' } });
+    await r.fulfill({ json: { items: [cartLine], subtotal: 25, totalQuantity: 2, stockAdjusted: false, csrfToken: 'csrf' } });
   });
   await page.route(/\/api\/ecommerce\/checkout(?:\?.*)?$/, async r => {
     expect(merged).toBe(true);

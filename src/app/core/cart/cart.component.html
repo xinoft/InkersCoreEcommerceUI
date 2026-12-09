@@ -119,9 +119,13 @@
                                 </div>
                                 <div class="rbt-minicart-bottom mt--24">
                                     <div class="checkout-btn mt--20">
+                                        @if(cart.loading() || !cart.items().length){
+                                        <button type="button" class="rbt-btn w-100 text-center checkout-disabled" disabled>Checkout</button>
+                                        } @else {
                                         <a class="rbt-btn w-100 text-center" routerLink="/checkout">
                                             <span class="btn-text">Checkout</span>
                                         </a>
+                                        }
                                     </div>
                                     <div class="share-btn-grp rbt-link-hover">
                                         <a href="cart.html" class="share-btn"><i class="fa-regular fa-pen mr--4"></i>

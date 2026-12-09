@@ -1,5 +1,6 @@
-import { Component, ChangeDetectionStrategy, input } from '@angular/core';
+import { Component, ChangeDetectionStrategy, input, inject } from '@angular/core';
 import { StorefrontPage } from '../models/storefront-page';
+import { SocialLinksService } from '../services/social-links.service';
 
 @Component({
  selector: 'app-side-navigation',
@@ -10,6 +11,7 @@ import { StorefrontPage } from '../models/storefront-page';
  preserveWhitespaces: true,
 })
 export class SideNavigationComponent {
+ readonly socialLinks = inject(SocialLinksService).links;
  readonly variant = input<StorefrontPage>('home');
  readonly kind = input('');
 }

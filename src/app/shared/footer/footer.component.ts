@@ -1,6 +1,7 @@
-import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
+import { Component, ChangeDetectionStrategy, inject } from '@angular/core';
+import { SocialLinksService } from '../services/social-links.service';
 
-/** Shared storefront footer, including the store introduction and social gallery. */
+/** Shared storefront footer with horizontal policy navigation, contact access and social links. */
 @Component({
  selector: 'app-footer',
  standalone: false,
@@ -10,15 +11,5 @@ import { Component, ChangeDetectionStrategy, signal } from '@angular/core';
  preserveWhitespaces: true,
 })
 export class FooterComponent {
-  readonly expanded = signal<ReadonlySet<string>>(new Set());
-
-  /** Toggles the mobile link group without changing desktop visibility. */
-  toggleGroup(group: string): void {
-    this.expanded.update(current => {
-      const next = new Set(current);
-      if (next.has(group)) next.delete(group);
-      else next.add(group);
-      return next;
-    });
-  }
+ readonly socialLinks = inject(SocialLinksService).links;
 }

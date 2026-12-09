@@ -49,8 +49,10 @@ export class CartService {
   readonly message = signal('');
   readonly loading = signal(false);
 
+  /** Completes the first cookie/CSRF handshake before checkout performs its fresh verification. */
+  readonly initialLoad: Promise<void>;
   constructor() {
-    void this.refresh();
+    this.initialLoad = this.refresh();
   }
 
   private accept(response: CartResponse): void {

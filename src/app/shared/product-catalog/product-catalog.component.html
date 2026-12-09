@@ -49,7 +49,7 @@
     </div>
 </aside>
                 </div>
-                <div class="col-xl-9 col-lg-8 col-md-12 col-sm-12 col-12 mt--24 mt_sm--8 mt_md--8">
+                <div #catalogResults class="catalog-results col-xl-9 col-lg-8 col-md-12 col-sm-12 col-12 mt--24 mt_sm--8 mt_md--8" tabindex="-1" role="region" aria-label="Product results">
                     <div class="row row--12">
     <div class="col-md-12">
         <div class="rbt-shop-tools-wrapper">
@@ -312,13 +312,13 @@
 <ng-template #priceFilter let-prefix="prefix">
   <div class="rbt-single-widget rbt-widget-categories price-filter"><h2 class="rbt-widget-title rbt-widget-title-without-border h4">Filter by price</h2>
     <ul class="rbt-sidebar-list-wrapper">
-      @for (range of priceRanges; track range.key) { <li><label class="price-filter-option" [for]="prefix + range.key"><input type="checkbox" [id]="prefix + range.key" [checked]="selectedPrices().includes(range.key)" (change)="choosePrice(range.key)"><span>{{range.label}}</span><span class="price-filter-count">({{priceCount(range.key)}})</span></label></li> }
+      @for (range of priceRanges(); track range.key) { <li><label class="price-filter-option" [for]="prefix + range.key"><input type="checkbox" [id]="prefix + range.key" [checked]="selectedPrices().includes(range.key)" (change)="choosePrice(range.key)"><span>{{range.label}}</span><span class="price-filter-count">({{range.count}})</span></label></li> }
     </ul>
     <div class="price-range-slider" role="group" aria-label="Price range">
       <div class="price-range-track"></div>
-      <div class="price-range-selected" [style.left.%]="priceSliderMin() / priceSliderLimit() * 100" [style.right.%]="100 - priceSliderMax() / priceSliderLimit() * 100"></div>
-      <input class="price-range-min" type="range" min="0" [max]="priceSliderLimit()" step="1" [value]="priceSliderMin()" [style.z-index]="priceSliderMin() >= priceSliderLimit() * 0.95 ? 4 : 2" aria-label="Minimum price" [attr.aria-valuetext]="'₹' + priceSliderMin()" (input)="slidePrice($any($event.target).value, true)">
-      <input class="price-range-max" type="range" min="0" [max]="priceSliderLimit()" step="1" [value]="priceSliderMax()" aria-label="Maximum price" [attr.aria-valuetext]="'₹' + priceSliderMax()" (input)="slidePrice($any($event.target).value, false)">
+      <div class="price-range-selected" [style.left.%]="priceSliderPercent(priceSliderMin())" [style.right.%]="100 - priceSliderPercent(priceSliderMax())"></div>
+      <input class="price-range-min" type="range" [min]="priceSliderFloor()" [max]="priceSliderLimit()" step="0.01" [value]="priceSliderMin()" [disabled]="priceSliderFloor()===priceSliderLimit()" [style.z-index]="priceSliderPercent(priceSliderMin()) >= 95 ? 4 : 2" aria-label="Minimum price" [attr.aria-valuetext]="'₹' + priceSliderMin()" (input)="slidePrice($any($event.target).value, true)">
+      <input class="price-range-max" type="range" [min]="priceSliderFloor()" [max]="priceSliderLimit()" step="0.01" [value]="priceSliderMax()" [disabled]="priceSliderFloor()===priceSliderLimit()" aria-label="Maximum price" [attr.aria-valuetext]="'₹' + priceSliderMax()" (input)="slidePrice($any($event.target).value, false)">
     </div>
     <form class="price-filter-inputs" (submit)="$event.preventDefault(); applyPrice()"><input type="number" min="0" step="0.01" placeholder="₹ Min" aria-label="Minimum price in INR" [value]="minimumPrice()" (input)="minimumPrice.set($any($event.target).value)"><input type="number" min="0" step="0.01" placeholder="₹ Max" aria-label="Maximum price in INR" [value]="maximumPrice()" (input)="maximumPrice.set($any($event.target).value)"><button type="submit" class="rbt-btn rbt-btn-sm">Go</button></form>
     @if (priceError()) { <p role="alert">{{priceError()}}</p> }

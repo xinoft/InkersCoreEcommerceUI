@@ -24,7 +24,7 @@
                     <button class="minicart-close-button rbt-round-btn"><i class="fa-solid fa-xmark"></i></button>
                 </div>
             </div>
-            <nav class="side-nav w-100">
+            <nav class="side-nav w-100" [class.side-nav-empty]="!cart.loading() && !cart.items().length">
                 <app-cart-items></app-cart-items>
             </nav>
         </div>
@@ -46,9 +46,13 @@
             </div>
             <div class="rbt-minicart-bottom mt--24">
                 <div class="checkout-btn mt--20">
+                    @if(cart.loading() || !cart.items().length){
+                    <button type="button" class="rbt-btn w-100 text-center checkout-disabled" disabled>Checkout</button>
+                    } @else {
                     <a class="rbt-btn w-100 text-center" routerLink="/checkout" (click)="closeCart($event)">
                         <span class="btn-text">Checkout</span>
                     </a>
+                    }
                 </div>
                 <div class="share-btn-grp rbt-link-hover">
                     <a routerLink="/cart" (click)="closeCart($event)" class="share-btn"><i class="fa-regular fa-cart-shopping mr--4" aria-hidden="true"></i> View Cart</a>

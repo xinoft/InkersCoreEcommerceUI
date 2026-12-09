@@ -1,10 +1,11 @@
 import { TestBed } from '@angular/core/testing';
 import { Router, provideRouter } from '@angular/router';
 import { App } from './app';
+import { StorefrontSeoService } from './shared/services/storefront-seo.service';
 
 describe('Storefront navigation', () => {
   function setup() {
-    TestBed.configureTestingModule({ declarations: [App], providers: [provideRouter([])] });
+    TestBed.configureTestingModule({ declarations: [App], providers: [provideRouter([]), { provide: StorefrontSeoService, useValue: {} }] });
     const app = TestBed.runInInjectionContext(() => new App());
     const navigate = vi.spyOn(TestBed.inject(Router), 'navigateByUrl').mockResolvedValue(true);
     return { app, navigate };

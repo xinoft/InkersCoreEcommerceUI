@@ -1,4 +1,5 @@
 /* Original template styles are loaded in their original order from index.html. */
+img.storefront-brand-logo { display: block; width: 190px; max-width: 100%; height: auto; object-fit: contain; }
 
 @media (max-width: 1199.98px) {
   :root { --storefront-mobile-nav-height: calc(55px + env(safe-area-inset-bottom, 0px)); }
@@ -27,3 +28,15 @@
 .rbt-card .listing-overlay-actions .listing-overlay-action:focus-visible { outline:2px solid var(--color-primary,#4059cf); outline-offset:2px; border-radius:50%; }
 .rbt-card .listing-compare-link { display:flex; justify-content:center; margin-top:10px; font-size:14px; }
 @media(max-width:767px) { .rbt-card .listing-overlay-actions.rbt-quick-btn-grp { right:8px;bottom:8px; } .rbt-card .listing-overlay-actions .listing-overlay-action i { width:32px;height:32px;font-size:14px; } }
+/* Angular hosts must not interrupt the original theme's paired-button layout. */
+.homepage-product-card .recommended-quick-actions app-comparison-button{display:contents}
+.homepage-product-card .recommended-quick-actions .recommended-quick-view{margin-top:6px}
+.homepage-product-card .recommended-quick-actions .recommended-quick-view::before{content:"";position:absolute;left:50%;top:-15px;transform:translateX(-50%);width:15px;height:24px;background:url('/assets/images/icons/card-inner-svg/icon-layout-01-brand-color.svg') bottom/cover no-repeat;pointer-events:none}
+.homepage-product-card app-add-to-cart button.rbt-btn.rbt-btn-border{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-white)}
+.homepage-product-card app-add-to-cart button.rbt-btn.rbt-btn-border:disabled{background:var(--color-gray-200);border-color:var(--color-gray-200);color:var(--color-gray-500)}
+.homepage-product-card:focus-within .rbt-right-corner-portion{right:0;opacity:1;visibility:visible}
+.homepage-product-card:focus-within .rbt-quick-btn-grp{opacity:1;visibility:visible;transform:translate(0)}
+@media(max-width:991px),(hover:none),(pointer:coarse){
+ .homepage-product-card .rbt-right-corner-portion{right:0;opacity:1;visibility:visible}
+ .homepage-product-card .recommended-quick-actions.rbt-quick-btn-grp{opacity:1;visibility:visible;transform:translate(0)}
+}

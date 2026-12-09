@@ -7,7 +7,7 @@
                 <div class="content">
                     <div class="logo">
                         <a href="index.html">
-                            <img src="assets/images/logo/logo.webp" alt="Unimart Logo Images">
+                            <img class="storefront-brand-logo" src="assets/images/logo/hugzy-horizontal.png" width="1991" height="443" alt="Hugzy Weaves">
                         </a>
                     </div>
                     <div class="rbt-btn-close">
@@ -19,17 +19,16 @@
         </div>
         <div class="mobile-menu-bottom">
             <a routerLink="/wishlist" class="rbt-btn rbt-btn-border rbt-btn-sm"><i class="fa-regular fa-heart"></i> My wishlist</a>
+            @if(socialLinks().length){
             <div class="social-share-wrapper">
                 <span class="rbt-short-title d-block">Find With Us</span>
                 <ul class="rbt-social-icon-list mt--12">
-                    <li><a href="#"><i class="fa-brands fa-x-twitter"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-whatsapp"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
-                    <li><a href="#"><i class="fa-brands fa-telegram"></i></a></li>
+                    @for(link of socialLinks(); track link.platform){
+                        <li><a [href]="link.url" [attr.aria-label]="link.label" target="_blank" rel="noopener noreferrer"><i [class]="'fa-brands '+link.icon" aria-hidden="true"></i></a></li>
+                    }
                 </ul>
             </div>
+            }
             <ul class="navbar-top-left rbt-information-list justify-content-center">
                 <li>
                     <a href="mailto:hello&#64;example.com"><i class="fa-light fa-envelope"></i>example&#64;gmail.com</a>
@@ -53,7 +52,7 @@
                         <div class="rbt-categories-sidebar-top-content mb--24">
                             <div class="logo">
                                 <a href="index.html">
-                                    <img src="assets/images/logo/logo.webp" alt="Unimart Logo">
+                                    <img class="storefront-brand-logo" src="assets/images/logo/hugzy-horizontal.png" width="1991" height="443" alt="Hugzy Weaves">
                                 </a>
                             </div>
                             <button class="rbt-sidebar-close-btn">

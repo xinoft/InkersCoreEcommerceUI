@@ -17,9 +17,14 @@
 }
 @if (cart.loading()) { <p role="status">Loading your cart…</p> }
 @if (!cart.loading() && cart.items().length === 0) {
-  <div class="cart-empty"><p>Your cart is empty.</p><a routerLink="/products" class="rbt-btn rbt-btn-border rbt-btn-sm">Continue shopping</a></div>
+  <div class="cart-empty" [class.cart-empty-side]="layout() === 'side'">
+    <span class="cart-empty-icon" aria-hidden="true"><i class="fa-regular fa-cart-shopping"></i></span>
+    <h3>Your cart is empty.</h3>
+    <p>Explore our collection and find your favourites.</p>
+    <a routerLink="/products" class="rbt-btn rbt-btn-border rbt-btn-sm">Continue shopping <i class="fa-regular fa-arrow-right" aria-hidden="true"></i></a>
+  </div>
 }
-@if (layout() === 'side') {
+@if (layout() === 'side' && cart.items().length) {
   <ul class="rbt-minicart-wrapper compact-cart-list">
     @for (line of cart.items(); track line.product.id) {
       <li class="minicart-item" [attr.data-cart-product-id]="line.product.id">
@@ -34,7 +39,7 @@
       </li>
     }
   </ul>
-} @else {
+} @else if (cart.items().length) {
   <table class="rbt-transparent-table-one table-variation-one page-cart-table mb--0">
     <thead><tr><th scope="col">Product</th><th scope="col">Price</th><th scope="col">Quantity</th><th scope="col">Total Price</th></tr></thead>
     <tbody>
